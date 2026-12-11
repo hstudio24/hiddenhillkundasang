@@ -59,6 +59,83 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* =====================================================================
+       MOBILE GLASS BOTTOM NAV (phones only, below the md breakpoint where
+       the desktop nav appears)
+       ===================================================================== */
+    .mnav { display: none; }
+    @media (max-width: 767px) {
+      .mnav {
+        display: block;
+        position: fixed;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        width: min(calc(100% - 24px), 420px);
+        z-index: 40; /* below modals/backdrops (z-50) */
+        padding: 6px;
+        border-radius: 1.5rem;
+        background: rgba(250, 248, 245, 0.78); /* washi tint */
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 12px 32px -10px rgba(41, 34, 30, 0.38), /* cedar tone */
+                    0 0 0 1px rgba(41, 34, 30, 0.05);
+      }
+      .mnav-list { position: relative; display: flex; align-items: stretch; }
+      .mnav-pill {
+        position: absolute; top: 0; left: 0; height: 100%;
+        border-radius: 1.125rem;
+        background: rgba(185, 28, 28, 0.10); /* torii tint */
+        box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.22);
+        opacity: 0; transform: translateX(0) scale(0.9);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .mnav-pill.is-on { opacity: 1; }
+      .mnav-item {
+        position: relative; z-index: 1;
+        flex: 1 1 0; min-width: 0; min-height: 56px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 6px 2px;
+        font: inherit; font-size: 11px; font-weight: 600; line-height: 1.1;
+        color: #57534e; /* stone-600, as used by the site's inactive controls */
+        background: none; border: 0; cursor: pointer; text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.25s ease;
+      }
+      .mnav-item svg {
+        width: 22px; height: 22px; fill: none; stroke: currentColor;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mnav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mnav-item.is-active { color: #991b1b; /* torii-dark */ }
+      .mnav-item.is-active svg { transform: translateY(-2px); stroke: #b91c1c; /* torii */ }
+      .mnav-item.mnav-book { color: #b91c1c; }
+      .mnav-item.mnav-wa { color: #047857; /* matches the site's WhatsApp green, darker for contrast */ }
+      .mnav-item:focus-visible { outline: 2px solid #b91c1c; outline-offset: -2px; border-radius: 1.125rem; }
+      .mnav-item:active svg { transform: scale(0.92); }
+
+      /* Avoid stacking: hide the bottom demo strip (the sticky top banner shows
+         the same notice) and merge the floating WhatsApp button into the bar */
+      #bottom-demo-banner, #floating-whatsapp { display: none !important; }
+      /* Page already reserved space for the old bottom strip; move it to the footer */
+      body { padding-bottom: 0 !important; }
+      body > footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+      /* Any bottom toast/popup should sit above the bar */
+      .toast, [data-toast], #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+    }
+    /* Solid fallback when backdrop-filter is unsupported */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .mnav { background: rgba(250, 248, 245, 0.98); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mnav-pill, .mnav-item, .mnav-item svg { transition: none !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-torii selection:text-white pb-12">
@@ -636,15 +713,42 @@
   </footer>
 
   <!-- 1B. STICKY BOTTOM DEMO WARNING BANNER -->
-  <div class="fixed bottom-0 inset-x-0 z-40 bg-stone-950 text-amber-300 border-t border-amber-500/50 px-3 py-2 text-center text-[11px] sm:text-xs font-medium shadow-lg">
+  <div id="bottom-demo-banner" class="fixed bottom-0 inset-x-0 z-40 bg-stone-950 text-amber-300 border-t border-amber-500/50 px-3 py-2 text-center text-[11px] sm:text-xs font-medium shadow-lg">
     <span data-i18n="demoBanner">DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO24. No real payments are accepted here.</span>
   </div>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/60139991560?text=Hi%20Hidden%20Hill%20Kundasang!%20Saya%20ingin%20membuat%20pertanyaan%20tempahan." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-12 right-4 sm:right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-full shadow-xl hover:scale-105 transition flex items-center gap-2">
+  <a href="https://wa.me/60139991560?text=Hi%20Hidden%20Hill%20Kundasang!%20Saya%20ingin%20membuat%20pertanyaan%20tempahan." target="_blank" rel="noopener noreferrer" id="floating-whatsapp" aria-label="Chat on WhatsApp" class="fixed bottom-12 right-4 sm:right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-full shadow-xl hover:scale-105 transition flex items-center gap-2">
     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     <span class="hidden sm:inline text-xs font-bold pr-1">+60 13-999 1560</span>
   </a>
+
+  <!-- MOBILE GLASS BOTTOM NAVIGATION (phones only) -->
+  <nav id="mobile-nav" class="mnav" aria-label="Quick navigation">
+    <div class="mnav-list">
+      <span class="mnav-pill" aria-hidden="true"></span>
+      <a href="#stays" class="mnav-item" data-target="stays">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg>
+        <span data-i18n="mnavStays">Stays</span>
+      </a>
+      <a href="#gallery" class="mnav-item" data-target="gallery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>
+        <span data-i18n="mnavGallery">Gallery</span>
+      </a>
+      <button type="button" class="mnav-item mnav-book" onclick="openBookingModal('izu')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+        <span data-i18n="mnavBook">Book</span>
+      </button>
+      <a href="#advisory" class="mnav-item" data-target="advisory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21 10 3M16 21 14 3"/><path d="M12 6v2M12 11v2M12 16v2"/></svg>
+        <span data-i18n="mnavGuide">Guide</span>
+      </a>
+      <a href="https://wa.me/60139991560?text=Hi%20Hidden%20Hill%20Kundasang!%20Saya%20ingin%20membuat%20pertanyaan%20tempahan." target="_blank" rel="noopener noreferrer" class="mnav-item mnav-wa" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8c-.8-.4-1.5-1.1-1.9-1.9l.8-.8-1-2z"/></svg>
+        <span data-i18n="mnavChat">WhatsApp</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- GALLERY LIGHTBOX MODAL -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
@@ -1019,6 +1123,11 @@
         navRates: "Direct Rates",
         navAdvisory: "Road Guide & Rules",
         navBookBtn: "Book Direct",
+        mnavStays: "Stays",
+        mnavGallery: "Gallery",
+        mnavBook: "Book",
+        mnavGuide: "Guide",
+        mnavChat: "WhatsApp",
         heroBadge: '"Little Japan in Kundasang" · Kg. Dondon Kasigau, Sabah',
         heroTitle: "Wake Up Above the Clouds Facing Mount Kinabalu",
         heroSubtitle: "Experience a tranquil Japanese-inspired highland sanctuary featuring iconic crimson Torii gates, tatami suites, crisp mountain mist, and panoramic views just 10 minutes from Kinabalu Park HQ.",
@@ -1085,6 +1194,11 @@
         navRates: "Kadar Terus",
         navAdvisory: "Panduan Jalan",
         navBookBtn: "Tempah Terus",
+        mnavStays: "Penginapan",
+        mnavGallery: "Galeri",
+        mnavBook: "Tempah",
+        mnavGuide: "Panduan",
+        mnavChat: "WhatsApp",
         heroBadge: '"Little Japan di Kundasang" · Kg. Dondon Kasigau, Sabah',
         heroTitle: "Bangun Di Atas Awan Menghadap Gunung Kinabalu",
         heroSubtitle: "Nikmati ketenangan percutian tanah tinggi berinspirasikan Jepun dengan pintu gerbang Torii merah ikonik, suite tatami kayu, kabus sejuk, dan pemandangan Gunung Kinabalu hanya 10 minit dari Kinabalu Park HQ.",
@@ -1151,6 +1265,11 @@
         navRates: "官网直订价",
         navAdvisory: "路况与须知",
         navBookBtn: "立即预订",
+        mnavStays: "住宿",
+        mnavGallery: "相册",
+        mnavBook: "预订",
+        mnavGuide: "路况",
+        mnavChat: "WhatsApp",
         heroBadge: "“昆达山小日本” · 沙巴兰瑙 Kg. Dondon Kasigau",
         heroTitle: "在云端醒来，直面神山京那巴鲁",
         heroSubtitle: "沉浸在充满日式风情的高原秘境中——标志性红色鸟居、榻榻米木屋套房、缭绕山雾与神山全景，距离神山公园总部仅约10分钟车程。",
@@ -1794,12 +1913,78 @@
       }
     });
 
+    // ==========================================
+    // MOBILE BOTTOM NAV: sliding pill + scroll-spy
+    // ==========================================
+    function initMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      if (!nav) return;
+      const pill = nav.querySelector('.mnav-pill');
+      const items = Array.from(nav.querySelectorAll('.mnav-item[data-target]'));
+      const sections = items.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+      let activeId = null;
+      let ticking = false;
+
+      function movePill() {
+        const el = items.find(a => a.dataset.target === activeId);
+        if (!el) { pill.classList.remove('is-on'); return; }
+        pill.style.width = el.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + el.offsetLeft + 'px) scale(1)';
+        pill.classList.add('is-on');
+      }
+
+      function setActive(id) {
+        if (id === activeId) return;
+        activeId = id;
+        items.forEach(a => {
+          const on = a.dataset.target === id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        movePill();
+      }
+
+      function spy() {
+        ticking = false;
+        const line = window.innerHeight * 0.4; // reading line
+        let current = null;
+        sections.forEach(sec => {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) current = sec.id;
+        });
+        setActive(current);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+      }, { passive: true });
+      window.addEventListener('resize', () => { movePill(); spy(); });
+
+      // Scroll so the section heading clears the sticky banner + header
+      items.forEach(a => {
+        a.addEventListener('click', e => {
+          const sec = document.getElementById(a.dataset.target);
+          if (!sec) return;
+          e.preventDefault();
+          const banner = document.getElementById('top-demo-banner');
+          const header = document.querySelector('header');
+          const offset = (banner ? banner.offsetHeight : 0) + (header ? header.offsetHeight : 0) + 8;
+          const top = sec.getBoundingClientRect().top + window.scrollY - offset;
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+
+      spy();
+    }
+
     // Initialize App on Load
     window.addEventListener('DOMContentLoaded', () => {
       initDefaultDates();
       renderGallery();
       setLanguage('bm');
       recalculateBooking();
+      initMobileNav();
     });
   </script>
 </body>
