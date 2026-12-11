@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f0e5">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A little Tokyo, high above Borneo. Discover a Japanese-inspired mountain hideaway in Kundasang, Sabah. Sample concept website by HS Studio.">
 <meta property="og:title" content="Hidden Hill Kundasang — A Little Tokyo Above Borneo">
@@ -47,6 +48,9 @@ tailwind = {
 };
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
+
+
+
 
 <style>
 :root {
@@ -323,7 +327,7 @@ linear-gradient(155deg,transparent 45%,#a8b99b 46%,#a8b99b 47%,transparent 48%);
  .mobile-nav{display:flex;position:fixed;bottom:34px;left:12px;right:12px;z-index:100;background:#fffdf7f2;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:17px;padding:10px 5px;justify-content:space-around;box-shadow:0 5px 25px #172a2318}
  .mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:900;color:var(--forest)}
  .mobile-nav span{font-size:17px}
- .demo-bottom{font-size:8px}
+ .demo-bottom{font-size:8px;z-index:89}
 }
 @media(max-width:600px){
  .container{width:calc(100% - 30px)}
@@ -376,6 +380,50 @@ linear-gradient(155deg,transparent 45%,#a8b99b 46%,#a8b99b 47%,transparent 48%);
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* REPAIR LAYER: responsive polish, accessibility and resilient overlays */
+:focus-visible{outline:3px solid #c18b45;outline-offset:3px}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+html{scroll-padding-top:125px}
+img{height:auto}
+.demo-bottom{padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.drawer-overlay,.modal-overlay{overscroll-behavior:contain}
+.drawer{height:100vh;height:100dvh;padding-bottom:calc(27px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal{max-height:90vh;max-height:90dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mobile-nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.saved-voucher{bottom:calc(65px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(85px + env(safe-area-inset-bottom))}
+.gallery-item img{aspect-ratio:4/3;object-fit:cover;background:#e5e2d7}
+.search-card{transform:translateY(28%)}
+.pill,.tab,.filter,.mode-row button,.close-btn,.mobile-nav a{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:900px){
+ .mobile-nav{bottom:calc(34px + env(safe-area-inset-bottom));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+ .footer{padding-bottom:calc(125px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){
+ .search-card{transform:none}
+ .hero{height:auto;min-height:0;padding-bottom:30px;overflow:visible}
+ .hero-content{padding-top:64px;padding-bottom:30px}
+ .hero-search-wrap{position:relative;padding:0 15px}
+ .search-grid{grid-template-columns:1fr 1fr}
+ .booking-form{grid-template-columns:1fr}
+ .booking-form .field.full{grid-column:1}
+ .drawer{padding:18px 15px calc(100px + env(safe-area-inset-bottom))}
+ .drawer .pill{min-height:46px}
+ .modal-overlay{padding:10px}
+ .modal{padding:15px}
+ .voucher{padding:15px}
+ .lightbox{padding:55px 12px}
+ .lightbox .lb-prev{left:8px;top:auto;bottom:55px}
+ .lightbox .lb-next{right:8px;top:auto;bottom:55px}
+ .lightbox-count{bottom:20px;max-width:65%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+
 </style>
 
 <script type="application/ld+json">
@@ -392,7 +440,6 @@ linear-gradient(155deg,transparent 45%,#a8b99b 46%,#a8b99b 47%,transparent 48%);
    "addressRegion":"Sabah",
    "addressCountry":"MY"
  },
- "telephone":"+60-00-000-0000",
  "image":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200"
 }
 </script>
@@ -806,7 +853,7 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
  <a href="#stay"><span>⌂</span>Stay</a>
  <a href="#dayvisit"><span>☀</span>Visit</a>
  <a href="#gallery"><span>▧</span>Photos</a>
- <a href="#visit"><span>⌖</span>Map</a>
+ <a href="#map"><span>⌖</span>Map</a>
  <a href="#" onclick="event.preventDefault();openBooking()"><span>♧</span>Book</a>
 </nav>
 
@@ -843,9 +890,10 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
     <div class="field" id="visitDateField" style="display:none"><label>Visit date</label><input type="date" id="bookingVisitDate"></div>
     <div class="field" id="slotField" style="display:none"><label>Time slot</label><select id="bookingSlot"></select></div>
     <div class="field"><label>Adults</label><input type="number" min="1" max="20" value="2" id="bookingAdults"></div>
-    <div class="field"><label>Children</label><input type="number" min="0" max="20" value="0" id="bookingChildren"></div>
+    <div class="field"><label>Children · 5–17</label><input type="number" min="0" max="20" value="0" id="bookingChildren"></div>
+    <div class="field" id="underFiveField" style="display:none"><label>Under 5 · Free</label><input type="number" min="0" max="20" value="0" id="bookingUnderFive"></div>
     <div class="field full"><label>Full name *</label><input type="text" id="guestName" placeholder="Your full name" autocomplete="name" required></div>
-    <div class="field full"><label>WhatsApp number *</label><input type="tel" id="guestPhone" placeholder="+60..." autocomplete="tel" required></div>
+    <div class="field full"><label>WhatsApp number *</label><input type="tel" id="guestPhone" placeholder="+60..." autocomplete="tel" inputmode="tel" maxlength="30" required></div>
     <div class="field full"><label>Promo code (optional)</label><input type="text" id="promoCode" placeholder="DIRECT10 / WEEKDAY"></div>
     <div class="field full"><label>Notes (optional)</label><textarea id="bookingNotes" placeholder="Anything we should know?"></textarea></div>
    </div>
@@ -1113,14 +1161,15 @@ function renderHeroSearch(){
    <div class="field"><label>Visit date</label><input type="date" id="heroDate" min="${dateISO(today)}"></div>
    <div class="field"><label>Time slot</label><select id="heroSlot">${CONFIG.dayVisit.slots.map((s,i)=>`<option value="${i}">${s}</option>`).join("")}</select></div>
    <div class="field"><label>Adults</label><input type="number" id="heroAdults" min="1" value="2"></div>
-   <div class="field"><label>Children</label><input type="number" id="heroChildren" min="0" value="0"></div>
+   <div class="field"><label>Children · 5–17</label><input type="number" id="heroChildren" min="0" max="20" value="0"></div>
+   <div class="field"><label>Under 5 · Free</label><input type="number" id="heroUnderFive" min="0" max="20" value="0"></div>
    <button class="pill pill-dark search-submit" onclick="heroSearchSubmit()">Check options →</button>`;
  }else{
   fields.innerHTML=`
    <div class="field"><label>Check-in</label><input type="date" id="heroCheckin" min="${dateISO(today)}" value="${dateISO(addDays(today,1))}"></div>
    <div class="field"><label>Check-out</label><input type="date" id="heroCheckout" min="${dateISO(addDays(today,2))}" value="${dateISO(addDays(today,3))}"></div>
    <div class="field"><label>Adults</label><input type="number" id="heroAdults" min="1" value="2"></div>
-   <div class="field"><label>Children</label><input type="number" id="heroChildren" min="0" value="0"></div>
+   <div class="field"><label>Children</label><input type="number" id="heroChildren" min="0" max="20" value="0"></div>
    <button class="pill pill-dark search-submit" onclick="heroSearchSubmit()">Check options →</button>`;
  }
 }
@@ -1139,9 +1188,11 @@ function heroSearchSubmit(){
  if(searchMode==="day"){
   if($("heroDate").value)$("bookingVisitDate").value=$("heroDate").value;
   $("bookingSlot").value=$("heroSlot").value;
+  if($("heroUnderFive"))$("bookingUnderFive").value=$("heroUnderFive").value||0;
  }else{
   if($("heroCheckin").value)$("bookingCheckin").value=$("heroCheckin").value;
   if($("heroCheckout").value)$("bookingCheckout").value=$("heroCheckout").value;
+  if($("bookingCheckin").value)$("bookingCheckout").min=dateISO(addDays(parseDate($("bookingCheckin").value),1));
  }
  $("bookingAdults").value=$("heroAdults").value||2;
  $("bookingChildren").value=$("heroChildren").value||0;
@@ -1214,10 +1265,24 @@ populateSelectors();
 function getUnit(){
  return CONFIG.units.find(u=>u.id===$("bookingUnit").value)||CONFIG.units[0];
 }
+function syncOverlayState(){
+ const anyOpen=["drawerOverlay","voucherOverlay","lightbox"].some(id=>$(id).classList.contains("open"));
+ document.body.style.overflow=anyOpen?"hidden":"";
+ document.body.classList.toggle("has-overlay",anyOpen);
+}
+function setBookingStep(step){
+ const details=step!==2;
+ $("bookingStepOne").style.display=details?"block":"none";
+ $("bookingStepTwo").style.display=details?"none":"block";
+ $("stepOneLabel").classList.toggle("active",details);
+ $("stepTwoLabel").classList.toggle("active",!details);
+}
 function openBooking(mode="stay",addYukata=false){
  $("drawerOverlay").classList.add("open");
- document.body.style.overflow="hidden";
+ syncOverlayState();
+ setBookingStep(1);
  setBookingMode(mode);
+ if($("bookingCheckin").value){$("bookingCheckout").min=dateISO(addDays(parseDate($("bookingCheckin").value),1));}
  const saved=safeStorageGet(CONFIG.localKeys.guest);
  if(saved){
   try{
@@ -1234,12 +1299,14 @@ function openBooking(mode="stay",addYukata=false){
 }
 function closeBooking(){
  $("drawerOverlay").classList.remove("open");
- document.body.style.overflow="";
+ syncOverlayState();
 }
 function setBookingMode(mode){
  bookingMode=mode;
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
  const day=mode==="day";
+ $("underFiveField").style.display=day?"block":"none";
+ if(!day)$("bookingUnderFive").value="0";
  $("unitField").style.display=day?"none":"block";
  $("rateField").style.display=day?"none":"block";
  $("checkinField").style.display=day?"none":"block";
@@ -1249,7 +1316,6 @@ function setBookingMode(mode){
  if(mode==="camp")$("bookingUnit").value="camp";
  else if(day===false && $("bookingUnit").value==="camp")$("bookingUnit").value=CONFIG.units[0].id;
  $("bookingRate").disabled=day||mode==="camp";
- $("bookingAdults").value=day?"2":$("bookingAdults").value;
  updateEstimate();
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setBookingMode(b.dataset.mode)));
@@ -1278,7 +1344,7 @@ function selectedAddons(){
 function getNights(){
  if(bookingMode==="day")return 0;
  const a=$("bookingCheckin").value,b=$("bookingCheckout").value;
- if(!a||!b)return 1;
+ if(!a||!b)return 0;
  return Math.max(0,nightsBetween(a,b));
 }
 function getDiscount(subtotal){
@@ -1306,20 +1372,25 @@ function getDiscount(subtotal){
 function calculateEstimate(){
  const adults=Math.max(0,Number($("bookingAdults").value)||0);
  const children=Math.max(0,Number($("bookingChildren").value)||0);
+ const underFive=Math.max(0,Number($("bookingUnderFive").value)||0);
  let base=0,subtotal=0,nights=getNights();
  let unitName="Day Visit";
  let warnings=[];
  if(bookingMode==="day"){
-  base=adults*CONFIG.dayVisit.adult+children*CONFIG.dayVisit.child;
+  if(adults+children<1)warnings.push("Please select at least one guest.");
+  if($("bookingVisitDate").value&&parseDate($("bookingVisitDate").value)<today)warnings.push("Visit date cannot be in the past.");
+  base=adults*CONFIG.dayVisit.adult+children*CONFIG.dayVisit.child+underFive*CONFIG.dayVisit.underFive;
   subtotal=base;
   unitName="Day Visit";
  }else{
   const isCamp=bookingMode==="camp";
   const unit=isCamp?{name:"Campsite pitch",capacity:4,price:45}:getUnit();
   unitName=unit.name;
+  if(adults+children<1)warnings.push("Please select at least one guest.");
   if(adults+children>unit.capacity)warnings.push(t("capacity"));
   const a=$("bookingCheckin").value,b=$("bookingCheckout").value;
   if(!a||!b||nights<=0)warnings.push(t("invalidDates"));
+  if(a&&parseDate(a)<today)warnings.push("Check-in cannot be in the past.");
   if(a&&b&&nights>0){
    for(let i=0;i<nights;i++){
     const d=parseDate(a);
@@ -1333,14 +1404,22 @@ function calculateEstimate(){
  }
  let addonTotal=0;
  selectedAddons().forEach(([id,a])=>{
-  const quantity=(a.unit==="pax")?adults+children:1;
+  const quantity=(a.unit==="pax")?adults+children+underFive:1;
   addonTotal+=a.price*quantity;
  });
  const discount=getDiscount(subtotal);
  const total=Math.max(0,subtotal-discount.amount+addonTotal);
- return {adults,children,nights,base,subtotal,addonTotal,discount,total,unitName,warnings};
+ return {adults,children,underFive,nights,base,subtotal,addonTotal,discount,total,unitName,warnings};
 }
 function updateEstimate(){
+ ["bookingAdults","bookingChildren","bookingUnderFive"].forEach((id,i)=>{
+  const el=$(id);if(!el)return;
+  const min=i===0?1:0,max=20;
+  let value=Number(el.value);
+  if(!Number.isFinite(value))value=min;
+  value=Math.min(max,Math.max(min,Math.floor(value)));
+  if(String(value)!==el.value)el.value=String(value);
+ });
  const e=calculateEstimate();
  $("estimateBreakdown").innerHTML=`
   <div class="estimate-line"><span>${escapeHTML(e.unitName)} · ${e.nights} ${e.nights===1?"night":"nights"}</span><strong>${money(e.subtotal)}</strong></div>
@@ -1353,7 +1432,7 @@ function updateEstimate(){
  $("bookingWarning").textContent=[...new Set(e.warnings)].join(" ");
  return e;
 }
-["bookingUnit","bookingRate","bookingCheckin","bookingCheckout","bookingVisitDate","bookingSlot","bookingAdults","bookingChildren","promoCode"].forEach(id=>{
+["bookingUnit","bookingRate","bookingCheckin","bookingCheckout","bookingVisitDate","bookingSlot","bookingAdults","bookingChildren","bookingUnderFive","promoCode"].forEach(id=>{
  $(id).addEventListener("input",updateEstimate);
  $(id).addEventListener("change",updateEstimate);
 });
@@ -1365,10 +1444,15 @@ function validateBooking(){
  const name=$("guestName").value.trim();
  const phone=$("guestPhone").value.trim();
  if(!name||!phone){toast(t("required"));return false}
- if(name.length>100||phone.length>30){toast("Please check your contact details.");return false}
+ if(name.length<2||name.length>100||phone.length>30){toast("Please check your contact details.");return false}
+ const phoneDigits=phone.replace(/\D/g,"");
+ if(phoneDigits.length<8||phoneDigits.length>15){toast("Please enter a valid phone number.");return false}
+ const adults=Number($("bookingAdults").value),children=Number($("bookingChildren").value),underFive=Number($("bookingUnderFive").value);
+ if(!Number.isInteger(adults)||!Number.isInteger(children)||!Number.isInteger(underFive)||adults<1||children<0||underFive<0||adults>20||children>20||underFive>20){toast("Please check the guest quantities.");return false}
  const e=calculateEstimate();
  if(e.warnings.length){toast(e.warnings[0]);return false}
  if(bookingMode==="day"&&!$("bookingVisitDate").value){toast("Please select a visit date.");return false}
+ if(bookingMode==="day"&&parseDate($("bookingVisitDate").value)<today){toast("Visit date cannot be in the past.");return false}
  return true;
 }
 function goToPayment(){
@@ -1376,17 +1460,9 @@ function goToPayment(){
  const name=$("guestName").value.trim();
  const phone=$("guestPhone").value.trim();
  safeStorageSet(CONFIG.localKeys.guest,JSON.stringify({name,phone}));
- $("bookingStepOne").style.display="none";
- $("bookingStepTwo").style.display="block";
- $("stepOneLabel").classList.remove("active");
- $("stepTwoLabel").classList.add("active");
+ setBookingStep(2);
 }
-function backToDetails(){
- $("bookingStepOne").style.display="block";
- $("bookingStepTwo").style.display="none";
- $("stepOneLabel").classList.add("active");
- $("stepTwoLabel").classList.remove("active");
-}
+function backToDetails(){setBookingStep(1)}
 function copyBank(){
  const digits=CONFIG.bankDigits;
  if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1443,6 +1519,7 @@ function getBookingDetails(){
   nights:e.nights,
   adults:e.adults,
   children:e.children,
+  underFive:e.underFive,
   rate:mode==="day"?"Day Visit":mode==="camp"?"Campsite":$("bookingRate").value==="flex"?"Flexible +15%":"Direct Saver",
   subtotal:e.subtotal,
   discount:e.discount.amount,
@@ -1462,11 +1539,9 @@ function generateVoucher(){
  renderVoucher();
  closeBooking();
  $("voucherOverlay").classList.add("open");
+ syncOverlayState();
  $("savedVoucherButton").style.display="block";
- $("bookingStepOne").style.display="block";
- $("bookingStepTwo").style.display="none";
- $("stepOneLabel").classList.add("active");
- $("stepTwoLabel").classList.remove("active");
+ setBookingStep(1);
  selectedReceipt=null;
  $("receiptPreview").style.display="none";
  $("receiptFile").value="";
@@ -1490,7 +1565,7 @@ function renderVoucher(){
    <div class="voucher-line"><span>Booking type</span><span>${escapeHTML(v.mode)}</span></div>
    <div class="voucher-line"><span>Accommodation</span><span>${escapeHTML(v.unit)}</span></div>
    <div class="voucher-line"><span>Dates / slot</span><span>${escapeHTML(v.dates)}</span></div>
-   <div class="voucher-line"><span>Guests</span><span>${v.adults} adults · ${v.children} children</span></div>
+   <div class="voucher-line"><span>Guests</span><span>${v.adults} adults · ${v.children} children · ${v.underFive||0} under 5</span></div>
    <div class="voucher-line"><span>Rate type</span><span>${escapeHTML(v.rate)}</span></div>
    <div class="voucher-line"><span>Subtotal</span><span>${money(v.subtotal)}</span></div>
    <div class="voucher-line"><span>Discount (${escapeHTML(v.discountLabel)})</span><span>−${money(v.discount)}</span></div>
@@ -1512,7 +1587,7 @@ function renderVoucher(){
  </div>`;
  voucherCanvas=null;
 }
-function closeVoucher(){$("voucherOverlay").classList.remove("open")}
+function closeVoucher(){$("voucherOverlay").classList.remove("open");syncOverlayState()}
 function buildVoucherCanvas(){
  return new Promise(resolve=>{
   const element=$("voucher");
@@ -1543,7 +1618,7 @@ function buildVoucherCanvas(){
   const rows=[
    ["Booking ID",v.id],["Guest name",v.name],["WhatsApp",v.phone],
    ["Booking type",v.mode],["Accommodation",v.unit],["Dates / slot",v.dates],
-   ["Guests",v.adults+" adults · "+v.children+" children"],["Rate",v.rate],
+   ["Guests",v.adults+" adults · "+v.children+" children · "+(v.underFive||0)+" under 5"],["Rate",v.rate],
    ["Subtotal",money(v.subtotal)],["Discount",money(v.discount)],
    ["Add-ons",v.addonNames],["Add-on total",money(v.addons)],
    ["Deposit",money(v.deposit)],["Sample total",money(v.total)]
@@ -1613,6 +1688,7 @@ function viewSavedVoucher(){
   currentVoucher=JSON.parse(saved);
   renderVoucher();
   $("voucherOverlay").classList.add("open");
+  syncOverlayState();
  }catch(e){toast("Saved voucher could not be opened.")}
 }
 if(safeStorageGet(CONFIG.localKeys.voucher))$("savedVoucherButton").style.display="block";
@@ -1685,6 +1761,7 @@ function bookCalendarDates(){
  openBooking("stay");
  $("bookingUnit").value=$("calendarUnit").value;
  $("bookingCheckin").value=calendarStart;
+ $("bookingCheckout").min=dateISO(addDays(parseDate(calendarStart),1));
  $("bookingCheckout").value=calendarEnd;
  updateEstimate();
  $("drawerTitle").textContent="Your selected sample dates";
@@ -1736,23 +1813,36 @@ function openLightbox(index){
  galleryIndex=index;
  updateLightbox();
  $("lightbox").classList.add("open");
- document.body.style.overflow="hidden";
+ syncOverlayState();
 }
 function updateLightbox(){
  const item=galleryItems[galleryIndex];
  $("lightboxImage").src=item.url;
  $("lightboxImage").alt=item.title;
- $("lightboxCount").textContent=(galleryIndex+1)+" / "+galleryItems.length+" · "+item.title;
+ const position=visibleGallery.findIndex(x=>x.index===galleryIndex);
+ $("lightboxCount").textContent=(position+1)+" / "+visibleGallery.length+" · "+item.title;
 }
 function galleryMove(n){
- galleryIndex=(galleryIndex+n+galleryItems.length)%galleryItems.length;
+ if(!visibleGallery.length)return;
+ let position=visibleGallery.findIndex(x=>x.index===galleryIndex);
+ if(position<0)position=0;
+ position=(position+n+visibleGallery.length)%visibleGallery.length;
+ galleryIndex=visibleGallery[position].index;
  updateLightbox();
 }
 function closeLightbox(){
  $("lightbox").classList.remove("open");
- if(!$("drawerOverlay").classList.contains("open")&&!$("voucherOverlay").classList.contains("open"))document.body.style.overflow="";
+ syncOverlayState();
 }
 renderFilters();renderGallery();
+let lightboxTouchX=null;
+$("lightbox").addEventListener("touchstart",e=>{lightboxTouchX=e.changedTouches[0].clientX},{passive:true});
+$("lightbox").addEventListener("touchend",e=>{
+ if(lightboxTouchX===null)return;
+ const dx=e.changedTouches[0].clientX-lightboxTouchX;
+ if(Math.abs(dx)>45)galleryMove(dx<0?1:-1);
+ lightboxTouchX=null;
+},{passive:true});
 
 /* LANGUAGE */
 function applyLanguage(){
@@ -1787,7 +1877,9 @@ if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion
 /* KEYBOARD SUPPORT */
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
-  closeBooking();closeVoucher();closeLightbox();
+  if($("lightbox").classList.contains("open"))closeLightbox();
+  else if($("voucherOverlay").classList.contains("open"))closeVoucher();
+  else if($("drawerOverlay").classList.contains("open"))closeBooking();
  }
  if($("lightbox").classList.contains("open")){
   if(e.key==="ArrowLeft")galleryMove(-1);
@@ -1801,10 +1893,21 @@ $("bookingCheckin").addEventListener("change",()=>{
  if(d){
   const min=dateISO(addDays(parseDate(d),1));
   $("bookingCheckout").min=min;
-  if($("bookingCheckout").value&&$("bookingCheckout").value<=d)$("bookingCheckout").value=min;
+  if($("bookingCheckout").value&&$("bookingCheckout").value<min)$("bookingCheckout").value=min;
  }
  updateEstimate();
 });
+
+/* Resilient image fallback for remote image failures */
+document.addEventListener("error",e=>{
+ const img=e.target;
+ if(img&&img.tagName==="IMG"&&!img.dataset.fallbackApplied){
+  img.dataset.fallbackApplied="1";
+  img.removeAttribute("srcset");
+  img.alt=(img.alt||"Image")+" (image unavailable)";
+  img.src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27400%27 viewBox=%270 0 600 400%27%3E%3Crect width=%27600%27 height=%27400%27 fill=%27%23e7e6dc%27/%3E%3Cpath d=%27M0 310L180 150l105 95 95-115 220 180v90H0z%27 fill=%27%23cbd8c8%27/%3E%3Ctext x=%27300%27 y=%27360%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2718%27 fill=%27%23526c55%27%3EImage unavailable%3C/text%3E%3C/svg%3E";
+ }
+},true);
 
 /* Initialise */
 updateEstimate();
