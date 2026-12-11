@@ -47,7 +47,7 @@ tailwind = {
   }
 };
 </script>
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17" onerror="document.documentElement.classList.add('no-tw')"></script>
 
 
 
@@ -424,6 +424,58 @@ img{height:auto}
  .reveal{opacity:1;transform:none}
 }
 
+/* REPAIR LAYER 2: layering, overlap and fallback fixes */
+:root{--demo-top-h:33px;--demo-bottom-h:34px;--nav-h:64px}
+html{scroll-padding-top:calc(var(--demo-top-h) + 77px + 16px)}
+/* 1. search card no longer clipped: clip only the zooming photo */
+.hero{overflow:visible}
+.hero-bg-wrap{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hero-bg{inset:-4%}
+/* 2. header follows the real height of the demo bar */
+.header{top:var(--demo-top-h);background:color-mix(in srgb,var(--paper) 89%,transparent)}
+/* 5. side note moved clear of the search card */
+.hero-bottom-note{bottom:auto;top:42%;transform:translateY(-50%)}
+/* 6. lightbox arrows centred */
+.lightbox .lb-prev,.lightbox .lb-next{top:50%;transform:translateY(-50%)}
+/* 7. toast above everything */
+.toast{z-index:400;bottom:calc(var(--demo-bottom-h) + 20px + env(safe-area-inset-bottom))}
+.saved-voucher{z-index:101;bottom:calc(var(--demo-bottom-h) + 16px + env(safe-area-inset-bottom))}
+@media(max-width:900px){
+ .hero-bottom-note{display:none}
+ /* 3 + 4. mobile nav sits above the real bottom bar; floating items sit above the nav */
+ .mobile-nav{bottom:calc(var(--demo-bottom-h) + 6px);padding-bottom:10px;background:color-mix(in srgb,var(--card) 95%,transparent)}
+ .saved-voucher{bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 18px)}
+ .toast{bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 62px)}
+ body{padding-bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 24px)}
+ .footer{padding-bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 40px)}
+}
+@media(max-width:600px){
+ .lightbox .lb-prev,.lightbox .lb-next{top:auto;transform:none}
+ .saved-voucher{right:12px}
+}
+/* 8. fallback if the Tailwind CDN fails to load */
+html.no-tw h1,html.no-tw h2,html.no-tw h3,html.no-tw h4,html.no-tw p{margin:0}
+html.no-tw ul,html.no-tw ol{list-style:none;margin:0;padding:0}
+html.no-tw .block{display:block}html.no-tw .inline-block{display:inline-block}
+html.no-tw .flex{display:flex}html.no-tw .grid{display:grid}
+html.no-tw .flex-1{flex:1 1 0%}html.no-tw .flex-wrap{flex-wrap:wrap}
+html.no-tw .items-center{align-items:center}html.no-tw .justify-between{justify-content:space-between}
+html.no-tw .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}html.no-tw .col-span-2{grid-column:span 2/span 2}
+html.no-tw .gap-2{gap:.5rem}html.no-tw .gap-3{gap:.75rem}
+html.no-tw .mt-1{margin-top:.25rem}html.no-tw .mt-2{margin-top:.5rem}html.no-tw .mt-3{margin-top:.75rem}
+html.no-tw .mt-4{margin-top:1rem}html.no-tw .mt-5{margin-top:1.25rem}html.no-tw .mt-6{margin-top:1.5rem}
+html.no-tw .mt-7{margin-top:1.75rem}html.no-tw .mt-8{margin-top:2rem}
+html.no-tw .mb-2{margin-bottom:.5rem}html.no-tw .mb-4{margin-bottom:1rem}html.no-tw .pt-5{padding-top:1.25rem}
+html.no-tw .w-full{width:100%}html.no-tw .w-fit{width:fit-content}html.no-tw .max-w-full{max-width:100%}
+html.no-tw .text-xs{font-size:.75rem;line-height:1rem}html.no-tw .text-sm{font-size:.875rem;line-height:1.25rem}
+html.no-tw .text-xl{font-size:1.25rem;line-height:1.75rem}html.no-tw .text-2xl{font-size:1.5rem;line-height:2rem}
+html.no-tw .leading-6{line-height:1.5rem}html.no-tw .leading-7{line-height:1.75rem}
+html.no-tw .font-bold{font-weight:700}html.no-tw .underline{text-decoration:underline}
+html.no-tw .font-serif{font-family:'Shippori Mincho','Noto Serif SC',serif}
+html.no-tw .text-white{color:#fff}html.no-tw .text-white\/60{color:rgba(255,255,255,.6)}html.no-tw .text-white\/70{color:rgba(255,255,255,.7)}
+html.no-tw .text-amber-200{color:#fde68a}html.no-tw .text-stone-400{color:#a8a29e}
+html.no-tw .text-stone-500{color:#78716c}html.no-tw .text-stone-600{color:#57534e}
+
 </style>
 
 <script type="application/ld+json">
@@ -479,7 +531,7 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 </header>
 
 <section class="hero" id="home">
- <div class="hero-bg"></div>
+ <div class="hero-bg-wrap"><div class="hero-bg"></div></div>
  <div class="container hero-content">
   <div class="hero-kicker">A Japanese mountain hideaway · Sabah, Borneo</div>
   <h1 data-i18n="heroTitle">Irasshaimase. Welcome to Japan, hidden in Kundasang.</h1>
@@ -1911,6 +1963,25 @@ document.addEventListener("error",e=>{
 
 /* Initialise */
 updateEstimate();
+
+/* Keep sticky/fixed offsets in sync with the real height of the demo bars and mobile nav */
+(function(){
+ const root=document.documentElement;
+ const targets=[[".demo-top","--demo-top-h"],[".demo-bottom","--demo-bottom-h"],[".mobile-nav","--nav-h"]];
+ function measure(){
+  targets.forEach(([sel,v])=>{
+   const el=document.querySelector(sel);
+   if(el&&el.offsetHeight)root.style.setProperty(v,el.offsetHeight+"px");
+  });
+ }
+ measure();
+ window.addEventListener("resize",measure);
+ window.addEventListener("load",measure);
+ if("ResizeObserver" in window){
+  const ro=new ResizeObserver(measure);
+  targets.forEach(([sel])=>{const el=document.querySelector(sel);if(el)ro.observe(el)});
+ }
+})();
 </script>
 </body>
 </html>
