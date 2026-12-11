@@ -137,6 +137,23 @@
       .mnav-pill, .mnav-item, .mnav-item svg { transition: none !important; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="hh-redesign">
+html body .font-serif,body h1,body h2,body h3{font-family:"Shippori Mincho","Noto Serif JP",serif}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+#top{min-height:calc(100svh - 100px);display:flex;align-items:flex-end;background:#16324a}
+.hh-photo{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hh-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,24,36,.94),rgba(9,24,36,.6) 45%,rgba(9,24,36,0) 75%)}
+.hh-credit{position:absolute;top:10px;right:12px;font-size:10px;color:#fff;text-shadow:0 1px 3px #000}
+#top>.relative{width:100%;padding-top:34vh;padding-bottom:4.5rem}
+#top h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.08;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+#top .grid>div{background:none;backdrop-filter:none;border-radius:0;border-left:2px solid #e0442c;padding:.2rem .9rem}
+#stays h2,#gallery h2,#rates h2,#advisory h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.15}
+#stays img{transition:transform .5s}
+#stays img:hover{transform:scale(1.05)}
+button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#stays img{transition:none}}
+</style>
 </head>
 <body class="antialiased selection:bg-torii selection:text-white pb-12">
 
@@ -193,13 +210,9 @@
   <section id="top" class="relative overflow-hidden bg-mist text-white">
     <!-- Hero Background Image with Fallback -->
     <div class="absolute inset-0">
-      <img
-        src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1920&q=80"
-        onerror="this.src='https://placehold.co/1920x1080/1E293B/FAF8F5?text=Hidden+Hill+Kundasang+Torii+View'"
-        alt="Hidden Hill Kundasang Japanese Torii Gate & Misty Mountain View"
-        class="w-full h-full object-cover object-center opacity-55"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-cedar via-cedar/65 to-mist/40"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Gunung_Kinabalu_Sabah.jpg/1280px-Gunung_Kinabalu_Sabah.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Gunung_Kinabalu_Sabah.jpg/960px-Gunung_Kinabalu_Sabah.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Gunung_Kinabalu_Sabah.jpg/1280px-Gunung_Kinabalu_Sabah.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Gunung_Kinabalu_Sabah.jpg/3840px-Gunung_Kinabalu_Sabah.jpg 3840w" sizes="(max-width:700px) 220vw, 100vw" alt="Mount Kinabalu seen from Kundasang" fetchpriority="high" class="hh-photo" />
+      <div class="hh-shade"></div>
+      <a class="hh-credit" href="https://commons.wikimedia.org/wiki/File:Gunung_Kinabalu_Sabah.jpg" target="_blank" rel="noopener">Photo: Angah hfz, CC BY-SA 4.0 (cropped)</a>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
