@@ -4,1644 +4,2311 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f0e5">
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="A little Japanese mountain village at the foot of Mount Kinabalu. Discover Japanese-inspired stays, camping, café and yukata experiences.">
-<title>Hidden Hill Kundasang — Japanese Highland Village</title>
+<meta name="theme-color" content="#F4EFE4">
+<meta name="robots" content="noindex, nofollow">
 
+<title>Hidden Hill Kundasang | Japanese Highland Village</title>
+<meta name="description" content="A little Japanese-inspired hillside escape overlooking Mount Kinabalu. Explore stays, camping, café and yukata experiences.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hidden Hill Kundasang | A Little Tokyo Above Borneo">
-<meta property="og:description" content="Japanese-inspired stays, yukata experiences and mountain views in Kundasang, Sabah.">
-<meta property="og:image" content="https://placehold.co/1200x630/f1eadb/304b3b?text=Hidden+Hill+Kundasang">
-<meta property="og:url" content="https://example.com/hidden-hill">
+<meta property="og:title" content="Hidden Hill Kundasang | A Japanese Highland Escape">
+<meta property="og:description" content="Discover a little Tokyo hidden in the highlands of Kundasang.">
+<meta property="og:image" content="assets/og-preview.jpg">
+<meta property="og:url" content="">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Change og:url and og:image when going live. -->
 
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- CHANGE og:url AND og:image WHEN GOING LIVE -->
+
 <script>
 tailwind.config = {
   theme: {
     extend: {
       colors: {
-        bg: '#F5F0E5',
+        bg: '#F4EFE4',
         bgCard: '#FFFCF5',
         bgDeep: '#E9E1D1',
-        ink: '#252C26',
-        inkSoft: '#687268',
-        accent: '#B84737',
-        accentDark: '#87382D',
-        brand: '#49634C',
+        ink: '#282D28',
+        inkSoft: '#6D7469',
+        accent: '#B74736',
+        accentDark: '#873326',
+        brand: '#526C55',
         brandLight: '#DCE5D5',
-        night: '#202B43',
-        lantern: '#E8A64B',
-        sakura: '#EBD0CC'
+        night: '#202B40',
+        lantern: '#E7A94D',
+        sakura: '#E8C5C2'
       },
       fontFamily: {
-        heading: ['Shippori Mincho', 'Zen Old Mincho', 'Noto Serif SC', 'serif'],
-        body: ['Nunito Sans', 'Zen Kaku Gothic New', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
-      },
-      boxShadow: {
-        soft: '0 12px 40px rgba(38,48,38,.08)',
-        card: '0 8px 30px rgba(38,48,38,.07)'
+        heading: ['Shippori Mincho', 'Noto Serif SC', 'serif'],
+        sans: ['Nunito Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
       }
     }
   }
 };
 </script>
 
+<script src="https://cdn.tailwindcss.com"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-
-<script type="application/ld+json" id="businessSchema">
-{
-  "@context":"https://schema.org",
-  "@type":"LodgingBusiness",
-  "name":"Hidden Hill Kundasang",
-  "telephone":"+60000000000",
-  "address":{
-    "@type":"PostalAddress",
-    "streetAddress":"Kg. Dondon Kasigau",
-    "postalCode":"89308",
-    "addressLocality":"Kundasang, Ranau",
-    "addressRegion":"Sabah",
-    "addressCountry":"MY"
-  }
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#F5F0E5;
-  --card:#FFFCF5;
-  --deep:#E9E1D1;
-  --ink:#252C26;
-  --muted:#687268;
-  --red:#B84737;
-  --green:#49634C;
-  --green-light:#DCE5D5;
-  --night:#202B43;
-  --lantern:#E8A64B;
-  --sakura:#EBD0CC;
-  --header-height:76px;
-  --demo-bottom-height:40px;
+  --bg: #F4EFE4;
+  --bg-card: #FFFCF5;
+  --bg-deep: #E9E1D1;
+  --ink: #282D28;
+  --ink-soft: #6D7469;
+  --accent: #B74736;
+  --accent-dark: #873326;
+  --brand: #526C55;
+  --brand-light: #DCE5D5;
+  --night: #202B40;
+  --lantern: #E7A94D;
+  --sakura: #E8C5C2;
+  --header-height: 76px;
 }
-* { box-sizing:border-box; }
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
-}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Nunito Sans','Zen Kaku Gothic New','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
-  overflow-x:hidden;
-}
-body.locked { overflow:hidden; }
-h1,h2,h3,h4,.serif {
-  font-family:'Shippori Mincho','Zen Old Mincho','Noto Serif SC',serif;
-}
-button,input,select,textarea { font:inherit; }
-button { cursor:pointer; }
-img { display:block; max-width:100%; }
-a { color:inherit; text-decoration:none; }
-::selection { background:#B84737;color:white; }
 
-.demo-top {
-  position:sticky;top:0;z-index:1000;
-  min-height:38px;
-  display:flex;align-items:center;justify-content:center;
-  padding:7px 16px;
-  text-align:center;
-  background:#292E28;color:#fff;
-  font-size:10px;letter-spacing:.055em;
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
-.demo-bottom {
-  position:fixed;bottom:0;left:0;right:0;z-index:999;
-  min-height:36px;
-  display:flex;align-items:center;justify-content:center;
-  padding:7px 12px;
-  text-align:center;
-  color:#fff;background:#292E28;
-  font-size:9px;letter-spacing:.045em;
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Nunito Sans','Noto Sans SC',sans-serif;
+  overflow-x: hidden;
 }
-.site-header {
-  position:sticky;top:38px;z-index:100;
-  height:76px;
-  display:flex;align-items:center;
-  background:rgba(245,240,229,.94);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(37,44,38,.08);
-  transition:box-shadow .25s;
+
+body.modal-open { overflow: hidden; }
+
+h1,h2,h3,h4,.serif {
+  font-family: 'Shippori Mincho','Noto Serif SC',serif;
 }
-.site-header.scrolled { box-shadow:0 5px 24px rgba(0,0,0,.08); }
-.header-inner {
-  max-width:1440px;width:100%;margin:auto;padding:0 5%;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
+
+button,input,select,textarea { font: inherit; }
+
+button { cursor: pointer; }
+
+img {
+  display: block;
+  max-width: 100%;
 }
-.logo-mark { display:flex;align-items:center;gap:11px; }
-.logo-symbol {
-  width:39px;height:39px;border:1px solid var(--red);
-  border-radius:50%;display:grid;place-items:center;
-  color:var(--red);font-size:20px;
+
+a { color: inherit; text-decoration: none; }
+
+::selection {
+  background: var(--brand-light);
+  color: var(--ink);
 }
-.logo-name { font-family:'Shippori Mincho',serif;font-size:18px;font-weight:700;line-height:1.15; }
-.logo-sub { font-size:8px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase; }
-.nav-links { display:flex;align-items:center;gap:25px;font-size:12px;font-weight:700; }
-.nav-links a { transition:color .2s; }
-.nav-links a:hover { color:var(--red); }
-.header-actions { display:flex;align-items:center;gap:10px; }
-.lang-btn,.outline-btn {
-  border:1px solid rgba(37,44,38,.22);border-radius:30px;
-  padding:9px 14px;font-size:11px;font-weight:800;background:transparent;
+
+.washi {
+  background-color: var(--bg-card);
+  background-image:
+    radial-gradient(rgba(83,91,70,.055) .7px,transparent .7px);
+  background-size: 7px 7px;
 }
-.primary-btn {
-  border:0;border-radius:30px;padding:12px 22px;
-  background:var(--green);color:white;font-size:12px;font-weight:800;
-  transition:transform .2s,background .2s;
+
+.seigaiha {
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 22px, rgba(82,108,85,.10) 23px, transparent 24px),
+    radial-gradient(circle at 50% 100%, transparent 12px, rgba(82,108,85,.08) 13px, transparent 14px);
+  background-size: 48px 24px;
 }
-.primary-btn:hover { background:#344B37;transform:translateY(-2px); }
-.red-btn { background:var(--red);color:white; }
-.red-btn:hover { background:var(--accent-dark); }
-.mobile-menu { display:none; }
+
+.jp-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 18px auto;
+}
+
+.washi-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border: 1px solid rgba(82,108,85,.25);
+  border-radius: 4px 14px 4px 14px;
+  background: var(--bg-card);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.section-kicker {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Shippori Mincho',serif;
+  font-size: clamp(2rem,4vw,3.5rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.muted { color: var(--ink-soft); }
+
+.btn-primary {
+  background: var(--brand);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 3px 15px 3px 15px;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.btn-primary:hover {
+  background: #3E5742;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  padding: 12px 20px;
+  border-radius: 3px 15px 3px 15px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.btn-outline:hover {
+  background: var(--brand-light);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid rgba(40,45,40,.08);
+  border-radius: 5px 22px 5px 22px;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: linear-gradient(130deg,#D8DFCE,#B9C6B0,#E8D6C0);
+}
+
+.image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #D8DFCE;
+}
+
+.image-wrap img {
+  filter: blur(12px);
+  opacity: .5;
+  transition: filter .7s, opacity .7s, transform 1.2s;
+}
+
+.image-wrap img.loaded {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.image-wrap:hover img {
+  transform: scale(1.045);
+}
+
+.concept-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(32,43,64,.82);
+  color: white;
+  padding: 5px 9px;
+  font-size: 10px;
+  border-radius: 3px;
+  letter-spacing: .06em;
+  z-index: 2;
+}
 
 .hero {
-  position:relative;min-height:calc(100svh - 114px);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;color:white;
-  background:#43594C;
+  position: relative;
+  min-height: min(850px,100svh);
+  display: flex;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+  background: #697C71;
 }
-.hero-scene,.hero-night-scene {
-  position:absolute;inset:0;
-  background-size:cover;background-position:center;
-  transition:opacity 1.2s ease;
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg,#D7C9AC,#8B9B87 55%,#455F55);
 }
-.hero-scene {
-  opacity:1;
-  background-image:
-    linear-gradient(90deg,rgba(19,34,28,.66),rgba(19,34,28,.1)),
-    linear-gradient(0deg,rgba(19,34,28,.5),transparent 65%),
-    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85');
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenburns 24s ease-in-out infinite alternate;
 }
-.hero-night-scene {
-  opacity:0;
-  background-image:
-    linear-gradient(90deg,rgba(13,20,39,.78),rgba(13,20,39,.18)),
-    linear-gradient(0deg,rgba(13,20,39,.65),transparent),
-    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85');
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,rgba(20,32,29,.66),rgba(20,32,29,.18) 75%),
+    linear-gradient(0deg,rgba(20,32,29,.48),transparent 65%);
 }
-.hero.night .hero-scene { opacity:0; }
-.hero.night .hero-night-scene { opacity:1; }
-.hero-scene::after,.hero-night-scene::after {
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(0deg,rgba(0,0,0,.28),transparent 55%);
-}
+
 .hero-content {
-  position:relative;z-index:2;
-  width:100%;max-width:1150px;
-  padding:70px 7% 170px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 100px 24px 160px;
 }
-.hero-kicker {
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:#F0D8B8;margin-bottom:24px;
-}
-.hero h1 {
-  max-width:850px;font-size:clamp(43px,7vw,92px);
-  line-height:1.12;font-weight:500;letter-spacing:-.04em;
-  margin:0 0 23px;
-}
-.hero-description {
-  font-size:15px;line-height:1.8;max-width:520px;
-  color:rgba(255,255,255,.89);
-}
-.hero-cta { display:flex;gap:12px;flex-wrap:wrap;margin-top:30px; }
-.hero-cta .primary-btn { background:var(--red); }
-.hero-note { margin-top:24px;font-size:10px;color:rgba(255,255,255,.8); }
-.hero-toggle {
-  position:absolute;z-index:5;top:28px;right:5%;
-  display:flex;align-items:center;gap:8px;
-  border:1px solid rgba(255,255,255,.6);
-  background:rgba(20,30,26,.3);color:white;
-  backdrop-filter:blur(10px);
-  padding:10px 15px;border-radius:30px;font-size:11px;
-}
-.hero-search-wrap {
-  position:absolute;z-index:8;bottom:-1px;left:50%;
-  transform:translateX(-50%);width:min(1120px,90%);
-}
-.search-panel {
-  display:grid;grid-template-columns:1.15fr 1.15fr .8fr .8fr auto;
-  gap:0;background:var(--card);color:var(--ink);
-  border-radius:17px 17px 0 0;padding:18px;
-  box-shadow:0 -10px 45px rgba(0,0,0,.15);
-}
-.search-field { padding:5px 15px;border-right:1px solid #e6e0d5;min-width:0; }
-.search-field label {
-  display:block;font-size:9px;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:7px;
-}
-.search-field input,.search-field select {
-  width:100%;border:0;outline:0;background:transparent;
-  color:var(--ink);font-size:13px;font-weight:700;min-width:0;
-}
-.search-field select { cursor:pointer; }
-.search-button { align-self:center;white-space:nowrap; }
-.search-tabs { display:flex;gap:6px;margin-bottom:9px; }
-.search-tab {
-  border:1px solid #dcd6c9;border-radius:20px;
-  padding:6px 13px;font-size:10px;font-weight:800;
-  background:transparent;color:var(--muted);
-}
-.search-tab.active { background:var(--green);border-color:var(--green);color:white; }
-.night .hero-kicker { color:#F3C982; }
-
-.section { padding:100px 6%; }
-.section-inner { max-width:1200px;margin:auto; }
-.section-kicker {
-  color:var(--red);font-size:10px;font-weight:800;
-  letter-spacing:.25em;text-transform:uppercase;margin-bottom:14px;
-}
-.section-title { font-size:clamp(32px,4vw,52px);line-height:1.25;font-weight:500;margin:0 0 16px; }
-.section-desc { color:var(--muted);font-size:14px;line-height:1.9;max-width:650px; }
-.section-heading { margin-bottom:48px; }
-.jp-divider { width:52px;height:2px;background:var(--red);margin:22px 0; }
-.washi-tag {
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px;background:#eee6d6;
-  border:1px solid #e0d5c2;border-radius:4px;
-  font-size:9px;letter-spacing:.1em;font-weight:800;color:#5a6655;
-}
-.seigaiha {
-  background-image:radial-gradient(circle at 100% 150%,transparent 23%,rgba(73,99,76,.09) 24%,rgba(73,99,76,.09) 26%,transparent 27%,transparent 34%,rgba(73,99,76,.09) 35%,rgba(73,99,76,.09) 37%,transparent 38%);
-  background-size:42px 22px;
-}
-.story-grid { display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center; }
-.story-visual {
-  min-height:510px;position:relative;overflow:hidden;
-  border-radius:3px;background:linear-gradient(140deg,#82968b,#d9d0b8 50%,#6c806d);
-}
-.story-visual::before {
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(0deg,rgba(22,36,28,.38),transparent 65%);
-}
-.story-visual-label {
-  position:absolute;bottom:25px;left:25px;color:white;
-  font-family:'Shippori Mincho',serif;font-size:25px;
-}
-.pullquote {
-  min-height:430px;display:grid;place-items:center;
-  text-align:center;color:white;padding:70px 10%;
-  background:linear-gradient(110deg,rgba(27,42,32,.72),rgba(27,42,32,.2)),
-  url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2000&q=85') center/cover;
-}
-.pullquote blockquote {
-  max-width:850px;font-family:'Shippori Mincho',serif;
-  font-size:clamp(30px,5vw,57px);line-height:1.5;
-}
-.pullquote small { display:block;margin-top:25px;font-family:'Nunito Sans',sans-serif;font-size:10px;letter-spacing:.2em; }
-
-.unit-tabs,.gallery-filters { display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px; }
-.pill-tab {
-  border:1px solid #d7d1c4;border-radius:30px;
-  padding:10px 18px;font-size:11px;font-weight:800;
-  background:transparent;color:var(--muted);
-}
-.pill-tab.active { background:var(--green);color:white;border-color:var(--green); }
-.unit-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:22px; }
-.unit-card,.content-card {
-  background:var(--card);border:1px solid rgba(40,50,40,.07);
-  box-shadow:var(--shadow,0 8px 30px rgba(38,48,38,.06));
-  overflow:hidden;border-radius:5px;
-}
-.unit-image {
-  height:235px;position:relative;
-  background:linear-gradient(140deg,#b7c3a9,#7e927d,#ded0b5);
-}
-.unit-image::after {
-  content:"Concept image";position:absolute;bottom:12px;left:12px;
-  padding:5px 8px;background:rgba(255,255,255,.9);
-  border-radius:3px;font-size:9px;color:#454b42;
-}
-.unit-body { padding:24px; }
-.unit-name { font-family:'Shippori Mincho',serif;font-size:23px;margin-bottom:5px; }
-.unit-story { color:var(--muted);font-size:12px;line-height:1.7;min-height:42px; }
-.unit-badges { display:flex;flex-wrap:wrap;gap:7px;margin:16px 0; }
-.unit-price { font-size:18px;font-weight:800; }
-.unit-price small { font-size:10px;color:var(--muted);font-weight:500; }
-.unit-footer { display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:10px; }
-.unit-detail-btn {
-  background:transparent;border:1px solid var(--green);color:var(--green);
-  border-radius:30px;padding:10px 15px;font-size:10px;font-weight:800;
-}
-.unit-tip { color:#846343;font-size:10px;margin-top:10px; }
-
-.rate-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
-.rate-card { padding:27px;background:var(--card);border:1px solid #e0d8c8;border-radius:5px; }
-.rate-card.featured { border:1.5px solid var(--red); }
-.rate-card h3 { font-family:'Shippori Mincho',serif;font-size:24px; }
-.rate-card p,.rate-card li { font-size:12px;line-height:1.8;color:var(--muted); }
-.rate-card ul { padding-left:18px; }
-.addon-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:13px; }
-.addon-card { padding:18px;background:var(--card);border:1px solid #e3dccf;border-radius:5px; }
-.addon-card h4 { font-family:'Shippori Mincho',serif;font-size:16px; }
-.addon-card p { font-size:10px;color:var(--muted);margin-top:6px; }
-.addon-card button { margin-top:13px;font-size:10px;color:var(--red);font-weight:800; }
-
-.camp-banner {
-  display:grid;grid-template-columns:1fr 1fr;
-  background:var(--night);color:white;min-height:400px;
-}
-.camp-copy { padding:65px 10%;align-self:center; }
-.camp-copy p { color:#d2d6dc;font-size:13px;line-height:1.9; }
-.camp-visual { background:linear-gradient(140deg,#24344b,#87938b 60%,#d6a969);position:relative; }
-.camp-visual::after { content:"Concept image";position:absolute;bottom:15px;left:15px;background:#fff;color:#333;padding:5px 9px;font-size:9px; }
-
-.dayvisit-panel {
-  background:#e7e9dc;padding:50px;
-  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
-}
-.dayvisit-panel h3 { font-size:34px; }
-.ticket-price { font-family:'Shippori Mincho',serif;font-size:35px;color:var(--red); }
-
-.photo-map {
-  position:relative;background:#dfe7d6;border-radius:10px;
-  overflow:hidden;min-height:530px;padding:35px;
-}
-.photo-map svg { width:100%;height:100%;position:absolute;inset:0; }
-.map-pin {
-  position:absolute;z-index:2;
-  width:39px;height:39px;border-radius:50%;
-  border:2px solid white;background:var(--red);color:white;
-  box-shadow:0 4px 12px #52634b55;
-  display:grid;place-items:center;font-size:15px;
-  transition:transform .2s;
-}
-.map-pin:hover { transform:scale(1.17); }
-.map-pin.active { background:var(--green);transform:scale(1.18); }
-.map-popup {
-  position:absolute;z-index:5;bottom:20px;left:20px;right:20px;
-  background:var(--card);padding:17px;border-radius:7px;
-  display:none;box-shadow:0 8px 25px #0002;
-}
-.map-popup.show { display:flex;gap:15px;align-items:center; }
-.map-popup-image { width:95px;height:85px;flex-shrink:0;background:linear-gradient(140deg,#839c7f,#e4d4b7);border-radius:4px; }
-.map-popup h4 { font-size:17px; }
-.map-popup p { font-size:10px;color:var(--muted); }
-
-.yukata-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
-.yukata-step { position:relative; }
-.yukata-image { aspect-ratio:4/5;background:linear-gradient(145deg,#b7c7b1,#e9c9bf,#d3b98c);position:relative; }
-.yukata-image::after {
-  content:"Concept image";position:absolute;bottom:12px;left:12px;
-  padding:5px 8px;background:white;font-size:9px;
-}
-.step-number { color:var(--red);font-size:10px;letter-spacing:.2em;margin-top:18px; }
-.yukata-step h3 { font-size:22px;margin-top:8px; }
-.yukata-step p { font-size:12px;color:var(--muted);line-height:1.7;margin-top:7px; }
-
-.gallery-grid {
-  display:grid;grid-template-columns:repeat(4,1fr);
-  grid-auto-rows:180px;gap:12px;
-}
-.gallery-item {
-  position:relative;overflow:hidden;cursor:pointer;
-  background:linear-gradient(145deg,#819783,#d8c8ac);
-}
-.gallery-item:nth-child(1),.gallery-item:nth-child(6) { grid-row:span 2; }
-.gallery-item:nth-child(3) { grid-column:span 2; }
-.gallery-art {
-  position:absolute;inset:0;
-  background:linear-gradient(140deg,#809681,#c7c8ae 45%,#9a806c);
-  transition:transform .6s;
-}
-.gallery-item:hover .gallery-art { transform:scale(1.07); }
-.gallery-caption {
-  position:absolute;bottom:0;left:0;right:0;
-  padding:35px 14px 13px;color:white;font-size:12px;font-weight:800;
-  background:linear-gradient(transparent,rgba(0,0,0,.7));
-}
-.concept-label {
-  position:absolute;top:10px;left:10px;
-  background:rgba(255,255,255,.92);color:#333;
-  font-size:8px;padding:5px 8px;letter-spacing:.05em;
-}
-.lightbox {
-  position:fixed;inset:0;z-index:2000;background:rgba(13,18,17,.96);
-  display:none;align-items:center;justify-content:center;padding:25px;
-}
-.lightbox.open { display:flex; }
-.lightbox-content { max-width:950px;width:100%;text-align:center;color:white; }
-.lightbox-art { height:min(70vh,650px);background:linear-gradient(140deg,#839783,#e1d0b2); }
-.lightbox-controls { display:flex;justify-content:center;gap:20px;align-items:center;margin-top:15px; }
-.lightbox button { border:1px solid #ffffff66;color:white;padding:9px 16px;border-radius:30px;background:transparent; }
-.lightbox-close { position:absolute;top:25px;right:25px; }
-
-.calendar-shell { display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:start; }
-.calendar-card,.calendar-summary { background:var(--card);padding:25px;border:1px solid #e3dccf;border-radius:5px; }
-.calendar-top { display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px; }
-.calendar-months { display:grid;grid-template-columns:1fr 1fr;gap:25px; }
-.month-title { font-family:'Shippori Mincho',serif;font-size:18px;margin-bottom:14px; }
-.calendar-grid { display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center; }
-.calendar-grid span { font-size:9px;color:var(--muted);padding:7px 0; }
-.calendar-day {
-  border:0;background:transparent;border-radius:4px;
-  min-height:32px;font-size:11px;color:var(--ink);
-}
-.calendar-day:hover:not(:disabled) { background:var(--green-light); }
-.calendar-day.selected { background:var(--green);color:white; }
-.calendar-day.today { outline:1px solid var(--red); }
-.calendar-day.booked {
-  background:repeating-linear-gradient(135deg,#e6d8d2,#e6d8d2 4px,#f7efec 4px,#f7efec 8px);
-  text-decoration:line-through;color:#9a7770;cursor:not-allowed;
-}
-.calendar-day:disabled { opacity:.3;cursor:not-allowed; }
-.calendar-summary h3 { font-family:'Shippori Mincho',serif;font-size:24px; }
-.calendar-summary p { font-size:12px;color:var(--muted);line-height:1.8; }
-.calendar-price { font-size:25px;font-weight:800;margin:20px 0; }
-.availability-status { padding:11px 13px;background:#edf1e8;color:#3e6847;font-size:11px;border-radius:4px;margin:15px 0; }
-.availability-status.warning { background:#f9e9e4;color:#973c30; }
-
-.offer-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:17px; }
-.offer-card { padding:27px;background:var(--card);border:1px solid #e0d8c8; }
-.offer-card strong { font-family:'Shippori Mincho',serif;font-size:40px;color:var(--red); }
-.offer-card h3 { font-size:17px;margin:8px 0; }
-.offer-card p { font-size:11px;color:var(--muted);line-height:1.7; }
-.promo-input { display:flex;gap:8px;max-width:420px;margin-top:25px; }
-.promo-input input { flex:1;min-width:0;padding:13px;border:1px solid #ddd3c4;background:var(--card);border-radius:4px; }
-.promo-message { font-size:11px;margin-top:10px;color:var(--green); }
-
-.feature-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
-.feature-card { padding:25px;background:var(--card);border:1px solid #e7e0d3; }
-.feature-icon { font-size:25px;margin-bottom:15px; }
-.feature-card h3 { font-size:19px;margin-bottom:8px; }
-.feature-card p { color:var(--muted);font-size:11px;line-height:1.8; }
-
-.road-guide {
-  background:#eee4d3;border-left:4px solid var(--red);
-  padding:28px;display:grid;grid-template-columns:auto 1fr;gap:18px;
-}
-.road-icon { font-size:28px; }
-.road-guide h3 { font-family:'Shippori Mincho',serif;font-size:23px; }
-.road-guide p { font-size:12px;line-height:1.9;color:#565e53;margin-top:9px; }
-
-.review-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:17px; }
-.review-card { padding:25px;background:var(--card);border:1px solid #e5ded1; }
-.review-card p { font-family:'Shippori Mincho',serif;font-size:17px;line-height:1.7; }
-.review-card small { display:block;color:var(--muted);font-size:10px;margin-top:15px; }
-.sample-note { font-size:10px;color:var(--muted);margin-bottom:20px; }
-
-.nearby-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:13px; }
-.nearby-card { padding:20px;background:var(--card);border:1px solid #e5ded1; }
-.nearby-card h4 { font-family:'Shippori Mincho',serif;font-size:17px; }
-.nearby-card p { font-size:10px;color:var(--muted);margin-top:8px; }
-.weather-box { margin-top:20px;padding:20px;background:#e5e9df;border-radius:4px;font-size:12px; }
-
-.cafe-grid { display:grid;grid-template-columns:1fr 1fr;gap:30px; }
-.menu-row { display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #ddd4c4;font-size:12px; }
-.menu-row small { display:block;color:var(--muted);margin-top:4px; }
-
-.site-footer { background:#26362C;color:white;padding:70px 6% 100px; }
-.footer-grid { max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px; }
-.site-footer p,.site-footer a { color:#d1d9d0;font-size:11px;line-height:2; }
-.site-footer h3 { font-family:'Shippori Mincho',serif;font-size:23px;margin-bottom:15px; }
-.footer-bottom { max-width:1200px;margin:40px auto 0;padding-top:20px;border-top:1px solid #ffffff30;font-size:10px;color:#c3ccc3; }
-
-.mobile-bottom-nav {
-  position:fixed;bottom:36px;left:0;right:0;z-index:990;
-  display:none;background:rgba(255,252,245,.97);
-  border-top:1px solid #ddd4c4;backdrop-filter:blur(12px);
-  padding:7px 5px;
-}
-.mobile-nav-inner { display:flex;justify-content:space-around;align-items:center;position:relative; }
-.mobile-nav-link {
-  position:relative;z-index:2;display:flex;flex-direction:column;
-  align-items:center;gap:3px;padding:6px 10px;
-  color:var(--muted);font-size:9px;font-weight:800;
-}
-.mobile-nav-link.active { color:var(--red); }
-.nav-pill {
-  position:absolute;left:0;top:0;bottom:0;width:20%;
-  background:#f2e4d9;border-radius:12px;
-  transition:transform .25s;
-}
-.booking-count {
-  position:absolute;top:-2px;right:0;
-  background:var(--red);color:white;border-radius:20px;
-  min-width:15px;height:15px;display:grid;place-items:center;
-  font-size:8px;
-}
-
-.overlay {
-  position:fixed;inset:0;z-index:1500;
-  background:rgba(18,24,20,.65);display:none;
-  align-items:center;justify-content:center;padding:18px;
-}
-.overlay.open { display:flex; }
-.modal {
-  background:var(--card);width:min(720px,100%);
-  max-height:90vh;overflow-y:auto;border-radius:8px;
-  padding:30px;position:relative;
-}
-.modal-close {
-  position:absolute;top:15px;right:17px;
-  border:0;background:transparent;font-size:24px;color:var(--ink);
-}
-.modal-title { font-family:'Shippori Mincho',serif;font-size:29px;margin-bottom:8px; }
-.modal-subtitle { color:var(--muted);font-size:11px;margin-bottom:25px; }
-.form-grid { display:grid;grid-template-columns:1fr 1fr;gap:15px; }
-.form-field { display:flex;flex-direction:column;gap:6px; }
-.form-field.full { grid-column:1/-1; }
-.form-field label { font-size:10px;font-weight:800;color:#566052; }
-.form-field input,.form-field select,.form-field textarea {
-  padding:12px;border:1px solid #ddd5c7;
-  border-radius:4px;background:white;outline-color:var(--green);
-  font-size:12px;min-width:0;
-}
-.form-field textarea { min-height:85px;resize:vertical; }
-.modal-actions { display:flex;justify-content:space-between;gap:12px;margin-top:25px; }
-.step-indicator { display:flex;gap:8px;margin-bottom:25px; }
-.step-dot { flex:1;height:4px;background:#e2ded3;border-radius:10px; }
-.step-dot.active { background:var(--green); }
-.booking-drawer {
-  position:fixed;inset:0;z-index:1600;
-  display:none;justify-content:flex-end;
-  background:rgba(18,24,20,.6);
-}
-.booking-drawer.open { display:flex; }
-.drawer-panel {
-  width:min(600px,100%);height:100%;overflow-y:auto;
-  background:var(--bg);padding:30px;
-  animation:slideDrawer .3s ease;
-}
-@keyframes slideDrawer { from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1} }
-.drawer-tabs { display:flex;gap:8px;margin:20px 0; }
-.drawer-tab { flex:1;padding:12px;border:1px solid #d7d0c3;background:transparent;border-radius:4px;font-size:11px;font-weight:800; }
-.drawer-tab.active { background:var(--green);color:white; }
-.payment-box { padding:20px;background:white;border:1px solid #e3dccf;margin-top:20px; }
-.bank-number { font-weight:800;letter-spacing:.07em;margin:10px 0; }
-.upload-zone { padding:20px;border:1px dashed #9ba996;background:#f3f5ee;text-align:center;border-radius:5px;font-size:11px; }
-.upload-preview { max-width:100%;max-height:190px;object-fit:contain;margin:12px auto;display:none; }
-.receipt-name { font-size:10px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere; }
-.price-breakdown { margin-top:20px;border-top:1px solid #ddd4c4;padding-top:15px; }
-.price-line { display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px; }
-.price-line.total { border-top:1px solid #d8d0c3;padding-top:15px;font-weight:900;font-size:17px; }
-.demo-status { background:#f8e8e2;color:#8d3d31;padding:10px;border-radius:4px;font-size:10px;font-weight:800; }
-.voucher-preview {
-  background:white;color:#26342b;padding:28px;
-  border:1px solid #e0d9cd;border-radius:5px;
-}
-.voucher-brand { font-family:'Shippori Mincho',serif;font-size:27px; }
-.voucher-id { color:var(--muted);font-size:10px;margin-top:8px; }
-.voucher-details { margin:20px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:15px 0; }
-.voucher-row { display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:11px; }
-.voucher-actions { display:flex;flex-wrap:wrap;gap:8px;margin-top:20px; }
-.voucher-actions button { flex:1;min-width:120px; }
-.qr-placeholder {
-  width:145px;height:145px;margin:15px auto;
-  background:repeating-conic-gradient(#333 0 25%,white 0 50%) 0 0/12px 12px;
-  border:7px solid white;outline:1px solid #ddd;
-}
-.toast-container {
-  position:fixed;right:18px;bottom:90px;z-index:3000;
-  display:flex;flex-direction:column;gap:8px;
-}
-.toast {
-  background:#26362c;color:white;padding:13px 18px;
-  border-radius:5px;font-size:11px;box-shadow:0 5px 20px #0002;
-  animation:toastIn .25s ease;max-width:320px;
-}
-@keyframes toastIn { from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)} }
-.reveal { opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s; }
-.reveal.visible { opacity:1;transform:translateY(0); }
-.qr-section { display:flex;gap:25px;align-items:center;flex-wrap:wrap; }
-.owner-demo { display:none; }
-.owner-demo.visible { display:block; }
-.owner-panel { background:white;padding:25px;border:1px solid #ddd;margin:25px; }
 
 @keyframes kenburns {
-  from { transform:scale(1); }
-  to { transform:scale(1.11); }
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
 }
-.hero-scene,.hero-night-scene { animation:kenburns 28s ease-in-out infinite alternate; }
-.blur-image { filter:blur(10px);transition:filter .7s; }
-.blur-image.loaded { filter:blur(0); }
 
-body.night-theme { --bg:#EAE8E0;--card:#F8F5EC;--red:#9C5039;--green:#34485E;--green-light:#dce2e7; }
-body.night-theme .site-header { background:rgba(233,232,225,.95); }
+.night-mode .hero-bg {
+  background: linear-gradient(145deg,#1E2B43,#303C50,#69513C);
+}
 
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { scroll-behavior:auto!important;animation:none!important;transition:none!important; }
-  .reveal { opacity:1;transform:none; }
+.night-mode .hero-bg img {
+  filter: brightness(.4) saturate(.8);
 }
-@media(max-width:950px) {
-  .nav-links { gap:12px; }
-  .unit-grid { grid-template-columns:repeat(2,1fr); }
-  .addon-grid { grid-template-columns:repeat(2,1fr); }
-  .nearby-grid { grid-template-columns:repeat(2,1fr); }
-  .calendar-months { gap:10px; }
-  .search-panel { grid-template-columns:repeat(3,1fr); }
-  .search-button { grid-column:1/-1;width:100%; }
-  .search-field:nth-child(3) { border-right:0; }
+
+.night-mode .hero-bg::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    radial-gradient(circle at 75% 25%,rgba(231,169,77,.3),transparent 30%),
+    linear-gradient(0deg,rgba(21,29,44,.5),transparent);
 }
-@media(max-width:680px) {
-  :root { --header-height:64px; }
-  .demo-top { font-size:8px;min-height:38px;padding:6px; }
-  .site-header { top:38px;height:64px; }
-  .header-inner { padding:0 5%; }
-  .logo-name { font-size:15px; }
-  .logo-sub { font-size:7px; }
-  .logo-symbol { width:33px;height:33px;font-size:16px; }
-  .nav-links { display:none; }
-  .mobile-menu { display:block;border:0;background:transparent;font-size:23px; }
-  .header-actions .lang-btn { padding:8px 10px;font-size:9px; }
-  .header-actions .primary-btn { display:none; }
-  .hero { min-height:790px;align-items:flex-start; }
-  .hero-content { padding:95px 7% 250px; }
-  .hero h1 { font-size:49px; }
-  .hero-description { font-size:13px; }
-  .hero-kicker { font-size:9px; }
-  .hero-toggle { top:17px;right:5%; }
-  .hero-search-wrap { width:100%; }
-  .search-panel { grid-template-columns:1fr 1fr;padding:13px;gap:5px; }
-  .search-field { padding:8px;border-right:0;border-bottom:1px solid #e6e0d5; }
-  .search-field:last-of-type { border-bottom:0; }
-  .search-button { grid-column:1/-1; }
-  .section { padding:70px 6%; }
-  .story-grid,.camp-banner,.dayvisit-panel,.cafe-grid { grid-template-columns:1fr; }
-  .story-grid { gap:30px; }
-  .story-visual { min-height:350px; }
-  .camp-visual { min-height:260px; }
-  .dayvisit-panel { padding:30px 23px; }
-  .unit-grid,.yukata-grid { grid-template-columns:1fr; }
-  .unit-image { height:250px; }
-  .rate-grid,.offer-grid,.review-grid,.feature-grid { grid-template-columns:1fr; }
-  .addon-grid { grid-template-columns:1fr 1fr; }
-  .gallery-grid { grid-template-columns:repeat(2,1fr);grid-auto-rows:145px; }
-  .gallery-item:nth-child(3) { grid-column:span 1; }
-  .calendar-shell { grid-template-columns:1fr; }
-  .calendar-months { grid-template-columns:1fr; }
-  .photo-map { min-height:430px;padding:10px; }
-  .nearby-grid { grid-template-columns:1fr 1fr; }
-  .footer-grid { grid-template-columns:1fr;gap:25px; }
-  .mobile-bottom-nav { display:block; }
-  .demo-bottom { font-size:8px;min-height:36px; }
-  .modal { padding:22px 17px; }
-  .form-grid { grid-template-columns:1fr; }
-  .form-field.full { grid-column:auto; }
-  .drawer-panel { padding:22px 16px 80px; }
-  .pullquote { min-height:350px; }
-  .pullquote blockquote { font-size:32px; }
-  .toast-container { bottom:85px;left:12px;right:12px; }
+
+.night-mode .hero-content { color: #FFF7E7; }
+
+.night-mode .washi-tag {
+  background: #25354A;
+  color: #F7E9CC;
+  border-color: #D7A45D;
+}
+
+.availability-search {
+  position: relative;
+  z-index: 5;
+  margin: -85px auto 0;
+  max-width: 1120px;
+  background: var(--bg-card);
+  box-shadow: 0 15px 55px rgba(35,45,34,.15);
+  border-radius: 5px 24px 5px 24px;
+  padding: 24px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid #D9D7CA;
+  background: #FFFEFA;
+  padding: 12px;
+  border-radius: 5px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.field:focus {
+  outline: 2px solid rgba(82,108,85,.3);
+  border-color: var(--brand);
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.tab-btn {
+  padding: 11px 18px;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tab-btn.active {
+  color: var(--brand);
+  border-color: var(--accent);
+}
+
+.rate-toggle {
+  display: flex;
+  padding: 4px;
+  background: #EAE8DC;
+  border-radius: 30px;
+  gap: 3px;
+}
+
+.rate-toggle button {
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rate-toggle button.active {
+  background: var(--brand);
+  color: white;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(244,239,228,.95);
+  backdrop-filter: blur(14px);
+  transition: box-shadow .3s;
+}
+
+.sticky-header.scrolled {
+  box-shadow: 0 5px 25px rgba(0,0,0,.09);
+}
+
+.nav-link {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 800;
+  transition: color .2s;
+}
+
+.nav-link:hover,.nav-link.active { color: var(--accent); }
+
+.demo-top {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #24362C;
+  color: white;
+  font-size: 11px;
+  text-align: center;
+  padding: 9px 12px;
+  letter-spacing: .02em;
+}
+
+.demo-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 55;
+  background: #24362C;
+  color: white;
+  text-align: center;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+.mobile-nav {
+  position: fixed;
+  bottom: 34px;
+  left: 10px;
+  right: 10px;
+  z-index: 50;
+  background: rgba(255,252,245,.96);
+  border: 1px solid rgba(40,45,40,.1);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: 0 4px 25px rgba(0,0,0,.12);
+  padding: 9px 4px;
+  display: none;
+}
+
+.mobile-nav a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+.mobile-nav a.active { color: var(--brand); }
+
+.mobile-nav .nav-icon { font-size: 18px; }
+
+.mobile-nav .booking-count {
+  position: absolute;
+  top: -5px;
+  right: 15%;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  min-width: 16px;
+  height: 16px;
+  font-size: 9px;
+  display: grid;
+  place-items: center;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-auto-rows: 180px;
+  gap: 12px;
+}
+
+.photo-grid .gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px 18px 4px 18px;
+  cursor: pointer;
+  background: #D6DCCF;
+}
+
+.photo-grid .gallery-item:nth-child(1),
+.photo-grid .gallery-item:nth-child(6) { grid-row: span 2; }
+
+.photo-grid .gallery-item:nth-child(3) { grid-column: span 2; }
+
+.photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.photo-grid .gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-filter {
+  padding: 9px 15px;
+  border: 1px solid #D8D5C8;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gallery-filter.active {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+.map-pin {
+  cursor: pointer;
+  transition: transform .2s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-pin:hover { transform: scale(1.2); }
+
+.map-pin circle {
+  fill: var(--accent);
+  stroke: white;
+  stroke-width: 3;
+}
+
+.map-pin text {
+  fill: white;
+  font-size: 12px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.spot-card {
+  position: absolute;
+  z-index: 10;
+  width: 230px;
+  background: var(--bg-card);
+  border-radius: 6px 18px 6px 18px;
+  padding: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.16);
+  display: none;
+}
+
+.spot-card.show { display: block; }
+
+.studio-step {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px 20px 4px 20px;
+}
+
+.studio-step img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.promo-card {
+  background: linear-gradient(135deg,#526C55,#314A39);
+  color: white;
+  border-radius: 5px 22px 5px 22px;
+}
+
+.road-card {
+  background: #EEE5D5;
+  border-left: 4px solid var(--accent);
+  border-radius: 3px 16px 3px 16px;
+}
+
+.quote-band {
+  position: relative;
+  min-height: 400px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(135deg,#526C55,#243D39);
+}
+
+.quote-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(25,36,29,.65),rgba(25,36,29,.25));
+}
+
+.quote-content { position: relative; z-index: 2; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(19,28,23,.68);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-panel {
+  background: var(--bg-card);
+  width: min(100%,850px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 5px 24px 5px 24px;
+  padding: 25px;
+  position: relative;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(100%,600px);
+  background: var(--bg-card);
+  z-index: 110;
+  transform: translateX(105%);
+  transition: transform .35s ease;
+  overflow-y: auto;
+  padding: 25px;
+}
+
+.drawer.open { transform: translateX(0); }
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(20,30,25,.6);
+  display: none;
+}
+
+.drawer-overlay.open { display: block; }
+
+.toast {
+  position: fixed;
+  bottom: 95px;
+  left: 50%;
+  transform: translate(-50%,20px);
+  background: #25372C;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  font-size: 12px;
+  max-width: 90%;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.calendar-day:hover:not(.disabled):not(.booked) {
+  background: var(--brand-light);
+}
+
+.calendar-day.today {
+  outline: 2px solid var(--brand);
+}
+
+.calendar-day.selected {
+  background: var(--brand);
+  color: white;
+}
+
+.calendar-day.in-range {
+  background: #E1E8DB;
+}
+
+.calendar-day.disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.calendar-day.booked {
+  text-decoration: line-through;
+  background: repeating-linear-gradient(
+    135deg,#E8D9D2,#E8D9D2 4px,#F8F0E8 4px,#F8F0E8 8px
+  );
+  color: #9B5043;
+  cursor: not-allowed;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(12,18,16,.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: white;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-height: 78vh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.voucher-paper {
+  background: #FFFCF5;
+  border: 1px solid #D9D3C2;
+  padding: 25px;
+  border-radius: 4px;
+}
+
+.voucher-divider {
+  border-top: 1px dashed #B7B2A2;
+  margin: 16px 0;
+}
+
+@media (min-width:768px) {
+  .desktop-only { display: flex; }
+}
+
+@media (max-width:767px) {
+  :root { --header-height: 62px; }
+
+  .hero { min-height: 730px; }
+  .hero-content { padding: 100px 20px 150px; }
+
+  .availability-search {
+    margin: -70px 12px 0;
+    padding: 18px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-auto-rows: 140px;
+  }
+
+  .mobile-nav { display: flex; }
+  .desktop-only { display: none !important; }
+
+  body { padding-bottom: 94px; }
+
+  .demo-bottom { font-size: 9px; }
+  .modal-panel { padding: 18px; }
+
+  .section-title { font-size: 2.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- =====================================================
+     OWNER SHOT LIST
+     1. House at sunrise
+     2. Kinabalu view from a balcony
+     3. Torii-style gate
+     4. Tatami room
+     5. Lanterns at night
+     6. Night sky
+     7. Café corner
+     8. Cats
+     9. Camp
+     10. Hill path
+     11. Yukata portraits
+     12. Wide aerial of the hill
+
+     REPLACE all concept images with owner's actual photos.
+     Actual rooms, bathrooms and facilities MUST use real
+     owner photographs, not AI or stock imagery.
+====================================================== -->
+
+<!-- STICKY DEMO TOP BANNER -->
 <div class="demo-top" id="demoTop">
   DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO24. No real payments are accepted here.
 </div>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="#home" class="logo-mark" aria-label="Home">
-      <div class="logo-symbol">隠</div>
+<!-- HEADER -->
+<header class="sticky-header" id="siteHeader">
+  <div class="max-w-7xl mx-auto px-5 h-16 md:h-20 flex items-center justify-between">
+
+    <a href="#home" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-brand text-white grid place-items-center serif text-xl">隠</div>
       <div>
-        <div class="logo-name" data-i18n="brand">Hidden Hill</div>
-        <div class="logo-sub">KUNDASANG · SABAH</div>
+        <div class="font-heading font-bold text-sm md:text-base" data-business-name></div>
+        <div class="text-[9px] tracking-[.2em] text-inkSoft uppercase">Japanese Highland Village</div>
       </div>
     </a>
 
-    <nav class="nav-links">
-      <a href="#stay" data-i18n="navStay">Stay</a>
-      <a href="#experience" data-i18n="navExperience">Experience</a>
-      <a href="#gallery" data-i18n="navGallery">Gallery</a>
-      <a href="#availability" data-i18n="navAvailability">Availability</a>
-      <a href="#cafe" data-i18n="navCafe">Café</a>
-      <a href="#directions" data-i18n="navDirections">Visit Us</a>
+    <nav class="desktop-only items-center gap-6">
+      <a href="#stays" class="nav-link">Stays</a>
+      <a href="#campsite" class="nav-link">Camping</a>
+      <a href="#dayvisit" class="nav-link">Day Visit</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#cafe" class="nav-link">Café</a>
+      <a href="#location" class="nav-link">Location</a>
     </nav>
 
-    <div class="header-actions">
-      <select id="languageSelect" class="lang-btn" aria-label="Language">
+    <div class="flex items-center gap-2">
+      <select id="languageSelect" class="field !w-auto !py-2 !text-xs" aria-label="Language">
         <option value="en">EN</option>
         <option value="bm">BM</option>
         <option value="zh">中文</option>
       </select>
-      <button class="primary-btn" onclick="openBooking()" data-i18n="bookNow">Book Now</button>
-      <button class="mobile-menu" onclick="openBooking()" aria-label="Open booking">☰</button>
+      <button class="btn-primary !py-2 !px-4 text-xs" onclick="openBooking()">
+        <span data-i18n="bookNow">Book Now</span>
+      </button>
     </div>
   </div>
 </header>
 
-<main>
 <!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-scene" role="img" aria-label="Concept image: misty Japanese-style mountain village at sunrise"></div>
-  <div class="hero-night-scene" role="img" aria-label="Concept image: Japanese paper lanterns in a mountain village at night"></div>
+<main>
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <!-- REPLACE with owner's sunrise photo. Concept image only. -->
+    <img
+      src="assets/hero-sunrise.webp"
+      srcset="assets/hero-sunrise-768.webp 768w, assets/hero-sunrise.webp 1600w"
+      sizes="100vw"
+      width="1920"
+      height="1080"
+      alt="Concept image of a Japanese-inspired hillside house overlooking Mount Kinabalu at sunrise"
+      fetchpriority="high"
+      onerror="this.style.display='none'">
+  </div>
 
-  <button class="hero-toggle" id="dayNightToggle" onclick="toggleDayNight()">
-    <span id="toggleIcon">☀</span>
-    <span id="toggleText">Day view</span>
-  </button>
+  <div class="hero-content max-w-7xl mx-auto">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-3 mb-7">
+        <span class="w-10 h-px bg-white"></span>
+        <span class="text-xs tracking-[.25em] uppercase font-bold">A hidden escape in Kundasang</span>
+      </div>
 
-  <div class="hero-content">
-    <div class="hero-kicker" data-i18n="heroKicker">A JAPANESE HIGHLAND ESCAPE · SABAH</div>
-    <h1 data-i18n="heroTitle">Irasshaimase.<br>Welcome to Japan, hidden in Kundasang.</h1>
-    <p class="hero-description" data-i18n="heroDescription">
-      A little Tokyo mountain village at the foot of Kinabalu. Stay, wander, wear a yukata and slow down above the clouds.
+      <span class="washi-tag mb-6" data-i18n="heroTag">Japanese Highland Experience</span>
+
+      <h1 class="font-heading text-5xl md:text-7xl leading-[1.13] mt-6 mb-6">
+        Irasshaimase.<br>
+        Welcome to Japan,<br>
+        <span class="text-[#F0D5A9]">hidden in Kundasang.</span>
+      </h1>
+
+      <p class="text-sm md:text-lg max-w-xl leading-relaxed text-white/90">
+        A little Tokyo mountain village at the foot of Kinabalu. Stay, explore, dress up and slow down.
+      </p>
+
+      <p class="text-xs mt-3 text-white/70">Irasshaimase (いらっしゃいませ) · Welcome</p>
+
+      <div class="flex flex-wrap items-center gap-3 mt-8">
+        <button onclick="openBooking('stay')" class="btn-primary !bg-[#F4EFE4] !text-ink">
+          Explore & Book →
+        </button>
+        <a href="#gallery" class="border border-white/70 px-6 py-3 rounded-sm text-sm font-bold hover:bg-white/10">
+          Explore the Village
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 mt-10 text-xs text-white/80">
+        <span>⛰ Mount Kinabalu Views</span>
+        <span>·</span>
+        <span>🏮 Japanese Inspired</span>
+        <span>·</span>
+        <span>🐈 Cats on Site</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute top-6 right-6 z-10">
+    <button id="dayNightToggle" class="border border-white/60 bg-black/20 backdrop-blur text-white rounded-full px-4 py-3 text-xs font-bold" onclick="toggleDayNight()">
+      ☀ <span data-i18n="dayMode">Day</span> / ☾
+    </button>
+  </div>
+
+  <div class="absolute bottom-24 right-8 z-10 hidden md:block text-right text-white">
+    <div class="text-xs tracking-[.25em]">BORNEO · SABAH</div>
+    <div class="font-heading text-xl mt-1">89308 Kundasang</div>
+  </div>
+</section>
+
+<!-- HERO QUICK SEARCH -->
+<section class="relative z-10">
+  <div class="availability-search">
+
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+      <div>
+        <div class="section-kicker">Plan your escape</div>
+        <h2 class="font-heading text-2xl mt-1">Find your little getaway.</h2>
+      </div>
+      <span class="text-xs text-inkSoft">⛰ Kundasang, Sabah</span>
+    </div>
+
+    <div class="flex border-b border-[#E5E0D3] mb-5">
+      <button class="tab-btn active" data-search-tab="stay" onclick="setSearchTab('stay')">Stay</button>
+      <button class="tab-btn" data-search-tab="camp" onclick="setSearchTab('camp')">Camp</button>
+      <button class="tab-btn" data-search-tab="day" onclick="setSearchTab('day')">Day Visit</button>
+    </div>
+
+    <div id="staySearch" class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div>
+        <label class="field-label">Check-in</label>
+        <input class="field" type="date" id="searchCheckin">
+      </div>
+      <div>
+        <label class="field-label">Check-out</label>
+        <input class="field" type="date" id="searchCheckout">
+      </div>
+      <div>
+        <label class="field-label">Adults</label>
+        <select class="field" id="searchAdults">
+          <option>1</option><option selected>2</option>
+          <option>3</option><option>4</option>
+          <option>5</option><option>6</option>
+          <option>7</option><option>8</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Children</label>
+        <select class="field" id="searchChildren">
+          <option>0</option><option>1</option>
+          <option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <button class="btn-primary self-end" onclick="runQuickSearch()">Find a Stay →</button>
+    </div>
+
+    <div id="daySearch" class="hidden grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div>
+        <label class="field-label">Visit Date</label>
+        <input class="field" type="date" id="searchVisitDate">
+      </div>
+      <div>
+        <label class="field-label">Time Slot</label>
+        <select class="field" id="searchVisitSlot">
+          <option value="09:00">9:00 AM</option>
+          <option value="11:00">11:00 AM</option>
+          <option value="13:00">1:00 PM</option>
+          <option value="15:00">3:00 PM</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Adults</label>
+        <select class="field" id="searchVisitAdults">
+          <option>1</option><option selected>2</option>
+          <option>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Children</label>
+        <select class="field" id="searchVisitChildren">
+          <option>0</option><option>1</option>
+          <option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <button class="btn-primary self-end" onclick="runQuickSearch()">Find Tickets →</button>
+    </div>
+
+    <div id="searchStatus" class="hidden mt-4 p-3 bg-brandLight text-brand text-xs rounded-lg" role="status"></div>
+    <div class="mt-4 text-[10px] text-inkSoft">Availability and prices are demonstration data only.</div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="py-24 px-5">
+  <div class="max-w-5xl mx-auto text-center reveal">
+    <div class="section-kicker">Yōkoso · ようこそ</div>
+    <h2 class="section-title mt-4">A little Japan.<br> A lot of mountain magic.</h2>
+    <div class="jp-divider"></div>
+    <p class="max-w-2xl mx-auto text-sm md:text-base leading-8 text-inkSoft">
+      Welcome to a collection of Japanese-inspired hillside homes, tucked away in the highlands of Kundasang. Wake up to mountain views, explore Japanese-inspired corners, enjoy the café, meet the resident cats and experience a slower kind of holiday.
     </p>
-    <div class="hero-cta">
-      <button class="primary-btn" onclick="openBooking()" data-i18n="exploreBooking">Explore & Book</button>
-      <a href="#experience" class="outline-btn" style="color:white;border-color:#ffffff99" data-i18n="discover">Discover the Hill ↓</a>
-    </div>
-    <div class="hero-note">ようこそ · YŌKOSO · WELCOME TO HIDDEN HILL</div>
+    <p class="font-heading text-lg mt-7 text-brand">山の隠れ家 · Your hidden mountain retreat</p>
   </div>
+</section>
 
-  <div class="hero-search-wrap">
-    <div class="search-panel">
-      <div class="search-field" style="grid-column:1/-1;border:0;padding-bottom:5px">
-        <div class="search-tabs">
-          <button class="search-tab active" data-search-mode="stay" onclick="setSearchMode('stay')">Stay</button>
-          <button class="search-tab" data-search-mode="camp" onclick="setSearchMode('camp')">Camp</button>
-          <button class="search-tab" data-search-mode="day" onclick="setSearchMode('day')">Day Visit</button>
+<!-- FULL BLEED IMAGE BAND -->
+<section class="relative min-h-[390px] overflow-hidden">
+  <!-- REPLACE with owner's real Mount Kinabalu balcony photo. -->
+  <img
+    src="assets/kinabalu-balcony.webp"
+    srcset="assets/kinabalu-balcony-768.webp 768w, assets/kinabalu-balcony.webp 1600w"
+    sizes="100vw"
+    width="1600" height="800"
+    loading="lazy"
+    alt="Concept image of a mountain-view balcony in Kundasang"
+    class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+  <div class="relative max-w-7xl mx-auto px-6 py-28 text-white">
+    <p class="section-kicker !text-[#E6D0A8]">Wake up somewhere different</p>
+    <h2 class="font-heading text-4xl md:text-6xl max-w-2xl mt-4">Where the clouds meet your morning coffee.</h2>
+    <span class="concept-label">Concept image</span>
+  </div>
+</section>
+
+<!-- STAYS -->
+<section id="stays" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-wrap justify-between items-end gap-6 mb-10 reveal">
+      <div>
+        <div class="section-kicker">宿泊 · Accommodation</div>
+        <h2 class="section-title mt-3">Find your Japanese hideaway.</h2>
+        <p class="muted mt-3 text-sm">Five unique spaces. One unforgettable mountain setting.</p>
+      </div>
+      <div class="rate-toggle" id="globalRateToggle">
+        <button class="active" data-rate="saver" onclick="setRate('saver')">Direct Saver</button>
+        <button data-rate="flex" onclick="setRate('flex')">Flexible +15%</button>
+      </div>
+    </div>
+
+    <div class="flex gap-2 overflow-x-auto pb-4 mb-6" id="unitTabs">
+      <button class="gallery-filter active" data-unit-filter="all">All Stays</button>
+      <button class="gallery-filter" data-unit-filter="2">2 Guests</button>
+      <button class="gallery-filter" data-unit-filter="4">4 Guests</button>
+      <button class="gallery-filter" data-unit-filter="5">5 Guests</button>
+      <button class="gallery-filter" data-unit-filter="8">8 Guests</button>
+    </div>
+
+    <div id="unitGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Unit cards populated from CONFIG in Chunk B -->
+
+      <article class="card">
+        <div class="image-wrap">
+          <!-- REPLACE with owner's real Izu-Kogen room photo. -->
+          <img class="card-image" src="assets/izu-kogen.webp" width="800" height="600" loading="lazy" alt="Sample Japanese-inspired accommodation room">
+          <span class="concept-label">Concept image</span>
         </div>
-      </div>
-      <div class="search-field" id="searchCheckinField">
-        <label data-i18n="arrival">Check-in / Visit date</label>
-        <input type="date" id="quickStart">
-      </div>
-      <div class="search-field" id="searchCheckoutField">
-        <label data-i18n="departure">Check-out</label>
-        <input type="date" id="quickEnd">
-      </div>
-      <div class="search-field">
-        <label data-i18n="adults">Adults</label>
-        <select id="quickAdults">
-          <option value="1">1 Adult</option><option value="2" selected>2 Adults</option>
-          <option value="3">3 Adults</option><option value="4">4 Adults</option>
-          <option value="5">5 Adults</option><option value="6">6 Adults</option>
-          <option value="8">8 Adults</option>
-        </select>
-      </div>
-      <div class="search-field">
-        <label data-i18n="children">Children</label>
-        <select id="quickChildren">
-          <option value="0">0</option><option value="1">1</option>
-          <option value="2">2</option><option value="3">3</option>
-          <option value="4">4</option>
-        </select>
-      </div>
-      <div class="search-button">
-        <button class="primary-btn red-btn" onclick="quickSearch()" style="width:100%" data-i18n="checkAvailability">Check Availability</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INTRODUCTION -->
-<section class="section" id="experience">
-  <div class="section-inner story-grid">
-    <div class="story-visual reveal" role="img" aria-label="Concept image of a Japanese-inspired mountain retreat">
-      <div class="story-visual-label">山の隠れ家 · A hidden mountain escape</div>
-    </div>
-    <div class="reveal">
-      <div class="section-kicker">01 · THE HIDDEN VILLAGE</div>
-      <h2 class="section-title">Yōkoso.<br>A little Japan, above Borneo.</h2>
-      <div class="jp-divider"></div>
-      <p class="section-desc">
-        Imagine a quiet hillside village inspired by Japan, tucked into the cool highlands of Kundasang. Every stay has its own character, with mountain scenery, a little café, a campsite and the simple joy of wearing a yukata against the Kinabalu morning.
-      </p>
-      <p class="section-desc" style="margin-top:15px">
-        Meet the resident cats, explore the hidden corners and enjoy a slower kind of getaway.
-      </p>
-      <div class="flex flex-wrap gap-2 mt-6">
-        <span class="washi-tag">⛩ JAPANESE INSPIRED</span>
-        <span class="washi-tag">⛰ MOUNTAIN SETTING</span>
-        <span class="washi-tag">🐈 CATS ON SITE</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pullquote">
-  <div>
-    <blockquote>“Yukata at sunrise. Kinabalu in the clouds.”</blockquote>
-    <small>A DIFFERENT KIND OF HIGHLAND ESCAPE</small>
-  </div>
-</section>
-
-<!-- STAY -->
-<section class="section" id="stay">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">02 · YOUR LITTLE TOKYO STAY</div>
-      <h2 class="section-title">Choose your hideaway.</h2>
-      <p class="section-desc">Five Japanese-inspired spaces, each with its own neighbourhood character. All rates, capacities and facilities below are sample placeholders pending owner confirmation.</p>
-      <div class="jp-divider"></div>
-    </div>
-
-    <div class="unit-tabs">
-      <button class="pill-tab active" onclick="filterUnits('all',this)">All stays</button>
-      <button class="pill-tab" onclick="filterUnits('couple',this)">Couple</button>
-      <button class="pill-tab" onclick="filterUnits('family',this)">Family</button>
-      <button class="pill-tab" onclick="filterUnits('group',this)">Group</button>
-    </div>
-
-    <div class="unit-grid" id="unitGrid">
-      <article class="unit-card reveal" data-unit="izu" data-category="couple">
-        <div class="unit-image" role="img" aria-label="Concept image of a Japanese-style suite"></div>
-        <div class="unit-body">
-          <span class="washi-tag">SAMPLE · 2 PAX</span>
-          <h3 class="unit-name">Izu-Kogen Suite</h3>
-          <p class="unit-story">A quiet coastal-inspired escape, made for slow mornings and mountain air.</p>
-          <div class="unit-badges">
+        <div class="p-5">
+          <div class="section-kicker">SAMPLE · 2 PAX</div>
+          <h3 class="font-heading text-2xl mt-2">Izu-Kogen Suite</h3>
+          <p class="text-xs muted mt-2">A coastal-inspired retreat with a peaceful Japanese atmosphere.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[10px]">
             <span class="washi-tag">⛰ Mountain view · Sample</span>
-            <span class="washi-tag">Balcony · Sample</span>
-            <span class="washi-tag">Water heater · Sample</span>
             <span class="washi-tag">Kitchen · Sample</span>
+            <span class="washi-tag">Water heater · Sample</span>
           </div>
-          <div class="unit-footer">
-            <div class="unit-price">RM <span class="sample-price">Sample</span><small> / night</small></div>
-            <button class="unit-detail-btn" onclick="openUnitDetail('izu')">Details ↗</button>
+          <div class="flex items-center justify-between mt-6">
+            <div><span class="font-heading text-xl">RM [sample]</span><span class="text-xs muted"> / night</span></div>
+            <button class="btn-primary text-xs" onclick="openBooking('stay','izu')">View & Book</button>
           </div>
         </div>
       </article>
 
-      <article class="unit-card reveal" data-unit="kawagoe" data-category="family">
-        <div class="unit-image" role="img" aria-label="Concept image of a Japanese apartment"></div>
-        <div class="unit-body">
-          <span class="washi-tag">SAMPLE · 4 PAX</span>
-          <h3 class="unit-name">Kawagoe Apartment</h3>
-          <p class="unit-story">Inspired by old-town streets, with room for a comfortable family getaway.</p>
-          <div class="unit-badges">
-            <span class="washi-tag">⛰ View · Sample</span>
+      <article class="card">
+        <div class="image-wrap">
+          <!-- REPLACE with owner's real Kawagoe room photo. -->
+          <img class="card-image" src="assets/kawagoe.webp" width="800" height="600" loading="lazy" alt="Sample Japanese-inspired apartment interior">
+          <span class="concept-label">Concept image</span>
+        </div>
+        <div class="p-5">
+          <div class="section-kicker">SAMPLE · 4 PAX</div>
+          <h3 class="font-heading text-2xl mt-2">Kawagoe Apartment</h3>
+          <p class="text-xs muted mt-2">Inspired by the traditional streets and charming character of Kawagoe.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[10px]">
             <span class="washi-tag">Balcony · Sample</span>
             <span class="washi-tag">Kitchen · Sample</span>
             <span class="washi-tag">Water heater · Sample</span>
           </div>
-          <div class="unit-footer">
-            <div class="unit-price">RM <span class="sample-price">Sample</span><small> / night</small></div>
-            <button class="unit-detail-btn" onclick="openUnitDetail('kawagoe')">Details ↗</button>
+          <div class="flex items-center justify-between mt-6">
+            <div><span class="font-heading text-xl">RM [sample]</span><span class="text-xs muted"> / night</span></div>
+            <button class="btn-primary text-xs" onclick="openBooking('stay','kawagoe')">View & Book</button>
           </div>
         </div>
       </article>
 
-      <article class="unit-card reveal" data-unit="shimokitazawa" data-category="family">
-        <div class="unit-image" role="img" aria-label="Concept image of a Japanese-inspired suite"></div>
-        <div class="unit-body">
-          <span class="washi-tag">SAMPLE · 4 PAX</span>
-          <h3 class="unit-name">Shimokitazawa Suite</h3>
-          <p class="unit-story">A creative little hideaway inspired by Tokyo's relaxed arts district.</p>
-          <div class="unit-badges">
-            <span class="washi-tag">⛰ View · Sample</span>
-            <span class="washi-tag">Balcony · Sample</span>
+      <article class="card">
+        <div class="image-wrap">
+          <!-- REPLACE with owner's real Shimokitazawa room photo. -->
+          <img class="card-image" src="assets/shimokitazawa.webp" width="800" height="600" loading="lazy" alt="Sample Japanese-inspired suite interior">
+          <span class="concept-label">Concept image</span>
+        </div>
+        <div class="p-5">
+          <div class="section-kicker">SAMPLE · 4 PAX</div>
+          <h3 class="font-heading text-2xl mt-2">Shimokitazawa Suite</h3>
+          <p class="text-xs muted mt-2">A relaxed, creative hideaway inspired by Tokyo's artistic neighbourhood.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[10px]">
+            <span class="washi-tag">Mountain view · Sample</span>
             <span class="washi-tag">Kitchen · Sample</span>
             <span class="washi-tag">Water heater · Sample</span>
           </div>
-          <div class="unit-footer">
-            <div class="unit-price">RM <span class="sample-price">Sample</span><small> / night</small></div>
-            <button class="unit-detail-btn" onclick="openUnitDetail('shimokitazawa')">Details ↗</button>
+          <div class="flex items-center justify-between mt-6">
+            <div><span class="font-heading text-xl">RM [sample]</span><span class="text-xs muted"> / night</span></div>
+            <button class="btn-primary text-xs" onclick="openBooking('stay','shimokitazawa')">View & Book</button>
           </div>
         </div>
       </article>
 
-      <article class="unit-card reveal" data-unit="meguro" data-category="group">
-        <div class="unit-image" role="img" aria-label="Concept image of a Japanese family suite"></div>
-        <div class="unit-body">
-          <span class="washi-tag">SAMPLE · 5 PAX</span>
-          <h3 class="unit-name">Meguro Suite</h3>
-          <p class="unit-story">A neighbourhood-inspired space for shared conversations and mountain mornings.</p>
-          <div class="unit-badges">
-            <span class="washi-tag">⛰ View · Sample</span>
+      <article class="card">
+        <div class="image-wrap">
+          <!-- REPLACE with owner's real Meguro room photo. -->
+          <img class="card-image" src="assets/meguro.webp" width="800" height="600" loading="lazy" alt="Sample Japanese-inspired five-person accommodation">
+          <span class="concept-label">Concept image</span>
+        </div>
+        <div class="p-5">
+          <div class="section-kicker">SAMPLE · 5 PAX</div>
+          <h3 class="font-heading text-2xl mt-2">Meguro Suite</h3>
+          <p class="text-xs muted mt-2">A calm residential-inspired space for families and small groups.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[10px]">
             <span class="washi-tag">Balcony · Sample</span>
             <span class="washi-tag">Kitchen · Sample</span>
             <span class="washi-tag">Water heater · Sample</span>
           </div>
-          <div class="unit-footer">
-            <div class="unit-price">RM <span class="sample-price">Sample</span><small> / night</small></div>
-            <button class="unit-detail-btn" onclick="openUnitDetail('meguro')">Details ↗</button>
+          <div class="flex items-center justify-between mt-6">
+            <div><span class="font-heading text-xl">RM [sample]</span><span class="text-xs muted"> / night</span></div>
+            <button class="btn-primary text-xs" onclick="openBooking('stay','meguro')">View & Book</button>
           </div>
-          <div class="unit-tip">Quiet-seeking guests: request a top-floor unit. Sample tip.</div>
         </div>
       </article>
 
-      <article class="unit-card reveal" data-unit="azabu" data-category="group">
-        <div class="unit-image" role="img" aria-label="Concept image of a Japanese-inspired group house"></div>
-        <div class="unit-body">
-          <span class="washi-tag">SAMPLE · 8 PAX</span>
-          <h3 class="unit-name">Azabu-Juban House</h3>
-          <p class="unit-story">A spacious Tokyo-inspired home for families and friends travelling together.</p>
-          <div class="unit-badges">
-            <span class="washi-tag">⛰ View · Sample</span>
-            <span class="washi-tag">Balcony · Sample</span>
+      <article class="card">
+        <div class="image-wrap">
+          <!-- REPLACE with owner's real Azabu-Juban house photo. -->
+          <img class="card-image" src="assets/azabu-juban.webp" width="800" height="600" loading="lazy" alt="Sample Japanese-inspired group holiday house">
+          <span class="concept-label">Concept image</span>
+        </div>
+        <div class="p-5">
+          <div class="section-kicker">SAMPLE · 8 PAX</div>
+          <h3 class="font-heading text-2xl mt-2">Azabu-Juban House</h3>
+          <p class="text-xs muted mt-2">An elegant neighbourhood-inspired home for a mountain escape together.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[10px]">
+            <span class="washi-tag">Mountain view · Sample</span>
             <span class="washi-tag">Kitchen · Sample</span>
             <span class="washi-tag">Water heater · Sample</span>
           </div>
-          <div class="unit-footer">
-            <div class="unit-price">RM <span class="sample-price">Sample</span><small> / night</small></div>
-            <button class="unit-detail-btn" onclick="openUnitDetail('azabu')">Details ↗</button>
+          <div class="flex items-center justify-between mt-6">
+            <div><span class="font-heading text-xl">RM [sample]</span><span class="text-xs muted"> / night</span></div>
+            <button class="btn-primary text-xs" onclick="openBooking('stay','azabu')">View & Book</button>
           </div>
         </div>
       </article>
+
     </div>
 
-    <div class="mt-12 reveal">
-      <h3 class="serif text-2xl mb-5">Choose your booking rate</h3>
-      <div class="rate-grid">
-        <div class="rate-card">
-          <span class="washi-tag">BEST VALUE · SAMPLE TERMS</span>
-          <h3 class="mt-3">Direct Saver Rate</h3>
-          <p>For guests who are confident about their travel dates.</p>
-          <ul>
-            <li>100% full payment</li>
-            <li>Non-refundable</li>
-            <li>One free date change with at least 7 days' notice</li>
-          </ul>
-        </div>
-        <div class="rate-card featured">
-          <span class="washi-tag">EXTRA FLEXIBILITY · SAMPLE</span>
-          <h3 class="mt-3">Instant Priority / Flexible</h3>
-          <p>Additional flexibility for changing travel plans.</p>
-          <ul>
-            <li>15% rate supplement</li>
-            <li>Free date change or cancellation up to 48 hours before check-in</li>
-          </ul>
-        </div>
+    <div class="mt-10 text-center text-xs muted">
+      All accommodation names, capacities, amenities and rates are SAMPLE information pending owner confirmation.
+    </div>
+
+  </div>
+</section>
+
+<!-- RATE EXPLANATION -->
+<section class="py-16 px-5 bg-brandLight/50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center reveal">
+      <div class="section-kicker">Choose your booking style</div>
+      <h2 class="section-title mt-3">Two ways to stay.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-10">
+      <div class="card p-7">
+        <span class="washi-tag">Best value</span>
+        <h3 class="font-heading text-2xl mt-5">Direct Saver Rate</h3>
+        <div class="font-heading text-3xl text-brand mt-3">Standard rate</div>
+        <ul class="text-sm muted space-y-3 mt-6">
+          <li>✓ 100% full payment</li>
+          <li>✓ Non-refundable</li>
+          <li>✓ One free date change with at least 7 days' notice</li>
+        </ul>
+        <button class="btn-outline mt-7" onclick="setRate('saver');openBooking('stay')">Choose Saver</button>
       </div>
-    </div>
 
-    <div class="mt-12 reveal">
-      <h3 class="serif text-2xl mb-5">Make your stay special</h3>
-      <div class="addon-grid">
-        <div class="addon-card"><h4>Breakfast</h4><p>Morning meal · Price sample</p><button onclick="addAddon('breakfast')">+ Add to booking</button></div>
-        <div class="addon-card"><h4>Yukata / Kimono</h4><p>Per person · Price sample</p><button onclick="addAddon('yukata')">+ Add to booking</button></div>
-        <div class="addon-card"><h4>Accessories</h4><p>Hat / Katana prop · Per item · Sample</p><button onclick="addAddon('accessories')">+ Add to booking</button></div>
-        <div class="addon-card"><h4>Café Voucher</h4><p>Food and drinks · Price sample</p><button onclick="addAddon('cafe')">+ Add to booking</button></div>
-        <div class="addon-card"><h4>BBQ Set</h4><p>Per set · Price sample</p><button onclick="addAddon('bbq')">+ Add to booking</button></div>
-        <div class="addon-card"><h4>Bonfire Set</h4><p>Firewood / bonfire · Sample</p><button onclick="addAddon('firewood')">+ Add to booking</button></div>
-        <div class="addon-card"><h4>Photography</h4><p>Photographer on request · Sample</p><button onclick="addAddon('photo')">+ Add to booking</button></div>
+      <div class="card p-7 border-brand/40">
+        <span class="washi-tag">More flexibility</span>
+        <h3 class="font-heading text-2xl mt-5">Instant Priority / Flexible</h3>
+        <div class="font-heading text-3xl text-brand mt-3">+15%</div>
+        <ul class="text-sm muted space-y-3 mt-6">
+          <li>✓ Free date change</li>
+          <li>✓ Free cancellation up to 48 hours before check-in</li>
+          <li>✓ Flexible booking option</li>
+        </ul>
+        <button class="btn-primary mt-7" onclick="setRate('flex');openBooking('stay')">Choose Flexible</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CAMPING -->
-<section id="campsite" class="camp-banner">
-  <div class="camp-copy">
-    <div class="section-kicker" style="color:#E8B66D">03 · UNDER THE STARS</div>
-    <h2 class="section-title text-white">Camp in the clouds.</h2>
-    <p>Bring your own tent and enjoy a different side of the hillside. Wake up to cool mountain air and enjoy a quiet evening under the Kundasang sky.</p>
-    <p class="mt-4 text-xs">Campsite pitch: RM Sample / pitch / night. Capacity and facilities to be confirmed.</p>
-    <button class="primary-btn red-btn mt-6" onclick="openBooking('camp')">Book a campsite</button>
-  </div>
-  <div class="camp-visual" role="img" aria-label="Concept image of a mountain campsite at dusk"></div>
-</section>
+<!-- CAMPSITE -->
+<section id="campsite" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 
-<!-- DAY VISIT -->
-<section class="section" id="dayvisit">
-  <div class="section-inner">
-    <div class="dayvisit-panel reveal">
-      <div>
-        <div class="section-kicker">04 · A LITTLE DAY TRIP TO JAPAN</div>
-        <h3 class="serif">Yōkoso, even for a day.</h3>
-        <p class="section-desc mt-4">Not staying overnight? Visit the hillside, explore the Japanese-inspired photo spots, enjoy the café and try on a yukata.</p>
-        <div class="mt-5">
-          <span class="washi-tag">OPEN DAILY · SAMPLE HOURS</span>
-          <p class="mt-3 text-sm font-bold">9:00 AM – 5:00 PM</p>
+    <div class="image-wrap rounded-sm overflow-hidden reveal">
+      <!-- REPLACE with owner's real campsite photo. -->
+      <img src="assets/campsite.webp" width="1000" height="850" loading="lazy" class="w-full aspect-[5/4] object-cover" alt="Concept image of a tent camping on a hillside overlooking mountains">
+      <span class="concept-label">Concept image</span>
+    </div>
+
+    <div class="reveal">
+      <div class="section-kicker">アウトドア · Camping</div>
+      <h2 class="section-title mt-3">Sleep under the mountain sky.</h2>
+      <p class="muted leading-8 text-sm mt-5">
+        Bring your own tent and enjoy a different way to experience the hillside. Wake up to the cool Kundasang air and a beautiful mountain landscape.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 my-7">
+        <div class="washi p-4">
+          <div class="text-xl">⛺</div>
+          <div class="font-bold text-sm mt-2">Own Tent</div>
+          <div class="text-xs muted">Bring your camping gear</div>
+        </div>
+        <div class="washi p-4">
+          <div class="text-xl">🌄</div>
+          <div class="font-bold text-sm mt-2">Mountain Escape</div>
+          <div class="text-xs muted">Hillside experience</div>
         </div>
       </div>
-      <div>
-        <div class="mb-5">
-          <div class="ticket-price">RM Sample</div>
-          <p class="text-xs text-gray-600">Adult entrance · sample price</p>
-        </div>
-        <div class="mb-5">
-          <div class="ticket-price">RM Sample</div>
-          <p class="text-xs text-gray-600">Child (5 years and above) · sample price</p>
-        </div>
-        <p class="text-xs text-gray-600 mb-5">Under 5: free · sample policy. All admission details require owner confirmation.</p>
-        <button class="primary-btn red-btn w-full" onclick="openBooking('day')">Book a Day Visit</button>
+
+      <div class="font-heading text-2xl">RM [sample] <span class="text-xs muted font-sans">/ pitch / night</span></div>
+      <span class="text-[10px] text-accent">SAMPLE RATE · PITCH DETAILS TO CONFIRM</span>
+      <div class="mt-6">
+        <button class="btn-primary" onclick="openBooking('camp')">Book a Campsite →</button>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- PHOTO SPOT MAP -->
-<section class="section seigaiha" id="photo-map">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">05 · EXPLORE THE HILLSIDE</div>
-      <h2 class="section-title">The Photo-Spot Map.</h2>
-      <p class="section-desc">Six little corners to discover. Tap a pin to explore each sample photo spot.</p>
-    </div>
-    <div class="photo-map reveal" id="photoMap">
-      <svg viewBox="0 0 900 530" preserveAspectRatio="none" aria-label="Illustrated hillside map">
-        <path d="M0 410 Q120 320 230 355 T430 290 T650 315 T900 200 L900 530 L0 530Z" fill="#B9C9A8"/>
-        <path d="M0 470 Q180 390 320 425 T610 355 T900 310 L900 530 L0 530Z" fill="#8EA987"/>
-        <path d="M80 420 Q180 340 290 365 Q390 380 470 300 Q570 220 690 260" fill="none" stroke="#F5F0E5" stroke-width="16" stroke-linecap="round" stroke-dasharray="4 8"/>
-        <path d="M0 170 Q190 95 330 170 T630 145 T900 85" fill="none" stroke="#E8EEE2" stroke-width="3"/>
-        <g fill="#49634C" opacity=".7">
-          <circle cx="130" cy="270" r="12"/><circle cx="160" cy="290" r="9"/>
-          <circle cx="720" cy="360" r="13"/><circle cx="750" cy="380" r="9"/>
-          <circle cx="550" cy="170" r="11"/><circle cx="580" cy="185" r="9"/>
-          <circle cx="300" cy="440" r="12"/><circle cx="335" cy="450" r="9"/>
-        </g>
-        <g fill="#F7F0E5">
-          <path d="M430 235 L480 145 L530 235Z"/>
-          <path d="M450 235 L480 195 L510 235Z" fill="#9CA99A"/>
-        </g>
-        <text x="450" y="125" fill="#435747" font-size="16" text-anchor="middle">KINABALU VIEW</text>
-      </svg>
-
-      <button class="map-pin" style="left:23%;top:28%" onclick="showMapSpot('torii',this)" aria-label="Torii gate">⛩</button>
-      <button class="map-pin" style="left:57%;top:19%" onclick="showMapSpot('balcony',this)" aria-label="Balcony">⌂</button>
-      <button class="map-pin" style="left:69%;top:49%" onclick="showMapSpot('tatami',this)" aria-label="Tatami corner">▤</button>
-      <button class="map-pin" style="left:37%;top:61%" onclick="showMapSpot('cats',this)" aria-label="Cats">🐈</button>
-      <button class="map-pin" style="left:17%;top:72%" onclick="showMapSpot('sunrise',this)" aria-label="Sunrise deck">☀</button>
-      <button class="map-pin" style="left:82%;top:73%" onclick="showMapSpot('camp',this)" aria-label="Campsite">⛺</button>
-
-      <div class="map-popup" id="mapPopup">
-        <div class="map-popup-image"></div>
-        <div>
-          <h4 id="mapSpotTitle">Explore a spot</h4>
-          <p id="mapSpotDescription">Select a pin on the illustrated map.</p>
-        </div>
-      </div>
-    </div>
-    <p class="text-xs text-gray-500 mt-3">Illustrated concept map · Replace pin positions with the owner's verified layout.</p>
   </div>
 </section>
 
 <!-- YUKATA STUDIO -->
-<section class="section" id="yukata">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">06 · THE YUKATA STUDIO</div>
-      <h2 class="section-title">Wear the moment.</h2>
-      <p class="section-desc">A little Japanese-inspired experience, framed by the mountain and the soft light of Kundasang.</p>
+<section id="yukata" class="py-24 px-5 bg-[#E9E4D7]">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center reveal">
+      <div class="section-kicker">着物 · Japanese Dress Experience</div>
+      <h2 class="section-title mt-3">Your little Japanese moment.</h2>
+      <p class="muted text-sm mt-4">Dress up, explore the village and capture the memories.</p>
     </div>
-    <div class="yukata-grid">
-      <article class="yukata-step reveal">
-        <div class="yukata-image"></div>
-        <div class="step-number">STEP 01</div>
-        <h3>Choose your yukata.</h3>
-        <p>Pick a colour and pattern that feels like you. Sample visual — replace with actual rental collection.</p>
-      </article>
-      <article class="yukata-step reveal">
-        <div class="yukata-image"></div>
-        <div class="step-number">STEP 02</div>
-        <h3>Dress up.</h3>
-        <p>Complete the look with optional accessories and a traditional-inspired touch.</p>
-      </article>
-      <article class="yukata-step reveal">
-        <div class="yukata-image"></div>
-        <div class="step-number">STEP 03</div>
-        <h3>Golden-hour photos.</h3>
-        <p>Find your favourite corner and capture a memory with Kinabalu in the background.</p>
-      </article>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+
+      <div class="studio-step card reveal">
+        <!-- REPLACE with owner's yukata selection photo. -->
+        <img src="assets/yukata-choose.webp" loading="lazy" width="700" height="850" alt="Concept image of choosing a Japanese yukata">
+        <span class="concept-label">Concept image</span>
+        <div class="p-5">
+          <span class="section-kicker">01 · Choose</span>
+          <h3 class="font-heading text-xl mt-2">Choose your yukata.</h3>
+          <p class="text-xs muted mt-2">Find a colour and style you love.</p>
+        </div>
+      </div>
+
+      <div class="studio-step card reveal">
+        <!-- REPLACE with owner's yukata dressing photo. -->
+        <img src="assets/yukata-dress.webp" loading="lazy" width="700" height="850" alt="Concept image of dressing in a traditional yukata">
+        <span class="concept-label">Concept image</span>
+        <div class="p-5">
+          <span class="section-kicker">02 · Dress up</span>
+          <h3 class="font-heading text-xl mt-2">Make it your moment.</h3>
+          <p class="text-xs muted mt-2">Complete the look with optional accessories.</p>
+        </div>
+      </div>
+
+      <div class="studio-step card reveal">
+        <!-- REPLACE with owner's yukata portrait photo. -->
+        <img src="assets/yukata-photo.webp" loading="lazy" width="700" height="850" alt="Concept image of a yukata portrait at golden hour">
+        <span class="concept-label">Concept image</span>
+        <div class="p-5">
+          <span class="section-kicker">03 · Capture</span>
+          <h3 class="font-heading text-xl mt-2">Golden-hour memories.</h3>
+          <p class="text-xs muted mt-2">Find your favourite photo spot.</p>
+        </div>
+      </div>
+
     </div>
-    <button class="primary-btn red-btn mt-8" onclick="addAddon('yukata')">Add Yukata Rental to Booking</button>
+
+    <div class="text-center mt-9">
+      <button class="btn-primary" onclick="addYukataRental()">Add Yukata Rental +</button>
+      <p class="text-xs muted mt-3">Rental prices and availability are sample information.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PHOTO SPOT MAP -->
+<section id="photomap" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center reveal">
+      <div class="section-kicker">Explore the hillside</div>
+      <h2 class="section-title mt-3">Photo-Spot Map.</h2>
+      <p class="muted text-sm mt-3">Six little corners worth discovering.</p>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto mt-12 washi p-3 md:p-8 rounded-lg">
+
+      <svg viewBox="0 0 900 600" role="img" aria-label="Illustrated sample hillside map showing six Japanese-inspired photo spots" class="w-full h-auto">
+
+        <defs>
+          <linearGradient id="hillGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#DCE5D5"/>
+            <stop offset="100%" stop-color="#A7B99D"/>
+          </linearGradient>
+          <pattern id="hillLines" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M0 30 Q20 0 40 30" fill="none" stroke="#829B7C" stroke-width="1" opacity=".3"/>
+          </pattern>
+        </defs>
+
+        <path d="M40 400 Q80 270 190 290 Q250 170 350 220 Q430 60 550 150 Q670 100 750 220 Q870 210 870 440 Q750 560 600 500 Q450 570 300 500 Q140 550 40 400Z" fill="url(#hillGradient)"/>
+
+        <path d="M40 400 Q80 270 190 290 Q250 170 350 220 Q430 60 550 150 Q670 100 750 220 Q870 210 870 440 Q750 560 600 500 Q450 570 300 500 Q140 550 40 400Z" fill="url(#hillLines)"/>
+
+        <path d="M50 460 Q200 370 300 410 Q400 445 470 350 Q570 270 680 330 Q790 385 850 310" stroke="#D4B99A" stroke-width="22" fill="none" stroke-linecap="round"/>
+
+        <path d="M50 460 Q200 370 300 410 Q400 445 470 350 Q570 270 680 330 Q790 385 850 310" stroke="#FFF8E9" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+
+        <!-- Stylised decorative trees -->
+        <g fill="#6F8C68" opacity=".65">
+          <circle cx="125" cy="340" r="28"/><circle cx="155" cy="360" r="20"/>
+          <circle cx="700" cy="190" r="28"/><circle cx="740" cy="200" r="23"/>
+          <circle cx="550" cy="440" r="25"/><circle cx="590" cy="455" r="20"/>
+          <circle cx="340" cy="280" r="22"/><circle cx="375" cy="270" r="19"/>
+        </g>
+
+        <!-- Photo Spot 1 -->
+        <g class="map-pin" tabindex="0" role="button" aria-label="Torii Gate" onclick="showSpot('torii',this)" onkeydown="if(event.key==='Enter')showSpot('torii',this)">
+          <circle cx="220" cy="260" r="20"/>
+          <text x="220" y="260">1</text>
+        </g>
+
+        <!-- Photo Spot 2 -->
+        <g class="map-pin" tabindex="0" role="button" aria-label="Mountain Balcony" onclick="showSpot('balcony',this)" onkeydown="if(event.key==='Enter')showSpot('balcony',this)">
+          <circle cx="480" cy="170" r="20"/>
+          <text x="480" y="170">2</text>
+        </g>
+
+        <!-- Photo Spot 3 -->
+        <g class="map-pin" tabindex="0" role="button" aria-label="Tatami Corner" onclick="showSpot('tatami',this)" onkeydown="if(event.key==='Enter')showSpot('tatami',this)">
+          <circle cx="650" cy="275" r="20"/>
+          <text x="650" y="275">3</text>
+        </g>
+
+        <!-- Photo Spot 4 -->
+        <g class="map-pin" tabindex="0" role="button" aria-label="Resident Cats" onclick="showSpot('cats',this)" onkeydown="if(event.key==='Enter')showSpot('cats',this)">
+          <circle cx="370" cy="420" r="20"/>
+          <text x="370" y="420">4</text>
+        </g>
+
+        <!-- Photo Spot 5 -->
+        <g class="map-pin" tabindex="0" role="button" aria-label="Sunrise Deck" onclick="showSpot('sunrise',this)" onkeydown="if(event.key==='Enter')showSpot('sunrise',this)">
+          <circle cx="760" cy="400" r="20"/>
+          <text x="760" y="400">5</text>
+        </g>
+
+        <!-- Photo Spot 6 -->
+        <g class="map-pin" tabindex="0" role="button" aria-label="Camping Area" onclick="showSpot('camp',this)" onkeydown="if(event.key==='Enter')showSpot('camp',this)">
+          <circle cx="170" cy="480" r="20"/>
+          <text x="170" y="480">6</text>
+        </g>
+
+        <text x="450" y="550" fill="#526C55" font-size="13" text-anchor="middle" font-weight="bold">ILLUSTRATIVE MAP · NOT TO SCALE</text>
+      </svg>
+
+      <div id="spotCard" class="spot-card">
+        <button onclick="closeSpot()" class="absolute top-2 right-3 text-xl" aria-label="Close">×</button>
+        <div id="spotImage" class="h-24 rounded overflow-hidden bg-brandLight"></div>
+        <div id="spotTitle" class="font-heading text-lg mt-2"></div>
+        <p id="spotDescription" class="text-xs muted mt-1"></p>
+      </div>
+
+    </div>
+
+    <p class="text-center text-xs muted mt-5">Illustrative map only. Exact paths and facilities require owner confirmation.</p>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<section class="quote-band">
+  <!-- REPLACE with owner's real hillside night photograph. -->
+  <img src="assets/lantern-night.webp" width="1600" height="800" loading="lazy" alt="Concept image of Japanese paper lanterns glowing at night in a mountain village" class="absolute inset-0 w-full h-full object-cover">
+  <div class="quote-content px-6 max-w-4xl mx-auto">
+    <div class="text-sm tracking-[.3em] uppercase text-[#F1D5A8]">A moment away from everything</div>
+    <h2 class="font-heading text-3xl md:text-5xl leading-relaxed mt-6">"Sometimes, the most beautiful journeys are the ones that slow us down."</h2>
+    <div class="jp-divider !bg-[#F1D5A8]"></div>
+    <span class="text-xs">A little mountain philosophy</span>
+  </div>
+  <span class="concept-label">Concept image</span>
+</section>
+
+<!-- DAY VISIT -->
+<section id="dayvisit" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+    <div class="reveal">
+      <div class="section-kicker">日帰り · Day Experience</div>
+      <h2 class="section-title mt-3">Come for the day.<br>Leave with memories.</h2>
+      <p class="muted text-sm leading-8 mt-5">
+        Not staying overnight? You can still experience the Japanese-inspired hillside setting, explore the photo spots, enjoy the café and add a yukata rental to your visit.
+      </p>
+
+      <div class="space-y-4 mt-7">
+        <div class="flex gap-3">
+          <span class="text-xl">🕘</span>
+          <div>
+            <div class="font-bold text-sm">Opening hours</div>
+            <div class="text-xs muted">9:00 AM – 5:00 PM · Sample, subject to confirmation</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-xl">👘</span>
+          <div>
+            <div class="font-bold text-sm">Yukata experience</div>
+            <div class="text-xs muted">Optional rental per person · Sample price</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-xl">☕</span>
+          <div>
+            <div class="font-bold text-sm">Café voucher</div>
+            <div class="text-xs muted">Optional café credit · Sample price</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <div class="font-heading text-3xl">RM [sample] <span class="text-xs font-sans muted">/ adult</span></div>
+        <p class="text-xs muted mt-2">Child (5+): RM [sample] · Under 5: Free [sample]</p>
+        <p class="text-[10px] text-accent mt-2">Entrance rates require owner confirmation.</p>
+      </div>
+
+      <button class="btn-primary mt-7" onclick="openBooking('day')">Book Day Visit →</button>
+    </div>
+
+    <div class="image-wrap rounded-sm reveal">
+      <!-- REPLACE with owner's real day-visit photo. -->
+      <img src="assets/day-visit.webp" width="1000" height="1000" loading="lazy" class="w-full aspect-square object-cover" alt="Concept image of a Japanese-inspired garden and hillside visitor experience">
+      <span class="concept-label">Concept image</span>
+    </div>
+
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" id="gallery">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">07 · MOMENTS FROM THE HILL</div>
-      <h2 class="section-title">A glimpse of Hidden Hill.</h2>
-      <p class="section-desc">Mood visuals for this website concept. Replace every concept image with real, owner-approved property photographs before publishing.</p>
+<section id="gallery" class="py-24 px-5 bg-[#E9E4D7]">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center reveal">
+      <div class="section-kicker">A glimpse of the village</div>
+      <h2 class="section-title mt-3">Moments worth keeping.</h2>
+      <p class="muted text-sm mt-3">Explore the rooms, mountain views and little details.</p>
     </div>
-    <div class="gallery-filters">
-      <button class="pill-tab active" onclick="filterGallery('all',this)">All Photos</button>
-      <button class="pill-tab" onclick="filterGallery('kinabalu',this)">Kinabalu Views</button>
-      <button class="pill-tab" onclick="filterGallery('rooms',this)">Japanese Rooms</button>
-      <button class="pill-tab" onclick="filterGallery('yukata',this)">Yukata & Photos</button>
-      <button class="pill-tab" onclick="filterGallery('cafe',this)">Café & Camp</button>
-      <button class="pill-tab" onclick="filterGallery('night',this)">Night & Lanterns</button>
+
+    <div class="flex flex-wrap justify-center gap-2 mt-9 mb-8" id="galleryFilters">
+      <button class="gallery-filter active" data-gallery-filter="all">All Photos</button>
+      <button class="gallery-filter" data-gallery-filter="kinabalu">Kinabalu Views</button>
+      <button class="gallery-filter" data-gallery-filter="rooms">Japanese Rooms</button>
+      <button class="gallery-filter" data-gallery-filter="yukata">Yukata & Photos</button>
+      <button class="gallery-filter" data-gallery-filter="cafe">Café & Camp</button>
+      <button class="gallery-filter" data-gallery-filter="night">Night & Lanterns</button>
     </div>
-    <div class="gallery-grid" id="galleryGrid">
-      <button class="gallery-item" data-category="kinabalu" onclick="openLightbox(0)">
-        <div class="gallery-art" style="background:linear-gradient(160deg,#a8b6aa,#e5d5b8,#687c70)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Kinabalu at sunrise</span>
-      </button>
-      <button class="gallery-item" data-category="rooms" onclick="openLightbox(1)">
-        <div class="gallery-art" style="background:linear-gradient(140deg,#b8a58b,#f0e6d2,#7d907a)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Japanese room</span>
-      </button>
-      <button class="gallery-item" data-category="yukata" onclick="openLightbox(2)">
-        <div class="gallery-art" style="background:linear-gradient(135deg,#b95b4e,#e9c8bb,#e3d2a8)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Yukata moments</span>
-      </button>
-      <button class="gallery-item" data-category="cafe" onclick="openLightbox(3)">
-        <div class="gallery-art" style="background:linear-gradient(135deg,#6c7e65,#d2b18b,#8b6347)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Café corner</span>
-      </button>
-      <button class="gallery-item" data-category="night" onclick="openLightbox(4)">
-        <div class="gallery-art" style="background:linear-gradient(145deg,#18263f,#b16f40,#e6b36b)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Paper lantern nights</span>
-      </button>
-      <button class="gallery-item" data-category="kinabalu" onclick="openLightbox(5)">
-        <div class="gallery-art" style="background:linear-gradient(135deg,#667f77,#dce0d2,#82918a)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Balcony mountain view</span>
-      </button>
-      <button class="gallery-item" data-category="cafe" onclick="openLightbox(6)">
-        <div class="gallery-art" style="background:linear-gradient(135deg,#445344,#c5a77c,#e3d6bd)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Hillside campsite</span>
-      </button>
-      <button class="gallery-item" data-category="rooms" onclick="openLightbox(7)">
-        <div class="gallery-art" style="background:linear-gradient(135deg,#d2c6aa,#f1e6d0,#87937c)"></div>
-        <span class="concept-label">Concept image</span><span class="gallery-caption">Tatami corner</span>
-      </button>
+
+    <div class="photo-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-category="kinabalu" data-caption="Mount Kinabalu Sunrise">
+        <img src="assets/gallery-kinabalu.webp" loading="lazy" width="800" height="1000" alt="Concept image of Mount Kinabalu at sunrise">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="rooms" data-caption="Japanese-Inspired Interior">
+        <img src="assets/gallery-room.webp" loading="lazy" width="800" height="600" alt="Concept image of a Japanese-inspired room">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="yukata" data-caption="Yukata Experience">
+        <img src="assets/gallery-yukata.webp" loading="lazy" width="1000" height="600" alt="Concept image of a person wearing a yukata">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="cafe" data-caption="Hillside Café">
+        <img src="assets/gallery-cafe.webp" loading="lazy" width="800" height="600" alt="Concept image of a Japanese-inspired café corner">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="night" data-caption="Lantern Evenings">
+        <img src="assets/gallery-night.webp" loading="lazy" width="800" height="600" alt="Concept image of warm paper lanterns at night">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="cafe" data-caption="Camping Under the Stars">
+        <img src="assets/gallery-camp.webp" loading="lazy" width="800" height="1000" alt="Concept image of a tent at a mountain campsite">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="kinabalu" data-caption="Mountain Balcony">
+        <img src="assets/gallery-balcony.webp" loading="lazy" width="800" height="600" alt="Concept image of a balcony overlooking Mount Kinabalu">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="rooms" data-caption="Tatami Corner">
+        <img src="assets/gallery-tatami.webp" loading="lazy" width="800" height="600" alt="Concept image of a tatami-inspired interior">
+        <span class="concept-label">Concept image</span>
+      </div>
+
+      <div class="gallery-item" data-category="night" data-caption="The Village at Night">
+        <img src="assets/gallery-lanterns.webp" loading="lazy" width="800" height="600" alt="Concept image of a hillside village at night">
+        <span class="concept-label">Concept image</span>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- AVAILABILITY -->
-<section class="section" id="availability">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">08 · PLAN YOUR ESCAPE</div>
-      <h2 class="section-title">Availability calendar.</h2>
-      <p class="section-desc">Explore sample availability. Dates are demonstration data only and do not represent confirmed property inventory.</p>
+<!-- AVAILABILITY CALENDAR -->
+<section id="availability" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center reveal">
+      <div class="section-kicker">Plan ahead</div>
+      <h2 class="section-title mt-3">Availability Calendar.</h2>
+      <p class="muted text-sm mt-3">Select a unit and explore available dates.</p>
     </div>
-    <div class="calendar-shell reveal">
-      <div class="calendar-card">
-        <div class="calendar-top">
-          <select id="calendarUnit" class="outline-btn">
+
+    <div class="grid lg:grid-cols-[1fr_300px] gap-8 mt-12">
+
+      <div class="card p-5 md:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+          <select id="calendarUnit" class="field !w-auto">
             <option value="izu">Izu-Kogen Suite</option>
             <option value="kawagoe">Kawagoe Apartment</option>
             <option value="shimokitazawa">Shimokitazawa Suite</option>
             <option value="meguro">Meguro Suite</option>
             <option value="azabu">Azabu-Juban House</option>
-            <option value="camp">Campsite</option>
           </select>
+
           <div class="flex gap-2">
-            <button class="outline-btn" onclick="moveCalendar(-1)">←</button>
-            <button class="outline-btn" onclick="moveCalendar(1)">→</button>
+            <button class="btn-outline !py-2" onclick="changeCalendar(-1)" aria-label="Previous month">←</button>
+            <button class="btn-outline !py-2" onclick="changeCalendar(1)" aria-label="Next month">→</button>
           </div>
         </div>
-        <div class="calendar-months" id="calendarMonths"></div>
-        <div class="flex flex-wrap gap-4 mt-5 text-xs text-gray-500">
-          <span>□ Available</span><span>▨ Booked</span><span>○ Today</span><span>■ Selected</span>
+
+        <div id="calendarMonths" class="grid md:grid-cols-2 gap-7">
+          <div class="text-center muted text-xs">Calendar will load from booking engine.</div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 text-[10px] muted mt-7">
+          <span>□ Available</span>
+          <span class="line-through">Booked</span>
+          <span class="text-brand">● Selected</span>
+          <span>○ Today</span>
         </div>
       </div>
-      <div class="calendar-summary">
-        <h3>Your selected dates</h3>
-        <p id="calendarSelectionText">Choose a check-in and check-out date on the calendar.</p>
-        <div class="availability-status" id="calendarStatus">Sample availability · Select dates to continue.</div>
-        <div class="calendar-price" id="calendarPrice">RM —</div>
-        <p>Sample rates only. Final rates and availability must be confirmed by the property.</p>
-        <button class="primary-btn w-full mt-5" onclick="bookCalendarSelection()">Book selected dates</button>
-        <button class="outline-btn w-full mt-3" onclick="whatsappEnquiry()">WhatsApp enquiry</button>
-      </div>
+
+      <aside class="card p-6 h-fit">
+        <div class="section-kicker">Your selection</div>
+        <h3 class="font-heading text-2xl mt-2">Stay summary</h3>
+        <div id="calendarSummary" class="text-sm muted mt-5">
+          Choose your check-in and check-out dates.
+        </div>
+        <div class="border-t border-[#DDD8CA] mt-5 pt-5">
+          <div class="flex justify-between text-sm">
+            <span>Estimated total</span>
+            <strong id="calendarPrice">RM —</strong>
+          </div>
+          <button class="btn-primary w-full mt-5" onclick="bookCalendarSelection()">Book Selected Dates</button>
+          <button class="btn-outline w-full mt-3" onclick="enquireCalendar()">WhatsApp Enquiry</button>
+        </div>
+        <p class="text-[10px] muted mt-4">Demonstration calendar only. Real availability must be confirmed.</p>
+      </aside>
+
     </div>
   </div>
 </section>
 
 <!-- OFFERS -->
-<section class="section bgDeep" id="offers">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">09 · DIRECT BOOKING PRIVILEGES</div>
-      <h2 class="section-title">A little more for your stay.</h2>
-      <p class="section-desc">Promotional discounts apply to eligible accommodation fees only. Only the best eligible discount is applied.</p>
+<section id="offers" class="py-24 px-5 bg-brandLight/40">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal">
+      <div class="section-kicker">Special savings</div>
+      <h2 class="section-title mt-3">A little more reason to stay.</h2>
     </div>
-    <div class="offer-grid reveal">
-      <div class="offer-card"><strong>5%</strong><h3>Stay 3+ nights</h3><p>Enjoy a sample 5% accommodation discount when staying three nights or longer.</p></div>
-      <div class="offer-card"><strong>10%</strong><h3>Stay 5+ nights</h3><p>Enjoy a sample 10% accommodation discount when staying five nights or longer.</p></div>
-      <div class="offer-card"><strong>12%</strong><h3>Weekday escape</h3><p>Sample WEEKDAY code: 12% off eligible Sunday–Thursday nights.</p></div>
-    </div>
-    <div class="reveal mt-9">
-      <label class="text-xs font-bold" for="promoCode">Have a promo code?</label>
-      <div class="promo-input">
-        <input type="text" id="promoCode" placeholder="DIRECT10 or WEEKDAY">
-        <button class="primary-btn" onclick="applyPromo()">Apply</button>
+
+    <div class="grid md:grid-cols-3 gap-5 mt-10">
+
+      <div class="promo-card p-7 reveal">
+        <div class="text-3xl font-heading">5%</div>
+        <h3 class="font-heading text-xl mt-2">Stay a little longer</h3>
+        <p class="text-xs text-white/75 mt-3">5% off stay fees for 3 nights or more.</p>
       </div>
-      <p class="promo-message" id="promoMessage"></p>
+
+      <div class="promo-card p-7 reveal">
+        <div class="text-3xl font-heading">10%</div>
+        <h3 class="font-heading text-xl mt-2">Extended Escape</h3>
+        <p class="text-xs text-white/75 mt-3">10% off stay fees for 5 nights or more.</p>
+      </div>
+
+      <div class="promo-card p-7 reveal">
+        <div class="text-3xl font-heading">12%</div>
+        <h3 class="font-heading text-xl mt-2">Weekday Hideaway</h3>
+        <p class="text-xs text-white/75 mt-3">Use WEEKDAY for Sun–Thu nights.</p>
+      </div>
+
+    </div>
+
+    <div class="card p-6 mt-6 text-center reveal">
+      <p class="text-xs muted">Additional promo codes</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-4">
+        <span class="washi-tag">DIRECT10 · 10% off</span>
+        <span class="washi-tag">WEEKDAY · 12% off</span>
+      </div>
+      <p class="text-[10px] muted mt-4">Only the best eligible discount applies to accommodation fees. Add-ons, rentals, day tickets and deposits are excluded.</p>
     </div>
   </div>
 </section>
 
 <!-- CAFE -->
-<section class="section" id="cafe">
-  <div class="section-inner">
-    <div class="story-grid">
-      <div class="reveal">
-        <div class="section-kicker">10 · THE HILLSIDE CAFÉ</div>
-        <h2 class="section-title">A cup of something lovely.</h2>
-        <p class="section-desc">Take a break between exploring the hillside and enjoying the cool mountain atmosphere. Menu items and prices shown here are samples awaiting confirmation.</p>
+<section id="cafe" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+    <div class="image-wrap rounded-sm reveal">
+      <!-- REPLACE with owner's real café photo. -->
+      <img src="assets/cafe.webp" loading="lazy" width="1000" height="850" class="w-full aspect-[5/4] object-cover" alt="Concept image of a cosy Japanese-inspired mountain café">
+      <span class="concept-label">Concept image</span>
+    </div>
+
+    <div class="reveal">
+      <div class="section-kicker">喫茶店 · The Café</div>
+      <h2 class="section-title mt-3">A little pause, over coffee.</h2>
+      <p class="muted text-sm leading-8 mt-5">Take a break from exploring and enjoy a drink or something to eat in the hillside café.</p>
+
+      <div class="mt-7 space-y-4">
+        <div class="flex justify-between border-b border-[#DDD8CA] pb-3">
+          <span class="font-heading">Coffee / Latte</span>
+          <span class="text-sm">RM [sample]</span>
+        </div>
+        <div class="flex justify-between border-b border-[#DDD8CA] pb-3">
+          <span class="font-heading">Japanese Tea</span>
+          <span class="text-sm">RM [sample]</span>
+        </div>
+        <div class="flex justify-between border-b border-[#DDD8CA] pb-3">
+          <span class="font-heading">Dessert / Pastry</span>
+          <span class="text-sm">RM [sample]</span>
+        </div>
+        <div class="flex justify-between border-b border-[#DDD8CA] pb-3">
+          <span class="font-heading">Light Meals</span>
+          <span class="text-sm">RM [sample]</span>
+        </div>
       </div>
-      <div class="reveal">
-        <div class="menu-row"><div>Japanese-inspired coffee<small>Sample menu item</small></div><strong>RM Sample</strong></div>
-        <div class="menu-row"><div>Matcha drink<small>Sample menu item</small></div><strong>RM Sample</strong></div>
-        <div class="menu-row"><div>Japanese-style dessert<small>Sample menu item</small></div><strong>RM Sample</strong></div>
-        <div class="menu-row"><div>Light meal / snacks<small>Sample menu item</small></div><strong>RM Sample</strong></div>
-        <span class="washi-tag mt-5">SAMPLE MENU · OWNER TO CONFIRM</span>
+
+      <span class="text-[10px] text-accent block mt-4">SAMPLE MENU · ITEMS AND PRICES TO CONFIRM</span>
+      <button class="btn-outline mt-6" onclick="openBooking('day')">Plan a Day Visit</button>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="py-24 px-5 bg-[#E9E4D7]">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal">
+      <div class="section-kicker">At the property</div>
+      <h2 class="section-title mt-3">The little details.</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      <div class="card p-5 text-center">
+        <div class="text-3xl">⛰</div>
+        <div class="font-heading mt-3">Mountain Views</div>
+        <div class="text-[10px] muted mt-2">Sample · Confirm</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-3xl">☕</div>
+        <div class="font-heading mt-3">Café</div>
+        <div class="text-[10px] muted mt-2">Sample · Confirm</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-3xl">👘</div>
+        <div class="font-heading mt-3">Yukata Rental</div>
+        <div class="text-[10px] muted mt-2">Sample · Confirm</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-3xl">🐈</div>
+        <div class="font-heading mt-3">Resident Cats</div>
+        <div class="text-[10px] muted mt-2">Sample · Confirm</div>
+      </div>
+    </div>
+
+    <div class="card p-7 mt-8">
+      <h3 class="font-heading text-2xl">A few things to know.</h3>
+      <div class="grid md:grid-cols-2 gap-7 mt-6">
+        <div>
+          <div class="font-bold text-sm">Check-in & Check-out</div>
+          <p class="text-xs muted mt-2">Check-in 2:00 PM · Check-out 12:00 PM. Sample, pending confirmation.</p>
+        </div>
+        <div>
+          <div class="font-bold text-sm">Quiet Hours</div>
+          <p class="text-xs muted mt-2">Please respect other guests and keep noise to a minimum. Sample policy.</p>
+        </div>
+        <div>
+          <div class="font-bold text-sm">Kitchen & Hot Water</div>
+          <p class="text-xs muted mt-2">Facilities vary by accommodation. Confirm with the owner before booking.</p>
+        </div>
+        <div>
+          <div class="font-bold text-sm">Cats on Site</div>
+          <p class="text-xs muted mt-2">Please treat the resident cats gently and respect their space.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOUSE RULES -->
+<section class="py-20 px-5">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center">
+      <div class="section-kicker">村のマナー · Village Etiquette</div>
+      <h2 class="section-title mt-3">A little kindness goes a long way.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-10">
+      <div class="washi p-5 rounded-lg flex gap-4">
+        <span class="text-2xl">👞</span>
+        <div><strong class="text-sm">Shoes off at the genkan</strong><p class="text-xs muted mt-1">Remove shoes at the entrance. Sample rule.</p></div>
+      </div>
+      <div class="washi p-5 rounded-lg flex gap-4">
+        <span class="text-2xl">🔇</span>
+        <div><strong class="text-sm">Keep the village peaceful</strong><p class="text-xs muted mt-1">No loud music or disruptive noise. Sample rule.</p></div>
+      </div>
+      <div class="washi p-5 rounded-lg flex gap-4">
+        <span class="text-2xl">🐈</span>
+        <div><strong class="text-sm">Be gentle with the cats</strong><p class="text-xs muted mt-1">Care for the resident cats. Sample rule.</p></div>
+      </div>
+      <div class="washi p-5 rounded-lg flex gap-4">
+        <span class="text-2xl">👘</span>
+        <div><strong class="text-sm">Respect the yukata</strong><p class="text-xs muted mt-1">Treat rented outfits and accessories gently. Sample rule.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FACILITIES & RULES -->
-<section class="section" id="facilities">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <div class="section-kicker">11 · GOOD TO KNOW</div>
-      <h2 class="section-title">A few thoughtful details.</h2>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-card reveal"><div class="feature-icon">⛩</div><h3>Japanese-inspired setting</h3><p>Explore a themed hillside environment and its little photo corners. Actual facilities to be confirmed.</p></div>
-      <div class="feature-card reveal"><div class="feature-icon">⛰</div><h3>Mountain surroundings</h3><p>Views of Mount Kinabalu from selected locations. Exact viewing points are sample pending confirmation.</p></div>
-      <div class="feature-card reveal"><div class="feature-icon">🐈</div><h3>Resident cats</h3><p>Enjoy the cats on site while respecting their space and the owner's care instructions.</p></div>
-      <div class="feature-card reveal"><div class="feature-icon">♨</div><h3>Water heater</h3><p>Availability by accommodation type to be confirmed.</p></div>
-      <div class="feature-card reveal"><div class="feature-icon">🍵</div><h3>Hillside café</h3><p>Sample café offering. Opening hours and menu to be confirmed.</p></div>
-      <div class="feature-card reveal"><div class="feature-icon">👘</div><h3>Yukata rental</h3><p>Rental sizes, accessories and availability require confirmation.</p></div>
-    </div>
-    <div class="mt-10 road-guide reveal">
-      <div class="road-icon">🚶</div>
-      <div>
-        <h3>The Hidden Road Guide</h3>
-        <p>The access road may be narrow, steep and partly unpaved. Guests may need to park at the top of the hill and walk down to the property. Sturdy shoes are recommended. Check recent road conditions through the owner's social videos or WhatsApp before driving up. Arrive before dark, bring a small bag for the walk and ask the owner about luggage assistance.</p>
-        <p class="font-bold mt-3">Important: These access details are sample guidance and must be verified with the owner before going live.</p>
+<!-- HIDDEN ROAD GUIDE -->
+<section id="roadguide" class="py-20 px-5 bg-[#E9E4D7]">
+  <div class="max-w-6xl mx-auto">
+    <div class="road-card p-7 md:p-10 reveal">
+      <div class="flex gap-4 items-start">
+        <div class="text-3xl">🚗</div>
+        <div>
+          <div class="section-kicker !text-accent">Important arrival information</div>
+          <h2 class="section-title text-3xl mt-2">The Hidden Road Guide.</h2>
+          <p class="text-sm muted mt-3">A little preparation makes the journey much easier.</p>
+        </div>
       </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div>
+          <h3 class="font-bold text-sm">Before driving up</h3>
+          <ul class="text-sm muted space-y-3 mt-4">
+            <li>• The access road may be narrow, steep and partly unpaved.</li>
+            <li>• Check recent road conditions through the owner's social videos or WhatsApp.</li>
+            <li>• Arrive before dark whenever possible.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm">When you arrive</h3>
+          <ul class="text-sm muted space-y-3 mt-4">
+            <li>• Guests may need to park at the top of the hill and walk down.</li>
+            <li>• Sturdy shoes are recommended.</li>
+            <li>• Bring a small bag for the walk and ask about luggage assistance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="text-[10px] text-accent mt-7">ACCESS INFORMATION IS A SAMPLE DESCRIPTION AND MUST BE CONFIRMED WITH THE OWNER.</p>
     </div>
-    <div class="mt-6 grid md:grid-cols-2 gap-5">
-      <div class="content-card p-6">
-        <h3 class="serif text-xl mb-3">Overnight schedule</h3>
-        <p class="text-sm">Check-in: <strong>2:00 PM · Sample</strong></p>
-        <p class="text-sm mt-2">Check-out: <strong>12:00 PM · Sample</strong></p>
-        <p class="text-xs text-gray-500 mt-3">Quiet hours and floor sound insulation details to be confirmed. Light sleepers: ask for a top-floor unit.</p>
-      </div>
-      <div class="content-card p-6">
-        <h3 class="serif text-xl mb-3">House rules · Sample</h3>
-        <ul class="text-xs leading-8 text-gray-600">
-          <li>• Remove shoes at the genkan entrance.</li>
-          <li>• No loud music.</li>
-          <li>• Please care for the resident cats.</li>
-          <li>• Treat rented yukata gently.</li>
-          <li>• Respect other guests and quiet hours.</li>
-        </ul>
-      </div>
+  </div>
+</section>
+
+<!-- LIGHT SLEEPER TIP -->
+<section class="py-16 px-5">
+  <div class="max-w-5xl mx-auto card p-7 md:p-10 flex flex-col md:flex-row gap-5 items-center">
+    <div class="text-4xl">🌙</div>
+    <div class="flex-1">
+      <div class="section-kicker">A gentle tip</div>
+      <h3 class="font-heading text-2xl mt-2">Light sleepers: ask for a top-floor unit.</h3>
+      <p class="text-sm muted mt-2">Some floors may transmit more sound than others. Ask the owner about the quieter accommodation options before confirming.</p>
     </div>
   </div>
 </section>
 
 <!-- REVIEWS -->
-<section class="section" id="reviews">
-  <div class="section-inner">
-    <div class="section-heading">
-      <div class="section-kicker">12 · GUEST IMPRESSIONS</div>
-      <h2 class="section-title">Little moments worth remembering.</h2>
-      <p class="sample-note">Sample reviews for this demo. These are fictional illustrative examples, not genuine guest testimonials.</p>
+<section id="reviews" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal">
+      <div class="section-kicker">Guest impressions</div>
+      <h2 class="section-title mt-3">Little moments, big memories.</h2>
+      <p class="text-xs text-accent mt-3">Sample reviews for this demo. Not actual customer testimonials.</p>
     </div>
-    <div class="review-grid">
-      <article class="review-card"><p>“A calming place to slow down and enjoy the mountain atmosphere.”</p><small>Sample review · Healing vibe</small></article>
-      <article class="review-card"><p>“The Japanese-inspired setting makes the experience feel different.”</p><small>Sample review · Japanese ambiance</small></article>
-      <article class="review-card"><p>“A lovely experience with the resident cats and quiet surroundings.”</p><small>Sample review · Cats</small></article>
-      <article class="review-card"><p>“The room was clean and the atmosphere was peaceful.”</p><small>Sample review · Clean rooms</small></article>
-      <article class="review-card"><p>“The hillside road needs some preparation, especially after dark.”</p><small>Sample review · Access road</small></article>
-      <article class="review-card"><p>“A unique place for a different kind of Kundasang visit.”</p><small>Sample review · Overall experience</small></article>
-    </div>
-  </div>
-</section>
 
-<!-- NEARBY & DIRECTIONS -->
-<section class="section" id="directions">
-  <div class="section-inner">
-    <div class="section-heading">
-      <div class="section-kicker">13 · EXPLORE KUNDASANG</div>
-      <h2 class="section-title">Beyond the hillside.</h2>
-      <p class="section-desc">Use these nearby attractions as a starting point for your Kundasang trip. Distances and travel times are sample and must be verified.</p>
-    </div>
-    <div class="nearby-grid">
-      <div class="nearby-card"><h4>Kinabalu Park</h4><p>Mountain scenery and nature · Sample distance</p></div>
-      <div class="nearby-card"><h4>Kundasang War Memorial</h4><p>History and landscaped gardens · Sample distance</p></div>
-      <div class="nearby-card"><h4>Desa Cattle Dairy Farm</h4><p>Highland dairy farm · Sample distance</p></div>
-      <div class="nearby-card"><h4>Mesilau Nature Park</h4><p>Nature and highland surroundings · Sample distance</p></div>
-    </div>
-    <div class="weather-box">
-      <strong>⛅ Kundasang weather</strong>
-      <p id="weatherText" class="mt-2">Weather preview unavailable. Check the latest local forecast before travelling.</p>
-    </div>
-    <div class="mt-9 content-card p-6">
-      <h3 class="serif text-2xl">Find your way here.</h3>
-      <p class="text-xs text-gray-500 mt-2">Kg. Dondon Kasigau, 89308 Kundasang, Sabah, Malaysia.</p>
-      <p class="text-xs text-gray-500 mt-2">Approximate location details: about 10 minutes from Kinabalu Park HQ, about 3 km from Kundasang town and about 98 km from Kota Kinabalu Airport. All sample estimates require verification.</p>
-      <p class="text-xs text-red-700 mt-3">Exact map pin / plus code: SAMPLE · OWNER TO CONFIRM.</p>
-      <div class="flex flex-wrap gap-3 mt-5">
-        <a id="googleMapsLink" href="https://www.google.com/maps/search/?api=1&query=Hidden+Hill+Kundasang%2C+Kg.+Dondon+Kasigau" target="_blank" rel="noopener" class="primary-btn">Google Maps ↗</a>
-        <a id="wazeLink" href="https://waze.com/ul?q=Hidden%20Hill%20Kundasang%2C%20Kg.%20Dondon%20Kasigau&navigate=yes" target="_blank" rel="noopener" class="outline-btn">Waze ↗</a>
-        <button class="outline-btn" onclick="whatsappEnquiry()">Ask for directions on WhatsApp</button>
+    <div class="grid md:grid-cols-3 gap-5 mt-10">
+      <div class="card p-7">
+        <div class="text-lantern">★★★★★</div>
+        <p class="font-heading text-xl leading-relaxed mt-4">"A calming and healing kind of atmosphere."</p>
+        <p class="text-xs muted mt-5">Sample review · Mountain experience</p>
+      </div>
+      <div class="card p-7">
+        <div class="text-lantern">★★★★★</div>
+        <p class="font-heading text-xl leading-relaxed mt-4">"The Japanese-inspired details make it feel special."</p>
+        <p class="text-xs muted mt-5">Sample review · Japanese ambiance</p>
+      </div>
+      <div class="card p-7">
+        <div class="text-lantern">★★★★★</div>
+        <p class="font-heading text-xl leading-relaxed mt-4">"Loved the cats, the rooms and the peaceful setting."</p>
+        <p class="text-xs muted mt-5">Sample review · Stay experience</p>
       </div>
     </div>
+
+    <p class="text-center text-xs muted mt-6">Other sample review themes: clean rooms and the steep access road.</p>
   </div>
 </section>
 
-<!-- QR / SOCIAL -->
-<section class="section" id="share">
-  <div class="section-inner qr-section">
-    <div>
-      <div class="section-kicker">14 · SAVE THIS PLACE</div>
-      <h2 class="section-title">Your next mountain escape.</h2>
-      <p class="section-desc">Scan the QR code to open this demo website. The live website address and QR will be replaced before launch.</p>
-      <p class="text-xs text-gray-500 mt-3">Instagram: @hiddenhillkundasang · Sample account pending confirmation.</p>
-    </div>
+<!-- NEARBY -->
+<section id="nearby" class="py-24 px-5 bg-[#E9E4D7]">
+  <div class="max-w-7xl mx-auto">
     <div class="text-center">
-      <div id="websiteQr" class="qr-placeholder" aria-label="Website QR code placeholder"></div>
-      <button class="outline-btn" onclick="downloadWebsiteQR()">Download QR</button>
+      <div class="section-kicker">Around the highlands</div>
+      <h2 class="section-title mt-3">Explore beyond the village.</h2>
+      <p class="text-xs muted mt-3">Nearby attractions and distances require confirmation.</p>
     </div>
-  </div>
-</section>
 
-<!-- OWNER CALCULATOR -->
-<section class="owner-demo" id="owner-demo">
-  <div class="owner-panel">
-    <h2 class="serif text-2xl">Owner direct-booking savings calculator</h2>
-    <p class="text-xs text-gray-500 my-3">Private demonstration tool · Example figures only</p>
-    <div class="form-grid">
-      <div class="form-field"><label>Average booking rate (RM)</label><input id="ownerRate" type="number" value="350"></div>
-      <div class="form-field"><label>Bookings per month</label><input id="ownerBookings" type="number" value="20"></div>
-      <div class="form-field"><label>Average nights</label><input id="ownerNights" type="number" value="2"></div>
-      <div class="form-field"><label>OTA commission (%)</label><input id="ownerCommission" type="number" value="15"></div>
-    </div>
-    <button class="primary-btn mt-5" onclick="calculateOwnerSavings()">Calculate</button>
-    <div id="ownerResult" class="mt-5 font-bold"></div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div>
-      <div class="logo-mark mb-5">
-        <div class="logo-symbol" style="color:white;border-color:#d9b8a0">隠</div>
-        <div><div class="logo-name">Hidden Hill Kundasang</div><div class="logo-sub" style="color:#c3ccc3">JAPANESE HIGHLAND VILLAGE</div></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+      <div class="card p-5">
+        <div class="text-3xl">🌳</div>
+        <h3 class="font-heading text-lg mt-3">Kinabalu Park</h3>
+        <p class="text-xs muted mt-2">Sample nearby attraction · Distance to confirm</p>
       </div>
-      <p>A little Tokyo mountain village at the foot of Kinabalu. Stay, explore and enjoy the quiet hillside atmosphere.</p>
-      <p class="mt-4">DEMO PREVIEW · @_HSTUDIO24</p>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <p><a href="#stay">Accommodation</a></p>
-      <p><a href="#campsite">Campsite</a></p>
-      <p><a href="#dayvisit">Day Visit</a></p>
-      <p><a href="#gallery">Gallery</a></p>
-      <p><a href="#availability">Availability</a></p>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <p>Kg. Dondon Kasigau</p>
-      <p>Kundasang, Ranau, Sabah</p>
-      <p>WhatsApp: Sample · To confirm</p>
-      <p>Instagram: @hiddenhillkundasang · Sample</p>
+      <div class="card p-5">
+        <div class="text-3xl">🏛</div>
+        <h3 class="font-heading text-lg mt-3">Kundasang War Memorial</h3>
+        <p class="text-xs muted mt-2">Sample nearby attraction · Distance to confirm</p>
+      </div>
+      <div class="card p-5">
+        <div class="text-3xl">🐄</div>
+        <h3 class="font-heading text-lg mt-3">Desa Cattle Dairy Farm</h3>
+        <p class="text-xs muted mt-2">Sample nearby attraction · Distance to confirm</p>
+      </div>
+      <div class="card p-5">
+        <div class="text-3xl">🌿</div>
+        <h3 class="font-heading text-lg mt-3">Mesilau Nature Park</h3>
+        <p class="text-xs muted mt-2">Sample nearby attraction · Distance to confirm</p>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p>Sample concept page. Not the official website.</p>
-    <p class="mt-2">All unverified property details, rates, availability, policies and contact details are sample placeholders.</p>
-    <p class="mt-2">© <span id="footerYear"></span> Hidden Hill Kundasang · Demo by @_HSTUDIO24</p>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="section-kicker">アクセス · Getting Here</div>
+        <h2 class="section-title mt-3">Find your way to the hillside.</h2>
+        <p class="text-sm muted leading-8 mt-5">
+          Kg. Dondon Kasigau, 89308 Kundasang, Ranau, Sabah, Malaysia.
+        </p>
+        <div class="space-y-3 mt-6 text-sm">
+          <div>📍 About 10 minutes from Kinabalu Park HQ · Sample</div>
+          <div>📍 About 3 km from Kundasang town · Sample</div>
+          <div>📍 About 98 km from Kota Kinabalu Airport · Sample</div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a id="googleMapsLink" href="https://www.google.com/maps/search/?api=1&query=Hidden+Hill+Kundasang%2C+Kg.+Dondon+Kasigau" target="_blank" rel="noopener" class="btn-primary">Google Maps ↗</a>
+          <a id="wazeLink" href="https://waze.com/ul?q=Hidden%20Hill%20Kundasang%2C%20Kg.%20Dondon%20Kasigau&navigate=yes" target="_blank" rel="noopener" class="btn-outline">Waze ↗</a>
+        </div>
+
+        <p class="text-[10px] text-accent mt-4">Search destination only. Exact pin / plus code: Sample, pending confirmation.</p>
+      </div>
+
+      <div class="card p-6 text-center">
+        <div class="text-5xl">🗾</div>
+        <h3 class="font-heading text-2xl mt-4">Hidden Hill Kundasang</h3>
+        <p class="text-xs muted mt-3">Kg. Dondon Kasigau, 89308 Kundasang, Sabah.</p>
+        <div class="bg-brandLight rounded-lg p-8 mt-6">
+          <div class="text-4xl">📍</div>
+          <p class="font-bold text-sm mt-3">Map preview placeholder</p>
+          <p class="text-xs muted mt-2">Replace with verified location and exact map pin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEATHER -->
+<section id="weather" class="py-12 px-5">
+  <div class="max-w-5xl mx-auto card p-7 flex flex-wrap items-center justify-between gap-5">
+    <div>
+      <div class="section-kicker">Kundasang weather</div>
+      <h3 class="font-heading text-2xl mt-2">Mountain weather can change quickly.</h3>
+      <p id="weatherInfo" class="text-xs muted mt-2">Weather information unavailable. Please check a current local forecast before travelling.</p>
+    </div>
+    <div class="text-4xl">🌦️</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#24362C] text-white pt-16 pb-24 md:pb-16 px-5">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid md:grid-cols-3 gap-12">
+      <div>
+        <div class="font-heading text-2xl" data-business-name></div>
+        <p class="text-xs text-white/60 mt-4 leading-7">A Japanese-inspired mountain escape in the highlands of Kundasang, Sabah.</p>
+        <p class="text-xs text-white/70 mt-5">Sample concept page. Not the official website.</p>
+      </div>
+
+      <div>
+        <h3 class="font-heading text-lg">Explore</h3>
+        <div class="grid grid-cols-2 gap-3 text-xs text-white/70 mt-5">
+          <a href="#stays">Accommodation</a>
+          <a href="#campsite">Camping</a>
+          <a href="#dayvisit">Day Visit</a>
+          <a href="#yukata">Yukata Studio</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#location">Location</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-heading text-lg">Connect</h3>
+        <p class="text-xs text-white/60 mt-4">For enquiries and booking information.</p>
+        <a id="footerInstagram" href="https://instagram.com/hiddenhillkundasang" target="_blank" rel="noopener" class="text-xs text-white block mt-4">@hiddenhillkundasang · Sample</a>
+        <button onclick="contactWhatsApp()" class="btn-primary !bg-white !text-ink mt-5">WhatsApp Enquiry</button>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15 mt-12 pt-6 flex flex-wrap justify-between gap-4 text-[10px] text-white/50">
+      <span>© <span id="footerYear"></span> <span data-business-name></span></span>
+      <span>Demo website concept · Crafted by @_HSTUDIO24</span>
+    </div>
   </div>
 </footer>
 
-<div class="demo-bottom" id="demoBottom">
-  DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO24. No real payments are accepted here.
-</div>
-
-<!-- MOBILE NAV -->
-<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-  <div class="mobile-nav-inner">
-    <div class="nav-pill" id="navPill"></div>
-    <a class="mobile-nav-link active" href="#home"><span>⌂</span><span>Home</span></a>
-    <a class="mobile-nav-link" href="#stay"><span>床</span><span>Stay</span></a>
-    <a class="mobile-nav-link" href="#gallery"><span>▧</span><span>Photos</span></a>
-    <a class="mobile-nav-link" href="#availability"><span>▦</span><span>Dates</span></a>
-    <a class="mobile-nav-link" href="#dayvisit"><span>☀</span><span>Visit</span></a>
-    <span class="booking-count" id="bookingCount">0</span>
-  </div>
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a href="#home" class="active">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+  <a href="#stays">
+    <span class="nav-icon">🏡</span>
+    <span>Stays</span>
+  </a>
+  <a href="#dayvisit">
+    <span class="nav-icon">🎫</span>
+    <span>Visit</span>
+  </a>
+  <a href="#gallery">
+    <span class="nav-icon">▦</span>
+    <span>Gallery</span>
+  </a>
+  <a href="#" onclick="openBooking();return false">
+    <span class="nav-icon">▣</span>
+    <span>Book</span>
+    <span class="booking-count hidden" id="bookingCount">1</span>
+  </a>
 </nav>
 
-<!-- UNIT DETAIL MODAL -->
-<div class="overlay" id="unitModal" onclick="if(event.target===this)closeModal('unitModal')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('unitModal')">×</button>
-    <div class="section-kicker">YOUR HIDEAWAY</div>
-    <h2 class="modal-title" id="unitModalName">Unit details</h2>
-    <p class="modal-subtitle" id="unitModalDescription">Sample unit information.</p>
-    <div class="washi-tag" id="unitModalCapacity">SAMPLE CAPACITY</div>
-    <div class="price-breakdown" id="unitModalFacilities"></div>
-    <h3 class="serif text-xl mt-6">Choose your rate</h3>
-    <div class="rate-grid mt-4">
-      <button class="rate-card text-left" id="unitSaverBtn" onclick="selectRate('saver')"><strong>Direct Saver</strong><p>Standard sample rate.</p></button>
-      <button class="rate-card text-left" id="unitFlexibleBtn" onclick="selectRate('flexible')"><strong>Flexible +15%</strong><p>Sample flexible option.</p></button>
+<!-- BOTTOM DEMO BANNER -->
+<div class="demo-bottom" id="demoBottom">
+  DEMO ONLY · Sample design preview by @_HSTUDIO24 · No real payments accepted
+</div>
+
+<!-- BOOKING DRAWER OVERLAY -->
+<div id="drawerOverlay" class="drawer-overlay" onclick="closeBooking()"></div>
+
+<!-- BOOKING DRAWER -->
+<aside id="bookingDrawer" class="drawer" aria-label="Booking drawer" aria-hidden="true">
+  <div class="flex items-center justify-between border-b border-[#DDD8CA] pb-5">
+    <div>
+      <div class="section-kicker">Your experience</div>
+      <h2 class="font-heading text-2xl mt-1">Let's plan your visit.</h2>
     </div>
-    <button class="primary-btn w-full mt-6" onclick="bookCurrentUnit()">Continue to booking</button>
+    <button onclick="closeBooking()" class="text-3xl text-inkSoft" aria-label="Close booking">×</button>
+  </div>
+
+  <div class="flex gap-2 mt-6 border-b border-[#DDD8CA]">
+    <button class="tab-btn active" data-booking-tab="stay" onclick="setBookingTab('stay')">Stay</button>
+    <button class="tab-btn" data-booking-tab="camp" onclick="setBookingTab('camp')">Camp</button>
+    <button class="tab-btn" data-booking-tab="day" onclick="setBookingTab('day')">Day Visit</button>
+  </div>
+
+  <!-- STEP INDICATOR -->
+  <div class="flex items-center gap-3 mt-6">
+    <div id="stepOneIndicator" class="w-8 h-8 rounded-full bg-brand text-white grid place-items-center text-xs font-bold">1</div>
+    <div class="h-px bg-[#D9D3C2] flex-1"></div>
+    <div id="stepTwoIndicator" class="w-8 h-8 rounded-full bg-[#E8E3D8] text-inkSoft grid place-items-center text-xs font-bold">2</div>
+    <div class="text-xs muted" id="stepText">Step 1 of 2</div>
+  </div>
+
+  <!-- BOOKING STEP 1 -->
+  <div id="bookingStep1" class="mt-7">
+
+    <div id="bookingStayFields">
+      <label class="field-label">Accommodation</label>
+      <select id="bookingUnit" class="field mb-4">
+        <option value="izu">Izu-Kogen Suite</option>
+        <option value="kawagoe">Kawagoe Apartment</option>
+        <option value="shimokitazawa">Shimokitazawa Suite</option>
+        <option value="meguro">Meguro Suite</option>
+        <option value="azabu">Azabu-Juban House</option>
+      </select>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="field-label">Check-in</label>
+          <input id="bookingCheckin" type="date" class="field">
+        </div>
+        <div>
+          <label class="field-label">Check-out</label>
+          <input id="bookingCheckout" type="date" class="field">
+        </div>
+      </div>
+    </div>
+
+    <div id="bookingCampFields" class="hidden">
+      <label class="field-label">Camping pitch</label>
+      <select id="bookingPitch" class="field mb-4">
+        <option value="1">1 pitch · Own tent</option>
+        <option value="2">2 pitches · Own tent</option>
+        <option value="3">3 pitches · Own tent</option>
+      </select>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="field-label">Check-in</label><input type="date" id="campCheckin" class="field"></div>
+        <div><label class="field-label">Check-out</label><input type="date" id="campCheckout" class="field"></div>
+      </div>
+    </div>
+
+    <div id="bookingDayFields" class="hidden">
+      <label class="field-label">Visit Date</label>
+      <input type="date" id="bookingVisitDate" class="field mb-4">
+      <label class="field-label">Visit Time Slot</label>
+      <select id="bookingVisitSlot" class="field">
+        <option value="09:00">9:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div>
+        <label class="field-label">Adults</label>
+        <select id="bookingAdults" class="field">
+          <option>1</option><option selected>2</option>
+          <option>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Children</label>
+        <select id="bookingChildren" class="field">
+          <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="capacityWarning" class="hidden text-xs text-accent mt-3"></div>
+
+    <div class="mt-6">
+      <label class="field-label">Rate Option</label>
+      <div class="rate-toggle w-full">
+        <button class="active flex-1" data-rate="saver" onclick="setRate('saver')">Saver</button>
+        <button class="flex-1" data-rate="flex" onclick="setRate('flex')">Flexible +15%</button>
+      </div>
+    </div>
+
+    <div class="mt-7">
+      <div class="flex justify-between items-center">
+        <h3 class="font-heading text-xl">Add-ons</h3>
+        <span class="text-[10px] muted">Sample prices</span>
+      </div>
+
+      <div class="space-y-3 mt-4" id="addonList">
+
+        <label class="flex justify-between items-center text-sm border-b border-[#E7E2D7] pb-3">
+          <span>Breakfast · per person</span>
+          <input type="number" min="0" value="0" class="field !w-20" id="addonBreakfast">
+        </label>
+
+        <label class="flex justify-between items-center text-sm border-b border-[#E7E2D7] pb-3">
+          <span>Yukata rental · per person</span>
+          <input type="number" min="0" value="0" class="field !w-20" id="addonYukata">
+        </label>
+
+        <label class="flex justify-between items-center text-sm border-b border-[#E7E2D7] pb-3">
+          <span>Accessories · per item</span>
+          <input type="number" min="0" value="0" class="field !w-20" id="addonAccessories">
+        </label>
+
+        <label class="flex justify-between items-center text-sm border-b border-[#E7E2D7] pb-3">
+          <span>Café voucher</span>
+          <input type="number" min="0" value="0" class="field !w-20" id="addonCafe">
+        </label>
+
+        <label class="flex justify-between items-center text-sm border-b border-[#E7E2D7] pb-3">
+          <span>BBQ set</span>
+          <input type="number" min="0" value="0" class="field !w-20" id="addonBBQ">
+        </label>
+
+        <label class="flex justify-between items-center text-sm border-b border-[#E7E2D7] pb-3">
+          <span>Firewood / Bonfire set</span>
+          <input type="number" min="0" value="0" class="field !w-20" id="addonFirewood">
+        </label>
+
+        <label class="flex justify-between items-center text-sm">
+          <span>Photographer · On request</span>
+          <input type="checkbox" id="addonPhotographer">
+        </label>
+
+      </div>
+    </div>
+
+    <div class="mt-6" id="promoSection">
+      <label class="field-label">Promo Code</label>
+      <div class="flex gap-2">
+        <input id="promoCode" class="field uppercase" placeholder="Enter code">
+        <button class="btn-outline !py-2" onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promoMessage" class="text-xs mt-2 muted"></div>
+    </div>
+
+    <div class="card p-4 mt-7">
+      <div class="flex justify-between text-sm">
+        <span>Estimated total</span>
+        <strong id="bookingEstimate">RM —</strong>
+      </div>
+      <p class="text-[10px] muted mt-2">Final demo breakdown will be shown before proceeding.</p>
+    </div>
+
+    <button onclick="goToBookingStep2()" class="btn-primary w-full mt-6">Continue to Guest Details →</button>
+  </div>
+
+  <!-- BOOKING STEP 2 -->
+  <div id="bookingStep2" class="hidden mt-7">
+
+    <h3 class="font-heading text-2xl">Guest Details</h3>
+
+    <div class="space-y-4 mt-5">
+      <div>
+        <label class="field-label">Full Name *</label>
+        <input id="guestName" class="field" placeholder="Your full name" required autocomplete="name">
+      </div>
+      <div>
+        <label class="field-label">WhatsApp Number *</label>
+        <input id="guestWhatsApp" class="field" placeholder="+60..." required autocomplete="tel">
+      </div>
+      <div>
+        <label class="field-label">Estimated Arrival Time</label>
+        <input id="arrivalTime" type="time" class="field">
+      </div>
+      <div>
+        <label class="field-label">Special Requests</label>
+        <textarea id="specialRequests" class="field" rows="3" placeholder="Yukata sizes, dietary needs or other requests"></textarea>
+      </div>
+    </div>
+
+    <div class="mt-7">
+      <h3 class="font-heading text-xl">Booking Breakdown</h3>
+      <div id="bookingBreakdown" class="mt-4 text-sm space-y-2"></div>
+    </div>
+
+    <div class="card p-5 mt-6">
+      <div class="section-kicker">Payment Instructions · Demo</div>
+      <h3 class="font-heading text-xl mt-2">Bank Transfer</h3>
+      <div class="text-xs muted mt-4">Bank account</div>
+      <div class="font-bold text-sm mt-1" id="bankAccountNumber">Maybank · 0000 0000 0000 · Demo Only</div>
+      <button onclick="copyBankAccount()" class="btn-outline !py-2 !px-4 text-xs mt-3">Copy Account Number</button>
+      <p class="text-[10px] muted mt-4">DEMO ONLY. Do not transfer money. This is not a real payment account.</p>
+    </div>
+
+    <div class="card p-5 mt-5">
+      <div class="section-kicker">Receipt Preview</div>
+      <label class="block mt-3 text-sm font-bold" for="receiptUpload">Upload receipt screenshot</label>
+      <input type="file" id="receiptUpload" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="field mt-3">
+      <p class="text-[10px] muted mt-2">Image preview only. No real payment is required for this demo.</p>
+      <div id="receiptPreview" class="hidden mt-4">
+        <img id="receiptImage" class="max-h-52 rounded-lg object-contain" alt="Uploaded receipt preview">
+        <div id="receiptFileName" class="text-xs muted mt-2"></div>
+        <button onclick="removeReceipt()" class="text-xs text-accent mt-2 underline">Remove receipt</button>
+      </div>
+    </div>
+
+    <div class="card p-5 mt-5">
+      <div class="section-kicker">Demo booking notice</div>
+      <p id="paymentModeNotice" class="text-sm mt-3 leading-7">DEMO ONLY – No real payment is accepted.</p>
+    </div>
+
+    <div class="flex gap-3 mt-7">
+      <button onclick="backToBookingStep1()" class="btn-outline flex-1">← Back</button>
+      <button onclick="generateVoucher()" class="btn-primary flex-1">Generate E-Voucher</button>
+    </div>
+  </div>
+
+</aside>
+
+<!-- UNIT DETAIL MODAL -->
+<div id="unitModal" class="modal-backdrop" onclick="if(event.target===this)closeUnitModal()">
+  <div class="modal-panel">
+    <button onclick="closeUnitModal()" class="absolute top-4 right-5 text-3xl" aria-label="Close">×</button>
+    <div id="unitModalContent"></div>
+  </div>
+</div>
+
+<!-- VOUCHER MODAL -->
+<div id="voucherModal" class="modal-backdrop" onclick="if(event.target===this)closeVoucher()">
+  <div class="modal-panel">
+    <div class="flex justify-between items-center mb-5">
+      <div>
+        <div class="section-kicker">Your booking document</div>
+        <h2 class="font-heading text-2xl mt-1">Demo E-Voucher</h2>
+      </div>
+      <button onclick="closeVoucher()" class="text-3xl" aria-label="Close">×</button>
+    </div>
+
+    <div id="voucherContent" class="voucher-paper"></div>
+
+    <div class="grid grid-cols-2 gap-3 mt-6">
+      <button class="btn-primary" onclick="downloadVoucherPNG()">Download PNG</button>
+      <button class="btn-outline" onclick="shareVoucher()">Share Voucher</button>
+    </div>
+
+    <button onclick="sendVoucherWhatsApp()" class="btn-primary w-full mt-3">Send to WhatsApp →</button>
+    <button onclick="deleteSavedVoucher()" class="text-xs text-accent underline mt-5">Delete saved voucher</button>
   </div>
 </div>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <div class="lightbox-content">
-    <div class="lightbox-art" id="lightboxArt"></div>
-    <div class="lightbox-controls">
-      <button onclick="changeLightbox(-1)">←</button>
-      <span id="lightboxCaption">Photo 1 / 8</span>
-      <button onclick="changeLightbox(1)">→</button>
-    </div>
-    <p class="text-xs mt-3">Concept image · Replace with owner's photograph</p>
+<div id="galleryLightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button onclick="closeLightbox()" class="absolute top-5 right-6 text-4xl" aria-label="Close gallery">×</button>
+  <button onclick="galleryPrev(event)" class="absolute left-4 md:left-10 text-4xl" aria-label="Previous image">‹</button>
+
+  <div class="flex flex-col items-center">
+    <img id="lightboxImage" src="" alt="">
+    <div id="lightboxCaption" class="text-sm mt-4 text-center"></div>
+    <div id="lightboxCounter" class="text-xs text-white/50 mt-2"></div>
   </div>
+
+  <button onclick="galleryNext(event)" class="absolute right-4 md:right-10 text-4xl" aria-label="Next image">›</button>
 </div>
 
-<!-- BOOKING DRAWER -->
-<div class="booking-drawer" id="bookingDrawer" onclick="if(event.target===this)closeBooking()">
-  <div class="drawer-panel">
-    <div class="flex items-center justify-between">
-      <div>
-        <div class="section-kicker">BOOK YOUR EXPERIENCE</div>
-        <h2 class="serif text-3xl" data-i18n="bookingTitle">Your Hidden Hill journey</h2>
-      </div>
-      <button class="text-3xl" onclick="closeBooking()">×</button>
+<!-- OWNER-ONLY SAVINGS CALCULATOR -->
+<section id="owner-demo" class="hidden py-16 px-5">
+  <div class="max-w-3xl mx-auto card p-7">
+    <div class="section-kicker">Owner Dashboard · Private Demo</div>
+    <h2 class="font-heading text-2xl mt-2">OTA Savings Calculator</h2>
+    <div class="grid grid-cols-2 gap-4 mt-6">
+      <div><label class="field-label">Average Rate (RM)</label><input type="number" id="ownerRate" value="300" class="field"></div>
+      <div><label class="field-label">Bookings / Month</label><input type="number" id="ownerBookings" value="20" class="field"></div>
+      <div><label class="field-label">Average Nights</label><input type="number" id="ownerNights" value="2" class="field"></div>
+      <div><label class="field-label">OTA Commission (%)</label><input type="number" id="ownerCommission" value="15" class="field"></div>
     </div>
-    <div class="drawer-tabs">
-      <button class="drawer-tab active" id="drawerStayTab" onclick="switchDrawerTab('stay')">Stay</button>
-      <button class="drawer-tab" id="drawerCampTab" onclick="switchDrawerTab('camp')">Camp</button>
-      <button class="drawer-tab" id="drawerDayTab" onclick="switchDrawerTab('day')">Day Visit</button>
-    </div>
-
-    <div class="step-indicator">
-      <div class="step-dot active" id="stepDot1"></div>
-      <div class="step-dot" id="stepDot2"></div>
-    </div>
-
-    <div id="bookingStep1">
-      <h3 class="serif text-xl mb-4">01 · Your visit details</h3>
-      <div class="form-grid">
-        <div class="form-field full" id="drawerUnitField">
-          <label>Accommodation · Sample options</label>
-          <select id="bookingUnit">
-            <option value="izu">Izu-Kogen Suite · 2 pax</option>
-            <option value="kawagoe">Kawagoe Apartment · 4 pax</option>
-            <option value="shimokitazawa">Shimokitazawa Suite · 4 pax</option>
-            <option value="meguro">Meguro Suite · 5 pax</option>
-            <option value="azabu">Azabu-Juban House · 8 pax</option>
-          </select>
-        </div>
-        <div class="form-field full hidden" id="drawerPitchField">
-          <label>Number of campsite pitches</label>
-          <input id="bookingPitches" type="number" min="1" value="1">
-        </div>
-        <div class="form-field">
-          <label id="startDateLabel">Check-in</label>
-          <input type="date" id="bookingStart">
-        </div>
-        <div class="form-field" id="endDateField">
-          <label>Check-out</label>
-          <input type="date" id="bookingEnd">
-        </div>
-        <div class="form-field hidden" id="visitSlotField">
-          <label>Visit time slot · Sample</label>
-          <select id="bookingSlot">
-            <option value="09:00-11:00">9:00 AM – 11:00 AM</option>
-            <option value="11:00-13:00">11:00 AM – 1:00 PM</option>
-            <option value="13:00-15:00">1:00 PM – 3:00 PM</option>
-            <option value="15:00-17:00">3:00 PM – 5:00 PM</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label>Adults</label>
-          <input type="number" id="bookingAdults" min="1" max="20" value="2">
-        </div>
-        <div class="form-field">
-          <label>Children</label>
-          <input type="number" id="bookingChildren" min="0" max="20" value="0">
-        </div>
-        <div class="form-field full" id="bookingRateField">
-          <label>Rate option</label>
-          <select id="bookingRate" onchange="renderBookingSummary()">
-            <option value="saver">Direct Saver Rate</option>
-            <option value="flexible">Instant Priority / Flexible (+15%)</option>
-          </select>
-        </div>
-        <div class="form-field full">
-          <label>Yukata / Kimono rental · Number of persons</label>
-          <input type="number" id="rentalYukata" min="0" value="0" onchange="renderBookingSummary()">
-        </div>
-        <div class="form-field">
-          <label>Accessories · Items</label>
-          <input type="number" id="rentalAccessories" min="0" value="0" onchange="renderBookingSummary()">
-        </div>
-        <div class="form-field">
-          <label>Café vouchers · Quantity</label>
-          <input type="number" id="rentalCafe" min="0" value="0" onchange="renderBookingSummary()">
-        </div>
-        <div class="form-field full" id="otherAddonsField">
-          <label>Other add-ons</label>
-          <div id="bookingAddonList" class="grid grid-cols-2 gap-2 text-xs"></div>
-        </div>
-      </div>
-
-      <div class="mt-5">
-        <div class="price-breakdown" id="bookingSummary"></div>
-        <div id="capacityWarning" class="availability-status warning hidden">Guest count exceeds the sample capacity. Please enquire before confirming.</div>
-        <div id="bookingAvailabilityMessage" class="availability-status">Availability will be checked again before voucher generation.</div>
-      </div>
-      <div class="modal-actions">
-        <button class="outline-btn" onclick="closeBooking()">Close</button>
-        <button class="primary-btn" onclick="goToBookingStep2()">Continue →</button>
-      </div>
-    </div>
-
-    <div id="bookingStep2" class="hidden">
-      <h3 class="serif text-xl mb-4">02 · Guest & payment details</h3>
-      <div class="form-grid">
-        <div class="form-field full"><label>Full name *</label><input type="text" id="guestName" autocomplete="name" required></div>
-        <div class="form-field full"><label>WhatsApp number *</label><input type="tel" id="guestWhatsApp" autocomplete="tel" required></div>
-        <div class="form-field full"><label>Estimated arrival time</label><input type="time" id="guestArrival"></div>
-        <div class="form-field full"><label>Special requests / yukata sizes / dietary needs</label><textarea id="guestRequests"></textarea></div>
-      </div>
-
-      <div class="payment-box">
-        <div class="flex justify-between items-center gap-2">
-          <h3 class="serif text-xl">Demo payment details</h3>
-          <span class="washi-tag">DEMO ONLY</span>
-        </div>
-        <p class="text-xs text-gray-500 mt-3">Transfer is not real. This is a visual preview of the proposed payment process.</p>
-        <div class="mt-4 text-xs font-bold">Maybank</div>
-        <div class="bank-number" id="bankAccountNumber">Maybank · 0000 0000 0000 · Demo Only</div>
-        <button class="outline-btn" onclick="copyBankAccount()">Copy account digits</button>
-        <div class="mt-5">
-          <div class="qr-placeholder" id="paymentQR" aria-label="Demo QR placeholder"></div>
-          <p class="text-center text-xs text-gray-500">Demo QR placeholder · Replace with verified DuitNow QR before launch.</p>
-        </div>
-        <div id="paymentModeNotice" class="demo-status mt-4">DEMO – no real payment. No transfer is required.</div>
-        <div class="mt-5">
-          <label class="text-xs font-bold block mb-2" for="receiptFile">Payment receipt screenshot · Demo upload</label>
-          <div class="upload-zone">
-            <p id="uploadLabel">Choose a receipt image (JPG / PNG / WebP)</p>
-            <input type="file" id="receiptFile" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" class="mt-3 max-w-full text-xs">
-            <img id="receiptPreview" class="upload-preview" alt="Selected receipt preview">
-            <div id="receiptFileName" class="receipt-name"></div>
-            <button class="outline-btn mt-3" id="removeReceipt" onclick="removeReceipt()" style="display:none">Remove receipt</button>
-          </div>
-          <p class="text-xs text-gray-500 mt-2">HEIC files may not preview in some browsers. Use JPG or PNG for the demo.</p>
-        </div>
-      </div>
-      <div id="step2PriceSummary" class="price-breakdown"></div>
-      <div class="modal-actions">
-        <button class="outline-btn" onclick="backToBookingStep1()">← Back</button>
-        <button class="primary-btn red-btn" onclick="generateVoucher()">Generate Demo Voucher</button>
-      </div>
-    </div>
-
-    <div id="bookingStep3" class="hidden">
-      <div class="section-kicker">ARIGATŌ · THANK YOU</div>
-      <h3 class="serif text-2xl mb-4">Your demo E-Voucher.</h3>
-      <div id="voucherContent" class="voucher-preview"></div>
-      <div class="voucher-actions">
-        <button class="primary-btn" onclick="downloadVoucherPNG()">Download PNG</button>
-        <button class="outline-btn" onclick="shareVoucher()">Share voucher</button>
-        <button class="outline-btn" onclick="sendVoucherWhatsApp()">WhatsApp</button>
-      </div>
-      <button class="outline-btn w-full mt-3" onclick="deleteSavedVoucher()">Delete saved voucher</button>
-      <div id="downloadHelp" class="hidden mt-4 p-4 bg-yellow-50 text-xs text-gray-700">
-        Download may be restricted in this browser. Long-press the voucher image to save it, or use the Share button where supported.
-      </div>
-      <button class="primary-btn w-full mt-5" onclick="closeBooking()">Close</button>
-    </div>
+    <button class="btn-primary mt-5" onclick="calculateOwnerSavings()">Calculate Savings</button>
+    <div id="ownerSavingsResult" class="mt-6 text-sm"></div>
   </div>
-</div>
+</section>
 
 <!-- SAVED VOUCHER PILL -->
-<button id="savedVoucherPill" class="hidden fixed right-4 bottom-24 z-50 rounded-full px-4 py-3 bg-green-800 text-white text-xs shadow-lg" onclick="viewSavedVoucher()">
+<button id="savedVoucherPill" class="hidden fixed bottom-24 right-4 z-40 bg-brand text-white rounded-full px-5 py-3 text-xs font-bold shadow-xl" onclick="reopenSavedVoucher()">
   Saved Voucher · View
 </button>
 
-<!-- GENERAL TOASTS -->
-<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<!-- TOAST -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<!-- OWNER / PHOTO SHOT LIST
-1. House at sunrise.
-2. Mount Kinabalu view from a balcony.
-3. Torii-style gate.
-4. Tatami room.
-5. Paper lanterns at night.
-6. Night sky.
-7. Café corner.
-8. Resident cats.
-9. Campsite.
-10. Hillside access path.
-11. Yukata portraits.
-12. Wide aerial view of the entire hill.
+<!-- CHUNK B AND CHUNK C JAVASCRIPT WILL BE APPENDED HERE -->
 
-All concept images above are placeholders. REPLACE with owner's photo.
-Actual rooms, bathrooms and facilities must use real owner-provided photographs.
-Hero mood imagery must be replaced with licensed/owner-approved images.
--->
-
-<!-- CHUNK B: INSERT JAVASCRIPT DATA AND BOOKING ENGINE HERE -->
-<!-- CHUNK C: INSERT VOUCHER / PNG / INITIALIZATION JAVASCRIPT HERE -->
-
+</main>
 </body>
 </html>
