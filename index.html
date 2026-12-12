@@ -323,9 +323,6 @@ linear-gradient(155deg,transparent 45%,#a8b99b 46%,#a8b99b 47%,transparent 48%);
  .hero{min-height:760px;height:auto;padding-bottom:190px}
  .hero-content{padding-top:90px}
  main{padding-top:150px}
- .mobile-nav{display:flex;position:fixed;bottom:34px;left:12px;right:12px;z-index:100;background:#fffdf7f2;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:17px;padding:10px 5px;justify-content:space-around;box-shadow:0 5px 25px #172a2318}
- .mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:900;color:var(--forest)}
- .mobile-nav span{font-size:17px}
  .demo-bottom{font-size:8px;z-index:89}
 }
 @media(max-width:600px){
@@ -389,14 +386,12 @@ img{height:auto}
 .drawer-overlay,.modal-overlay{overscroll-behavior:contain}
 .drawer{height:100vh;height:100dvh;padding-bottom:calc(27px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .modal{max-height:90vh;max-height:90dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.mobile-nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .saved-voucher{bottom:calc(65px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(85px + env(safe-area-inset-bottom))}
 .gallery-item img{aspect-ratio:4/3;object-fit:cover;background:#e5e2d7}
 .search-card{transform:translateY(28%)}
 .pill,.tab,.filter,.mode-row button,.close-btn,.mobile-nav a{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media(max-width:900px){
- .mobile-nav{bottom:calc(34px + env(safe-area-inset-bottom));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
  body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
  .footer{padding-bottom:calc(125px + env(safe-area-inset-bottom))}
 }
@@ -442,7 +437,6 @@ html{scroll-padding-top:calc(var(--demo-top-h) + 77px + 16px)}
 @media(max-width:900px){
  .hero-bottom-note{display:none}
  /* 3 + 4. mobile nav sits above the real bottom bar; floating items sit above the nav */
- .mobile-nav{bottom:calc(var(--demo-bottom-h) + 6px);padding-bottom:10px;background:color-mix(in srgb,var(--card) 95%,transparent)}
  .saved-voucher{bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 18px)}
  .toast{bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 62px)}
  body{padding-bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 24px)}
@@ -531,12 +525,47 @@ html body .container{width:min(1180px,calc(100% - 40px));max-width:none;margin-l
  .calendar-result.has-selection #calendarEstimate{font-size:11px}
  .calendar-result.has-selection .pill{padding:11px 14px;font-size:11px;white-space:nowrap;flex-shrink:0}
 }
-/* ---- mobile nav ---- */
-.mobile-nav em{font-style:normal}
-.mobile-nav a{min-width:0;flex:1;transition:color .2s}
-.mobile-nav a.active{color:var(--vermilion)}
-.mobile-nav a.active span{transform:translateY(-1px) scale(1.12)}
-.mobile-nav span{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+/* ---- mobile nav v2: floating glass bar, sliding pill, matched line icons ---- */
+@media(max-width:900px){
+ .mobile-nav{
+  display:flex;position:fixed;z-index:100;
+  left:0;right:0;margin-inline:auto;
+  width:min(calc(100% - 24px),560px);
+  bottom:calc(var(--demo-bottom-h) + 8px);
+  padding:6px;border-radius:22px;isolation:isolate;
+  background:color-mix(in srgb,var(--card) 76%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid color-mix(in srgb,#fff 70%,var(--line));
+  box-shadow:0 14px 34px -12px rgba(23,42,35,.32),0 0 0 1px rgba(38,59,50,.04);
+ }
+ .mobile-nav a,.mobile-nav button{
+  position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:52px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:6px 1px;margin:0;border:0;border-radius:16px;background:none;
+  font:inherit;font-size:10px;font-weight:800;line-height:1.1;
+  color:color-mix(in srgb,var(--forest) 74%,transparent);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:color .25s ease;
+ }
+ .mobile-nav em{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mn-ico{width:22px;height:22px;flex:none;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+ .mobile-nav a.active{color:var(--red)}
+ .mobile-nav a.active .mn-ico{transform:translateY(-2px)}
+ .mobile-nav .mn-book{color:var(--red)}
+ .mobile-nav a:active .mn-ico,.mobile-nav button:active .mn-ico{transform:scale(.9)}
+ .mobile-nav a:focus-visible,.mobile-nav button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+ .mn-pill{
+  position:absolute;left:0;top:0;width:0;height:0;z-index:0;border-radius:16px;pointer-events:none;
+  background:color-mix(in srgb,var(--red) 12%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 24%,transparent);
+  opacity:0;transform:translate3d(0,0,0) scale(.9);will-change:transform,width;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),opacity .25s ease;
+ }
+ .mn-pill.on{opacity:1}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .mobile-nav{background:var(--card)}
+}
 .desktop-nav a{white-space:nowrap}
 </style>
 </head>
@@ -947,12 +976,13 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 </footer>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
- <a href="#stay"><span>⌂</span><em data-i18n="mnStay">Stay</em></a>
- <a href="#dayvisit"><span>☀</span><em data-i18n="mnVisit">Visit</em></a>
- <a href="#map"><span>⌖</span><em data-i18n="mnMap">Map</em></a>
- <a href="#availability"><span>▦</span><em data-i18n="mnDates">Dates</em></a>
- <a href="#gallery"><span>▧</span><em data-i18n="mnPhotos">Photos</em></a>
- <a href="#" onclick="event.preventDefault();openBooking()"><span>♧</span><em data-i18n="mnBook">Book</em></a>
+ <span class="mn-pill" aria-hidden="true"></span>
+ <a href="#stay" data-mn="stay"><svg class="mn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.6"/><path d="M10 20v-5.2a.8.8 0 0 1 .8-.8h2.4a.8.8 0 0 1 .8.8V20"/></svg><em data-i18n="mnStay">Stay</em></a>
+ <a href="#dayvisit" data-mn="dayvisit"><svg class="mn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg><em data-i18n="mnVisit">Visit</em></a>
+ <a href="#map" data-mn="map"><svg class="mn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4.5 3.5 6.7a.9.9 0 0 0-.5.8v11.2a.9.9 0 0 0 1.2.8L9 17.5l6 2.5 5.5-2.2a.9.9 0 0 0 .5-.8V5.3a.9.9 0 0 0-1.2-.8L15 6.5z"/><path d="M9 4.5v13M15 6.5V20"/></svg><em data-i18n="mnMap">Map</em></a>
+ <a href="#availability" data-mn="availability"><svg class="mn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10.2h17"/></svg><em data-i18n="mnDates">Dates</em></a>
+ <a href="#gallery" data-mn="gallery"><svg class="mn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg><em data-i18n="mnPhotos">Photos</em></a>
+ <button type="button" class="mn-book" onclick="openBooking()"><svg class="mn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.2a3.3 3.3 0 0 0 0 6.6V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-2.2a3.3 3.3 0 0 0 0-6.6z"/><path d="M14.5 6.5v1.8M14.5 11.1v1.8M14.5 15.7v1.8"/></svg><em data-i18n="mnBook">Book</em></button>
 </nav>
 
 <div class="demo-bottom">
@@ -2099,16 +2129,70 @@ document.addEventListener("error",e=>{
  }
 },true);
 
-/* Mobile nav: highlight the section being read */
+/* Mobile nav: sliding pill, scroll-spy and smooth anchored scrolling */
 (function(){
- const links=[...document.querySelectorAll('.mobile-nav a[href^="#"]')].filter(a=>a.getAttribute("href").length>1);
- const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
- function spy(){
-  const line=window.innerHeight*.4;let cur=-1,best=-Infinity;
-  secs.forEach((sec,i)=>{if(!sec)return;const top=sec.getBoundingClientRect().top;if(top<=line&&top>best){best=top;cur=i}});
-  links.forEach((a,i)=>{a.classList.toggle("active",i===cur);if(i===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ const nav=document.querySelector(".mobile-nav");
+ if(!nav)return;
+ const pill=nav.querySelector(".mn-pill");
+ const items=[...nav.querySelectorAll("a[data-mn]")]
+  .map(a=>({a,sec:document.getElementById(a.dataset.mn)})).filter(x=>x.sec);
+ const reduce=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let active=null,ticking=false,lockUntil=0,lockTimer=0;
+
+ /* put the pill behind a tab; the first reveal snaps into place instead of sliding in from the corner */
+ function place(){
+  if(!active){pill.classList.remove("on");return}
+  const a=active,x=a.offsetLeft,y=a.offsetTop;
+  const apply=()=>{pill.style.width=a.offsetWidth+"px";pill.style.height=a.offsetHeight+"px";pill.style.transform="translate3d("+x+"px,"+y+"px,0) scale(1)"};
+  if(!pill.classList.contains("on")){
+   pill.style.transition="none";apply();void pill.offsetWidth;pill.style.transition="";pill.classList.add("on");
+  }else apply();
  }
- window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);spy();
+ function setActive(a){
+  if(a===active)return;
+  active=a;
+  items.forEach(it=>{
+   const on=it.a===a;
+   it.a.classList.toggle("active",on);
+   if(on)it.a.setAttribute("aria-current","true");else it.a.removeAttribute("aria-current");
+  });
+  place();
+ }
+ /* the section under the reading line is active; none (hero, café, footer...) hides the pill */
+ function spy(){
+  ticking=false;
+  if(performance.now()<lockUntil)return;
+  const line=window.innerHeight*.4;let cur=null;
+  for(const it of items){const r=it.sec.getBoundingClientRect();if(r.top<=line&&r.bottom>line){cur=it.a;break}}
+  setActive(cur);
+ }
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(spy)}}
+ window.addEventListener("scroll",onScroll,{passive:true});
+ window.addEventListener("resize",()=>{place();onScroll()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+ if("ResizeObserver" in window)new ResizeObserver(place).observe(nav);
+
+ /* header + demo bar are sticky, so the target heading must clear both */
+ function offset(){
+  const top=document.querySelector(".demo-top"),head=document.querySelector(".header");
+  return (top?top.offsetHeight:0)+(head?head.offsetHeight:0)+12;
+ }
+ function release(){lockUntil=0;clearTimeout(lockTimer);spy()}
+ nav.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-mn]");if(!a)return;
+  const sec=document.getElementById(a.dataset.mn);if(!sec)return;
+  e.preventDefault();
+  setActive(a);                                   /* move the pill now, don't wait for the scroll */
+  lockUntil=performance.now()+1200;               /* stop the spy fighting the smooth scroll */
+  clearTimeout(lockTimer);lockTimer=setTimeout(release,1250);
+  const y=Math.max(0,sec.getBoundingClientRect().top+window.scrollY-offset());
+  window.scrollTo({top:y,behavior:reduce()?"auto":"smooth"});
+ });
+ /* a finger or wheel takes over from the animated scroll immediately */
+ ["wheel","touchstart"].forEach(t=>window.addEventListener(t,()=>{if(lockUntil)release()},{passive:true}));
+ if("onscrollend" in window)window.addEventListener("scrollend",()=>{if(lockUntil)release()});
+
+ spy();
 })();
 
 /* Initialise */
