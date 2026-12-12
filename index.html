@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -495,6 +494,43 @@ html.no-tw .text-stone-500{color:#78716c}html.no-tw .text-stone-600{color:#57534
  "image":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200"
 }
 </script>
+<style id="repair-layer-3">
+/* ---- calendar ---- */
+.day-btn.selected,.day-btn.selected:hover:not(:disabled){background:var(--forest);color:#fff}
+.day-btn.in-range:hover:not(:disabled){background:#cfdcc9}
+.day-btn.today:not(.selected){box-shadow:inset 0 0 0 1px #526c55}
+.day-btn{min-height:38px;cursor:pointer;transition:background .15s}
+.day-btn:disabled{cursor:not-allowed}
+.day-btn:focus-visible,.calendar-nav button:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.calendar-nav button{cursor:pointer}
+.calendar-nav button:disabled{opacity:.35;cursor:not-allowed}
+.calendar-result{z-index:5}
+/* ---- hero: align with the page grid and never collide with the search card ---- */
+.hero-content{max-width:none;margin-left:auto;margin-right:auto}
+.hero-content>*{max-width:760px}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+@media(min-width:901px){
+ .hero{height:auto;min-height:620px;padding-bottom:165px}
+ .hero-content{padding-top:80px}
+}
+/* ---- search card: equal field heights, Day Visit layout ---- */
+.search-grid .field input,.search-grid .field select{height:44px}
+.search-grid.day-mode{grid-template-columns:repeat(5,1fr)}
+.search-grid.day-mode .search-submit{grid-column:1/-1;justify-self:end;width:min(260px,100%)}
+@media(max-width:900px){
+ .search-grid.day-mode{grid-template-columns:repeat(2,1fr)}
+ .search-grid.day-mode .search-submit{justify-self:stretch;width:100%}
+ /* keep the selection bar in reach on phones, above the bottom bars */
+ .calendar-result{position:sticky;bottom:calc(var(--demo-bottom-h) + var(--nav-h) + 18px);z-index:60;box-shadow:0 12px 34px #172a2338}
+}
+/* ---- mobile nav ---- */
+.mobile-nav em{font-style:normal}
+.mobile-nav a{min-width:0;flex:1;transition:color .2s}
+.mobile-nav a.active{color:var(--vermilion)}
+.mobile-nav a.active span{transform:translateY(-1px) scale(1.12)}
+.mobile-nav span{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.desktop-nav a{white-space:nowrap}
+</style>
 </head>
 
 <body>
@@ -513,11 +549,12 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
    </span>
   </a>
   <nav class="desktop-nav" aria-label="Main navigation">
-   <a href="#stay">Stay</a>
-   <a href="#dayvisit">Day visit</a>
-   <a href="#gallery">Gallery</a>
-   <a href="#cafe">Café</a>
-   <a href="#visit">Visit us</a>
+   <a href="#stay" data-i18n="navStay">Stay</a>
+   <a href="#dayvisit" data-i18n="navDay">Day visit</a>
+   <a href="#availability" data-i18n="navDates">Dates</a>
+   <a href="#cafe" data-i18n="navCafe">Café</a>
+   <a href="#gallery" data-i18n="navGallery">Gallery</a>
+   <a href="#visit" data-i18n="navVisit">Visit us</a>
   </nav>
   <div class="header-actions">
    <select class="lang-select" id="language" aria-label="Select language">
@@ -525,7 +562,7 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
     <option value="bm">BM</option>
     <option value="zh">中文</option>
    </select>
-   <button class="pill pill-dark" onclick="openBooking()">Book now ↗</button>
+   <button class="pill pill-dark" onclick="openBooking()" data-i18n="bookNow">Book now ↗</button>
   </div>
  </div>
 </header>
@@ -533,7 +570,7 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 <section class="hero" id="home">
  <div class="hero-bg-wrap"><div class="hero-bg"></div></div>
  <div class="container hero-content">
-  <div class="hero-kicker">A Japanese mountain hideaway · Sabah, Borneo</div>
+  <div class="hero-kicker" data-i18n="heroKicker">A Japanese mountain hideaway · Sabah, Borneo</div>
   <h1 data-i18n="heroTitle">Irasshaimase. Welcome to Japan, hidden in Kundasang.</h1>
   <p class="hero-copy" data-i18n="heroCopy">A little Tokyo at the foot of Kinabalu. Slow mornings, mountain air, yukata moments and a hillside to call your own.</p>
   <div class="hero-buttons">
@@ -546,9 +583,9 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
  <div class="hero-search-wrap">
   <div class="search-card">
    <div class="tabs" role="tablist" aria-label="Booking type">
-    <button class="tab active" data-search-mode="stay" role="tab" aria-selected="true">Stay</button>
-    <button class="tab" data-search-mode="camp" role="tab" aria-selected="false">Camp</button>
-    <button class="tab" data-search-mode="day" role="tab" aria-selected="false">Day Visit</button>
+    <button class="tab active" data-search-mode="stay" role="tab" aria-selected="true" data-i18n="tabStay">Stay</button>
+    <button class="tab" data-search-mode="camp" role="tab" aria-selected="false" data-i18n="tabCamp">Camp</button>
+    <button class="tab" data-search-mode="day" role="tab" aria-selected="false" data-i18n="tabDay">Day Visit</button>
    </div>
    <div class="search-grid" id="heroSearchFields"></div>
   </div>
@@ -561,7 +598,7 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
  <div class="container welcome-grid">
   <div class="reveal">
    <div class="eyebrow">01 — Yōkoso · ようこそ</div>
-   <h2 class="section-title mt-4">Tokyo mountain village at the foot of Kinabalu.</h2>
+   <h2 class="section-title mt-4" data-i18n="titWelcome">Tokyo mountain village at the foot of Kinabalu.</h2>
    <p class="section-desc mt-5">Imagine a quiet hillside where Japanese-inspired moments meet the fresh highland air of Sabah. A place to slow down, take a breath and enjoy a different side of Kundasang.</p>
    <div class="tags">
     <span class="tag">⛰ Mount Kinabalu views · Sample</span>
@@ -581,8 +618,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 <section class="section pt-5" id="stay">
  <div class="container">
   <div class="reveal">
-   <div class="eyebrow">02 — Your little mountain home</div>
-   <h2 class="section-title mt-4">Find your place on the hill.</h2>
+   <div class="eyebrow" data-i18n="secStay">02 — Your little mountain home</div>
+   <h2 class="section-title mt-4" data-i18n="titStay">Find your place on the hill.</h2>
    <p class="section-desc mt-4">From intimate escapes to a little house for everyone. Explore the sample accommodation concepts below.</p>
   </div>
   <div class="stays-grid" id="unitsGrid"></div>
@@ -625,8 +662,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 <section class="section" id="dayvisit">
  <div class="container day-grid">
   <div class="reveal">
-   <div class="eyebrow">03 — A little day escape</div>
-   <h2 class="section-title mt-4">Come for the view. Stay for the feeling.</h2>
+   <div class="eyebrow" data-i18n="secDay">03 — A little day escape</div>
+   <h2 class="section-title mt-4" data-i18n="titDay">Come for the view. Stay for the feeling.</h2>
    <p class="section-desc mt-5">Not staying overnight? Spend a few hours exploring the imagined Japanese-inspired corners of the hill, enjoying the scenery and taking a few memorable photos.</p>
    <div class="flex flex-wrap gap-3 mt-7">
     <span class="tag">🌿 Fresh highland air</span>
@@ -659,8 +696,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 
 <section class="section map-section" id="map">
  <div class="container">
-  <div class="eyebrow">04 — Explore the little hill</div>
-  <h2 class="section-title mt-4">A little map of memories.</h2>
+  <div class="eyebrow" data-i18n="secMap">04 — Explore the little hill</div>
+  <h2 class="section-title mt-4" data-i18n="titMap">A little map of memories.</h2>
   <p class="section-desc mt-4">Six imagined spots to discover. Tap a numbered pin to explore each concept location.</p>
   <div class="map-layout reveal">
    <div class="illustrated-map" aria-label="Illustrated conceptual hillside map">
@@ -696,8 +733,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
    <span class="concept-tag">Concept image · replace with owner's photo</span>
   </div>
   <div class="reveal">
-   <div class="eyebrow">05 — A Japanese-inspired moment</div>
-   <h2 class="section-title mt-4">A little yukata moment.</h2>
+   <div class="eyebrow" data-i18n="secYukata">05 — A Japanese-inspired moment</div>
+   <h2 class="section-title mt-4" data-i18n="titYukata">A little yukata moment.</h2>
    <p class="section-desc mt-4">Dress up, slow down and capture something special against a mountain-inspired backdrop.</p>
    <div class="steps">
     <div class="step"><span class="step-number">01</span><div><strong class="text-sm">Choose your yukata</strong><p>Explore the sample collection of Japanese-inspired outfits.</p></div></div>
@@ -713,34 +750,34 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 
 <section class="section calendar-section" id="availability">
  <div class="container">
-  <div class="eyebrow">06 — Find your dates</div>
-  <h2 class="section-title mt-4">A date with the mountains.</h2>
-  <p class="section-desc mt-4">Select your preferred accommodation and dates. This is a sample calendar, not live property availability.</p>
+  <div class="eyebrow" data-i18n="calEyebrow">06 — Find your dates</div>
+  <h2 class="section-title mt-4" data-i18n="calTitle">A date with the mountains.</h2>
+  <p class="section-desc mt-4" data-i18n="calDesc">Select your preferred accommodation and dates. This is a sample calendar, not live property availability.</p>
   <div class="calendar-top">
    <select id="calendarUnit" aria-label="Select accommodation"></select>
    <div class="calendar-nav">
-    <button onclick="changeCalendar(-1)" aria-label="Previous month">←</button>
-    <span class="text-xs font-bold" id="calendarRange"></span>
-    <button onclick="changeCalendar(1)" aria-label="Next month">→</button>
+    <button id="calPrev" onclick="changeCalendar(-1)" aria-label="Previous month">←</button>
+    <span class="text-xs font-bold" id="calendarRange" aria-live="polite"></span>
+    <button id="calNext" onclick="changeCalendar(1)" aria-label="Next month">→</button>
    </div>
   </div>
   <div class="calendar-grid" id="calendarGrid"></div>
   <div class="washi calendar-result">
    <div>
-    <div class="eyebrow">Your sample selection</div>
-    <p class="text-sm font-bold mt-2" id="calendarSelection">Choose a check-in date, then a check-out date.</p>
+    <div class="eyebrow" data-i18n="calYour">Your sample selection</div>
+    <p class="text-sm font-bold mt-2" id="calendarSelection" aria-live="polite">Choose a check-in date, then a check-out date.</p>
     <p class="text-xs text-stone-500 mt-1" id="calendarEstimate">Sample price estimate will appear here.</p>
    </div>
-   <button class="pill pill-dark" id="calendarBook" onclick="bookCalendarDates()" disabled>Book selected dates ↗</button>
+   <button class="pill pill-dark" id="calendarBook" onclick="bookCalendarDates()" disabled data-i18n="calBook">Book selected dates ↗</button>
   </div>
-  <p class="text-xs text-stone-400 mt-4">Striped dates (13th and 14th) are illustrative blocked dates only. Real availability must be confirmed directly with the owner.</p>
+  <p class="text-xs text-stone-500 mt-4" data-i18n="calLegend">Striped dates (13th and 14th) are illustrative blocked dates only. Real availability must be confirmed directly with the owner.</p>
  </div>
 </section>
 
 <section class="section" id="offers">
  <div class="container">
-  <div class="eyebrow">07 — A little thank-you for booking direct</div>
-  <h2 class="section-title mt-4">More nights, more to enjoy.</h2>
+  <div class="eyebrow" data-i18n="secOffers">07 — A little thank-you for booking direct</div>
+  <h2 class="section-title mt-4" data-i18n="titOffers">More nights, more to enjoy.</h2>
   <p class="section-desc mt-4">Illustrative direct-booking promotions. The best eligible discount is applied automatically.</p>
   <div class="offer-grid">
    <div class="washi offer"><b>05%</b><h3>Stay 3+ nights</h3><p>Sample direct booking discount.</p></div>
@@ -756,8 +793,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
  <div class="container cafe-grid">
   <div class="cafe-photo reveal"><span class="concept-tag">Concept image · replace with owner's photo</span></div>
   <div class="reveal">
-   <div class="eyebrow">08 — A little pause</div>
-   <h2 class="section-title mt-4">A warm cup above the clouds.</h2>
+   <div class="eyebrow" data-i18n="secCafe">08 — A little pause</div>
+   <h2 class="section-title mt-4" data-i18n="titCafe">A warm cup above the clouds.</h2>
    <p class="section-desc mt-4">A cosy café concept for slow afternoons, little conversations and something warm to hold.</p>
    <div class="mt-6">
     <div class="menu-line"><span>🍵 Matcha latte</span><span>RM14 <small class="sample">Sample</small></span></div>
@@ -773,8 +810,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 <section class="section camp-section" id="camp">
  <div class="container camp-layout">
   <div class="reveal">
-   <div class="eyebrow text-amber-200">09 — The outdoor side</div>
-   <h2 class="section-title mt-4">Sleep under the highland sky.</h2>
+   <div class="eyebrow text-amber-200" data-i18n="secCamp">09 — The outdoor side</div>
+   <h2 class="section-title mt-4" data-i18n="titCamp">Sleep under the highland sky.</h2>
    <p class="section-desc mt-5">A night surrounded by mountain air, quiet moments and the feeling of being a little closer to the stars.</p>
    <p class="text-xs text-white/70 mt-5">Sample campsite pitch: RM45 per pitch / night · Up to 4 guests.</p>
    <button class="pill pill-light mt-7" onclick="openBooking('camp')">Explore the campsite ↗</button>
@@ -785,8 +822,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 
 <section class="section" id="reviews">
  <div class="container">
-  <div class="eyebrow">10 — Little notes from imaginary guests</div>
-  <h2 class="section-title mt-4">Moments worth remembering.</h2>
+  <div class="eyebrow" data-i18n="secReviews">10 — Little notes from imaginary guests</div>
+  <h2 class="section-title mt-4" data-i18n="titReviews">Moments worth remembering.</h2>
   <p class="section-desc mt-4">These are sample review placeholders to demonstrate the design. They are not real testimonials.</p>
   <div class="review-grid">
    <div class="washi review"><div class="review-stars">★★★★★</div><blockquote>“The perfect little mountain escape. Everything feels so peaceful.”</blockquote><small>— Sample guest review · Not real</small><div class="sample mt-4">Sample only</div></div>
@@ -800,8 +837,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
  <div class="container">
   <div class="gallery-head">
    <div>
-    <div class="eyebrow">11 — A glimpse of the concept</div>
-    <h2 class="section-title mt-4">Little scenes, big feelings.</h2>
+    <div class="eyebrow" data-i18n="secGallery">11 — A glimpse of the concept</div>
+    <h2 class="section-title mt-4" data-i18n="titGallery">Little scenes, big feelings.</h2>
     <p class="section-desc mt-3">An inspirational image collection. These photographs are not confirmed images of the actual property.</p>
    </div>
   </div>
@@ -813,8 +850,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 
 <section class="section" id="rules">
  <div class="container">
-  <div class="eyebrow">12 — A little mutual respect</div>
-  <h2 class="section-title mt-4">Facilities & house rules.</h2>
+  <div class="eyebrow" data-i18n="secRules">12 — A little mutual respect</div>
+  <h2 class="section-title mt-4" data-i18n="titRules">Facilities & house rules.</h2>
   <p class="section-desc mt-4">Simple guidelines for a peaceful mountain experience. Actual property rules require owner confirmation.</p>
   <div class="rules-grid">
    <div class="washi rule"><span class="rule-icon">👟</span><div><strong class="text-sm">Shoes off at the genkan</strong><p>Follow the Japanese-inspired indoor shoe etiquette concept.</p></div></div>
@@ -831,8 +868,8 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
  <div class="container direction-grid">
   <div class="direction-photo reveal"><span class="concept-tag">Concept image · replace with owner's photo</span></div>
   <div class="reveal">
-   <div class="eyebrow">13 — The Hidden Road Guide</div>
-   <h2 class="section-title mt-4">The journey is part of the story.</h2>
+   <div class="eyebrow" data-i18n="secVisit">13 — The Hidden Road Guide</div>
+   <h2 class="section-title mt-4" data-i18n="titVisit">The journey is part of the story.</h2>
    <p class="section-desc mt-4">Kg. Dondon Kasigau, 89308 Kundasang, Sabah, Malaysia.</p>
    <div class="direction-note"><strong>Before you make the drive:</strong><br>The access road may be narrow, steep and possibly unpaved. Guests may need to park at the top and walk down. Sturdy shoes are advised. Arrive before dark where possible. These are sample access notes and must be checked with the owner before travel.</div>
    <div class="flex gap-2 flex-wrap mt-5">
@@ -902,11 +939,12 @@ DEMO ONLY: Sample design preview crafted for Hidden Hill Kundasang by @_HSTUDIO2
 </footer>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
- <a href="#stay"><span>⌂</span>Stay</a>
- <a href="#dayvisit"><span>☀</span>Visit</a>
- <a href="#gallery"><span>▧</span>Photos</a>
- <a href="#map"><span>⌖</span>Map</a>
- <a href="#" onclick="event.preventDefault();openBooking()"><span>♧</span>Book</a>
+ <a href="#stay"><span>⌂</span><em data-i18n="mnStay">Stay</em></a>
+ <a href="#dayvisit"><span>☀</span><em data-i18n="mnVisit">Visit</em></a>
+ <a href="#map"><span>⌖</span><em data-i18n="mnMap">Map</em></a>
+ <a href="#availability"><span>▦</span><em data-i18n="mnDates">Dates</em></a>
+ <a href="#gallery"><span>▧</span><em data-i18n="mnPhotos">Photos</em></a>
+ <a href="#" onclick="event.preventDefault();openBooking()"><span>♧</span><em data-i18n="mnBook">Book</em></a>
 </nav>
 
 <div class="demo-bottom">
@@ -1192,38 +1230,78 @@ const translations={
   whatsapp:"您好！我已生成 Hidden Hill Kundasang 演示凭证。预订编号："
  }
 };
+Object.assign(translations.en,{navStay:"Stay",navDay:"Day visit",navDates:"Dates",navCafe:"Café",navGallery:"Gallery",navVisit:"Visit us",bookNow:"Book now ↗",mnStay:"Stay",mnVisit:"Visit",mnMap:"Map",mnDates:"Dates",mnPhotos:"Photos",mnBook:"Book",heroKicker:"A Japanese mountain hideaway · Sabah, Borneo",nightBtn:"☾ Day / Night",dayBtn:"☀ Switch to Day",nightOn:"Night atmosphere enabled",dayOn:"Day atmosphere enabled",tabStay:"Stay",tabCamp:"Camp",tabDay:"Day Visit",lblCheckin:"Check-in",lblCheckout:"Check-out",lblAdults:"Adults",lblChildren:"Children",lblChildren517:"Children · 5–17",lblUnder5:"Under 5 · Free",lblVisitDate:"Visit date",lblSlot:"Time slot",checkOptions:"Check options →",calEyebrow:"06 — Find your dates",calTitle:"A date with the mountains.",calDesc:"Select your preferred accommodation and dates. This is a sample calendar, not live property availability.",calYour:"Your sample selection",calChoose:"Choose a check-in date, then a check-out date.",calCheckinOnly:"Check-in: {d} · Now choose check-out.",calSampleOnly:"Sample dates only.",calInvalid:"Please select a valid sample date range.",calEstimate:"Estimated sample price: {p} · {u}",nightOne:"{n} night",nightMany:"{n} nights",calBook:"Book selected dates ↗",calLegend:"Striped dates (13th and 14th) are illustrative blocked dates only. Real availability must be confirmed directly with the owner.",calBlockedPick:"That range includes sample blocked days. Please choose a different check-out date.",calDrawerTitle:"Your selected sample dates",calPrev:"Previous month",calNext:"Next month",secStay:"02 — Your little mountain home",titStay:"Find your place on the hill.",secDay:"03 — A little day escape",titDay:"Come for the view. Stay for the feeling.",secMap:"04 — Explore the little hill",titMap:"A little map of memories.",secYukata:"05 — A Japanese-inspired moment",titYukata:"A little yukata moment.",secOffers:"07 — A little thank-you for booking direct",titOffers:"More nights, more to enjoy.",secCafe:"08 — A little pause",titCafe:"A warm cup above the clouds.",secCamp:"09 — The outdoor side",titCamp:"Sleep under the highland sky.",secReviews:"10 — Little notes from imaginary guests",titReviews:"Moments worth remembering.",secGallery:"11 — A glimpse of the concept",titGallery:"Little scenes, big feelings.",secRules:"12 — A little mutual respect",titRules:"Facilities & house rules.",secVisit:"13 — The Hidden Road Guide",titVisit:"The journey is part of the story.",titWelcome:"Tokyo mountain village at the foot of Kinabalu."});
+Object.assign(translations.bm,{navStay:"Penginapan",navDay:"Lawatan sehari",navDates:"Tarikh",navCafe:"Kafe",navGallery:"Galeri",navVisit:"Kunjungi kami",bookNow:"Tempah sekarang ↗",mnStay:"Inap",mnVisit:"Lawat",mnMap:"Peta",mnDates:"Tarikh",mnPhotos:"Foto",mnBook:"Tempah",heroKicker:"Persembunyian gunung ala Jepun · Sabah, Borneo",nightBtn:"☾ Siang / Malam",dayBtn:"☀ Tukar ke Siang",nightOn:"Suasana malam diaktifkan",dayOn:"Suasana siang diaktifkan",tabStay:"Penginapan",tabCamp:"Perkhemahan",tabDay:"Lawatan Sehari",lblCheckin:"Daftar masuk",lblCheckout:"Daftar keluar",lblAdults:"Dewasa",lblChildren:"Kanak-kanak",lblChildren517:"Kanak-kanak · 5–17",lblUnder5:"Bawah 5 · Percuma",lblVisitDate:"Tarikh lawatan",lblSlot:"Slot masa",checkOptions:"Semak pilihan →",calEyebrow:"06 — Cari tarikh anda",calTitle:"Janji temu dengan gunung.",calDesc:"Pilih penginapan dan tarikh pilihan anda. Ini kalendar contoh, bukan ketersediaan sebenar.",calYour:"Pilihan contoh anda",calChoose:"Pilih tarikh daftar masuk, kemudian tarikh daftar keluar.",calCheckinOnly:"Daftar masuk: {d} · Sekarang pilih tarikh daftar keluar.",calSampleOnly:"Tarikh contoh sahaja.",calInvalid:"Sila pilih julat tarikh contoh yang sah.",calEstimate:"Anggaran harga contoh: {p} · {u}",nightOne:"{n} malam",nightMany:"{n} malam",calBook:"Tempah tarikh dipilih ↗",calLegend:"Tarikh berjalur (13 dan 14) hanyalah contoh tarikh tidak tersedia. Ketersediaan sebenar mesti disahkan terus dengan pemilik.",calBlockedPick:"Julat itu mengandungi hari contoh yang tidak tersedia. Sila pilih tarikh daftar keluar lain.",calDrawerTitle:"Tarikh contoh pilihan anda",calPrev:"Bulan sebelumnya",calNext:"Bulan seterusnya",secStay:"02 — Rumah gunung kecil anda",titStay:"Temui tempat anda di bukit ini.",secDay:"03 — Percutian sehari yang singkat",titDay:"Datang untuk pemandangan. Tinggal untuk perasaannya.",secMap:"04 — Teroka bukit kecil ini",titMap:"Peta kecil kenangan.",secYukata:"05 — Detik bernuansa Jepun",titYukata:"Detik kecil berpakaian yukata.",secOffers:"07 — Sedikit tanda terima kasih kerana menempah terus",titOffers:"Lebih banyak malam, lebih banyak untuk dinikmati.",secCafe:"08 — Seketika berehat",titCafe:"Secawan hangat di atas awan.",secCamp:"09 — Sisi alam terbuka",titCamp:"Tidur di bawah langit tanah tinggi.",secReviews:"10 — Catatan kecil daripada tetamu rekaan",titReviews:"Detik yang berbaloi diingati.",secGallery:"11 — Sekilas pandang konsep ini",titGallery:"Babak kecil, perasaan besar.",secRules:"12 — Sedikit saling menghormati",titRules:"Kemudahan & peraturan rumah.",secVisit:"13 — Panduan Jalan Tersembunyi",titVisit:"Perjalanan itu sebahagian daripada kisahnya.",titWelcome:"Kampung gunung ala Tokyo di kaki Kinabalu."});
+Object.assign(translations.zh,{navStay:"住宿",navDay:"一日游",navDates:"日期",navCafe:"咖啡馆",navGallery:"图库",navVisit:"到访我们",bookNow:"立即预订 ↗",mnStay:"住宿",mnVisit:"参观",mnMap:"地图",mnDates:"日期",mnPhotos:"相片",mnBook:"预订",heroKicker:"日式山间秘境 · 沙巴，婆罗洲",nightBtn:"☾ 白天 / 夜晚",dayBtn:"☀ 切换到白天",nightOn:"已开启夜晚氛围",dayOn:"已开启白天氛围",tabStay:"住宿",tabCamp:"露营",tabDay:"一日游",lblCheckin:"入住",lblCheckout:"退房",lblAdults:"成人",lblChildren:"儿童",lblChildren517:"儿童 · 5–17岁",lblUnder5:"5岁以下 · 免费",lblVisitDate:"到访日期",lblSlot:"时段",checkOptions:"查看选项 →",calEyebrow:"06 — 选择日期",calTitle:"与群山有个约会。",calDesc:"请选择您想要的住宿和日期。这是示例日历，并非实时房态。",calYour:"您的示例选择",calChoose:"请先选择入住日期，再选择退房日期。",calCheckinOnly:"入住：{d} · 现在请选择退房日期。",calSampleOnly:"仅为示例日期。",calInvalid:"请选择有效的示例日期范围。",calEstimate:"示例预估价格：{p} · {u}",nightOne:"{n} 晚",nightMany:"{n} 晚",calBook:"预订所选日期 ↗",calLegend:"带斜纹的日期（13日和14日）仅为示例不可订日期。实际房态请直接向房东确认。",calBlockedPick:"该范围包含示例不可订日期，请选择其他退房日期。",calDrawerTitle:"您选择的示例日期",calPrev:"上个月",calNext:"下个月",secStay:"02 — 您的山间小屋",titStay:"在山丘上找到属于您的地方。",secDay:"03 — 小小一日逃离",titDay:"为风景而来，为心境而留。",secMap:"04 — 探索这座小山丘",titMap:"小小的回忆地图。",secYukata:"05 — 日式风情时刻",titYukata:"小小的浴衣时光。",secOffers:"07 — 直接预订的小小心意",titOffers:"多住几晚，多享受一点。",secCafe:"08 — 小憩片刻",titCafe:"云端之上的一杯暖意。",secCamp:"09 — 户外时光",titCamp:"在高原星空下入眠。",secReviews:"10 — 来自虚构住客的小便条",titReviews:"值得铭记的时刻。",secGallery:"11 — 概念一瞥",titGallery:"小小场景，大大感动。",secRules:"12 — 彼此尊重",titRules:"设施与住宿须知。",secVisit:"13 — 隐秘之路指南",titVisit:"旅程本身就是故事的一部分。",titWelcome:"京那巴鲁山脚下的东京风山村。"});
+const CAL_DOW={en:["Su","Mo","Tu","We","Th","Fr","Sa"],bm:["Ah","Is","Sl","Rb","Km","Jm","Sb"],zh:["日","一","二","三","四","五","六"]};
+const CAL_LOCALE={en:"en-GB",bm:"ms-MY",zh:"zh-CN"};
+
 
 $("year").textContent=new Date().getFullYear();
 
 /* HERO DAY / NIGHT */
+function updateNightLabel(){
+ const on=document.querySelector(".hero").classList.contains("night");
+ $("nightToggle").textContent=t(on?"dayBtn":"nightBtn");
+}
 function toggleNight(){
  const hero=document.querySelector(".hero");
  const active=hero.classList.toggle("night");
  document.body.classList.toggle("night",active);
- $("nightToggle").textContent=active?"☀ Switch to Day":"☾ Day / Night";
- toast(active?"Night atmosphere enabled":"Day atmosphere enabled");
+ updateNightLabel();
+ toast(t(active?"nightOn":"dayOn"));
 }
 
 /* HERO SEARCH */
+let calendarOffset=0;
+let calendarStart=null;
+let calendarEnd=null;
 let searchMode="stay";
-function renderHeroSearch(){
+/* first 2-night window from tomorrow that does not touch the sample blocked days */
+function defaultStayDates(){
+ for(let i=1;i<=45;i++){
+  const a=addDays(today,i);
+  if(!isBlocked(a)&&!isBlocked(addDays(a,1)))return[dateISO(a),dateISO(addDays(a,2))];
+ }
+ return[dateISO(addDays(today,1)),dateISO(addDays(today,3))];
+}
+function renderHeroSearch(keep){
  const fields=$("heroSearchFields");
+ const prev={};
+ if(keep)fields.querySelectorAll("input,select").forEach(e=>prev[e.id]=e.value);
+ fields.classList.toggle("day-mode",searchMode==="day");
  if(searchMode==="day"){
   fields.innerHTML=`
-   <div class="field"><label>Visit date</label><input type="date" id="heroDate" min="${dateISO(today)}"></div>
-   <div class="field"><label>Time slot</label><select id="heroSlot">${CONFIG.dayVisit.slots.map((s,i)=>`<option value="${i}">${s}</option>`).join("")}</select></div>
-   <div class="field"><label>Adults</label><input type="number" id="heroAdults" min="1" value="2"></div>
-   <div class="field"><label>Children · 5–17</label><input type="number" id="heroChildren" min="0" max="20" value="0"></div>
-   <div class="field"><label>Under 5 · Free</label><input type="number" id="heroUnderFive" min="0" max="20" value="0"></div>
-   <button class="pill pill-dark search-submit" onclick="heroSearchSubmit()">Check options →</button>`;
+   <div class="field"><label for="heroDate">${t("lblVisitDate")}</label><input type="date" id="heroDate" min="${dateISO(today)}"></div>
+   <div class="field"><label for="heroSlot">${t("lblSlot")}</label><select id="heroSlot">${CONFIG.dayVisit.slots.map((s,i)=>`<option value="${i}">${s}</option>`).join("")}</select></div>
+   <div class="field"><label for="heroAdults">${t("lblAdults")}</label><input type="number" id="heroAdults" min="1" value="2"></div>
+   <div class="field"><label for="heroChildren">${t("lblChildren517")}</label><input type="number" id="heroChildren" min="0" max="20" value="0"></div>
+   <div class="field"><label for="heroUnderFive">${t("lblUnder5")}</label><input type="number" id="heroUnderFive" min="0" max="20" value="0"></div>
+   <button class="pill pill-dark search-submit" onclick="heroSearchSubmit()">${t("checkOptions")}</button>`;
  }else{
+  let [ci,co]=defaultStayDates();
+  if(calendarStart){ci=calendarStart;co=calendarEnd||dateISO(addDays(parseDate(calendarStart),1))}
   fields.innerHTML=`
-   <div class="field"><label>Check-in</label><input type="date" id="heroCheckin" min="${dateISO(today)}" value="${dateISO(addDays(today,1))}"></div>
-   <div class="field"><label>Check-out</label><input type="date" id="heroCheckout" min="${dateISO(addDays(today,2))}" value="${dateISO(addDays(today,3))}"></div>
-   <div class="field"><label>Adults</label><input type="number" id="heroAdults" min="1" value="2"></div>
-   <div class="field"><label>Children</label><input type="number" id="heroChildren" min="0" max="20" value="0"></div>
-   <button class="pill pill-dark search-submit" onclick="heroSearchSubmit()">Check options →</button>`;
+   <div class="field"><label for="heroCheckin">${t("lblCheckin")}</label><input type="date" id="heroCheckin" min="${dateISO(today)}" value="${ci}"></div>
+   <div class="field"><label for="heroCheckout">${t("lblCheckout")}</label><input type="date" id="heroCheckout" min="${dateISO(addDays(parseDate(ci),1))}" value="${co}"></div>
+   <div class="field"><label for="heroAdults">${t("lblAdults")}</label><input type="number" id="heroAdults" min="1" value="2"></div>
+   <div class="field"><label for="heroChildren">${t("lblChildren")}</label><input type="number" id="heroChildren" min="0" max="20" value="0"></div>
+   <button class="pill pill-dark search-submit" onclick="heroSearchSubmit()">${t("checkOptions")}</button>`;
+  $("heroCheckin").addEventListener("change",()=>onHeroDatesChange());
+  $("heroCheckout").addEventListener("change",()=>onHeroDatesChange());
  }
+ Object.keys(prev).forEach(id=>{const el=$(id);if(el&&prev[id]!=="")el.value=prev[id]});
+}
+/* keep check-out after check-in, and keep the calendar in step with the form */
+function onHeroDatesChange(){
+ const ci=$("heroCheckin"),co=$("heroCheckout");
+ if(!ci||!co)return;
+ if(ci.value){
+  const min=dateISO(addDays(parseDate(ci.value),1));
+  co.min=min;
+  if(!co.value||co.value<min)co.value=min;
+ }
+ syncCalendarFromForm(ci.value,co.value);
 }
 document.querySelectorAll("[data-search-mode]").forEach(btn=>{
  btn.addEventListener("click",()=>{
@@ -1232,19 +1310,24 @@ document.querySelectorAll("[data-search-mode]").forEach(btn=>{
    b.classList.toggle("active",b===btn);
    b.setAttribute("aria-selected",b===btn?"true":"false");
   });
-  renderHeroSearch();
+  renderHeroSearch(true);
  });
 });
 function heroSearchSubmit(){
+ if(searchMode!=="day"){
+  const a=$("heroCheckin").value,b=$("heroCheckout").value;
+  if(!a||!b||parseDate(b)<=parseDate(a)){toast(t("invalidDates"));return}
+  if(rangeHasBlocked(a,b)){toast(t("blocked"));return}
+ }
  openBooking(searchMode);
  if(searchMode==="day"){
   if($("heroDate").value)$("bookingVisitDate").value=$("heroDate").value;
   $("bookingSlot").value=$("heroSlot").value;
   if($("heroUnderFive"))$("bookingUnderFive").value=$("heroUnderFive").value||0;
  }else{
-  if($("heroCheckin").value)$("bookingCheckin").value=$("heroCheckin").value;
-  if($("heroCheckout").value)$("bookingCheckout").value=$("heroCheckout").value;
-  if($("bookingCheckin").value)$("bookingCheckout").min=dateISO(addDays(parseDate($("bookingCheckin").value),1));
+  $("bookingCheckin").value=$("heroCheckin").value;
+  $("bookingCheckout").min=dateISO(addDays(parseDate($("bookingCheckin").value),1));
+  $("bookingCheckout").value=$("heroCheckout").value;
  }
  $("bookingAdults").value=$("heroAdults").value||2;
  $("bookingChildren").value=$("heroChildren").value||0;
@@ -1334,6 +1417,11 @@ function openBooking(mode="stay",addYukata=false){
  syncOverlayState();
  setBookingStep(1);
  setBookingMode(mode);
+ if(mode!=="day"&&!$("bookingCheckin").value){
+  const ci=$("heroCheckin"),co=$("heroCheckout");
+  const a=calendarStart&&calendarEnd?calendarStart:(ci&&ci.value),b=calendarStart&&calendarEnd?calendarEnd:(co&&co.value);
+  if(a&&b&&parseDate(b)>parseDate(a)&&!rangeHasBlocked(a,b)){$("bookingCheckin").value=a;$("bookingCheckout").value=b}
+ }
  if($("bookingCheckin").value){$("bookingCheckout").min=dateISO(addDays(parseDate($("bookingCheckin").value),1));}
  const saved=safeStorageGet(CONFIG.localKeys.guest);
  if(saved){
@@ -1746,20 +1834,30 @@ function viewSavedVoucher(){
 if(safeStorageGet(CONFIG.localKeys.voucher))$("savedVoucherButton").style.display="block";
 
 /* TWO-MONTH SAMPLE CALENDAR */
-let calendarOffset=0;
-let calendarStart=null;
-let calendarEnd=null;
+const CAL_MAX_OFFSET=11;
+function calLang(){return $("language").value||"en"}
+function fmtDate(iso){
+ return parseDate(iso).toLocaleDateString(CAL_LOCALE[calLang()]||"en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+function nightsLabel(n){return t(n===1?"nightOne":"nightMany").replace("{n}",n)}
 function changeCalendar(n){
- calendarOffset=Math.max(0,calendarOffset+n);
+ calendarOffset=Math.min(CAL_MAX_OFFSET,Math.max(0,calendarOffset+n));
  renderCalendar();
 }
 function isBlocked(d){return d.getDate()===13||d.getDate()===14}
+function rangeHasBlocked(a,b){
+ const n=nightsBetween(a,b);
+ for(let i=0;i<n;i++)if(isBlocked(addDays(parseDate(a),i)))return true;
+ return false;
+}
 function renderMonth(year,month){
+ const loc=CAL_LOCALE[calLang()]||"en-GB";
  const first=new Date(year,month,1);
  const total=new Date(year,month+1,0).getDate();
- let html=`<div class="month"><div class="month-title">${first.toLocaleString("en",{month:"long",year:"numeric"})}</div><div class="days">`;
- ["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(x=>html+=`<span>${x}</span>`);
+ let html=`<div class="month"><div class="month-title">${first.toLocaleString(loc,{month:"long",year:"numeric"})}</div><div class="days">`;
+ (CAL_DOW[calLang()]||CAL_DOW.en).forEach(x=>html+=`<span>${x}</span>`);
  for(let i=0;i<first.getDay();i++)html+="<span></span>";
+ const todayISO=dateISO(today);
  for(let d=1;d<=total;d++){
   const date=new Date(year,month,d);
   const iso=dateISO(date);
@@ -1767,24 +1865,53 @@ function renderMonth(year,month){
   const blocked=isBlocked(date);
   const selected=calendarStart===iso||calendarEnd===iso;
   const inRange=calendarStart&&calendarEnd&&date>parseDate(calendarStart)&&date<parseDate(calendarEnd);
-  html+=`<button class="day-btn ${blocked?"blocked":""} ${selected?"selected":""} ${inRange?"in-range":""}" ${past||blocked?"disabled":""} data-date="${iso}" aria-label="${iso}${blocked?", sample blocked":""}">${d}</button>`;
+  html+=`<button type="button" class="day-btn ${blocked?"blocked":""} ${selected?"selected":""} ${inRange?"in-range":""} ${iso===todayISO?"today":""}" ${past||blocked?"disabled":""} data-date="${iso}" aria-pressed="${selected}" aria-label="${fmtDate(iso)}${blocked?", sample blocked":""}">${d}</button>`;
  }
  html+="</div></div>";
  return html;
 }
 function renderCalendar(){
+ const loc=CAL_LOCALE[calLang()]||"en-GB";
  const base=new Date(today.getFullYear(),today.getMonth()+calendarOffset,1);
  const next=new Date(base.getFullYear(),base.getMonth()+1,1);
  $("calendarGrid").innerHTML=renderMonth(base.getFullYear(),base.getMonth())+renderMonth(next.getFullYear(),next.getMonth());
- $("calendarRange").textContent=base.toLocaleString("en",{month:"short",year:"numeric"})+" — "+next.toLocaleString("en",{month:"short",year:"numeric"});
+ $("calendarRange").textContent=base.toLocaleString(loc,{month:"short",year:"numeric"})+" — "+next.toLocaleString(loc,{month:"short",year:"numeric"});
+ $("calPrev").disabled=calendarOffset<=0;
+ $("calNext").disabled=calendarOffset>=CAL_MAX_OFFSET;
+ $("calPrev").setAttribute("aria-label",t("calPrev"));
+ $("calNext").setAttribute("aria-label",t("calNext"));
  document.querySelectorAll(".day-btn[data-date]").forEach(b=>b.addEventListener("click",()=>selectCalendarDate(b.dataset.date)));
  updateCalendarSummary();
 }
 function selectCalendarDate(iso){
  if(!calendarStart||calendarEnd||parseDate(iso)<=parseDate(calendarStart)){
   calendarStart=iso;calendarEnd=null;
+ }else if(rangeHasBlocked(calendarStart,iso)){
+  toast(t("calBlockedPick"));
+  return;
  }else{
   calendarEnd=iso;
+ }
+ pushCalendarToForm();
+ renderCalendar();
+}
+/* calendar -> hero search form */
+function pushCalendarToForm(){
+ const ci=$("heroCheckin"),co=$("heroCheckout");
+ if(!ci||!co||!calendarStart)return;
+ ci.value=calendarStart;
+ const min=dateISO(addDays(parseDate(calendarStart),1));
+ co.min=min;
+ co.value=calendarEnd||min;
+}
+/* hero search form -> calendar */
+function syncCalendarFromForm(a,b){
+ calendarStart=a||null;
+ calendarEnd=(a&&b&&parseDate(b)>parseDate(a))?b:null;
+ if(a){
+  const d=parseDate(a);
+  const diff=(d.getFullYear()-today.getFullYear())*12+d.getMonth()-today.getMonth();
+  calendarOffset=Math.min(CAL_MAX_OFFSET,Math.max(0,diff));
  }
  renderCalendar();
 }
@@ -1792,19 +1919,17 @@ function updateCalendarSummary(){
  const text=$("calendarSelection");
  const estimate=$("calendarEstimate");
  const button=$("calendarBook");
- if(!calendarStart){text.textContent="Choose a check-in date, then a check-out date.";estimate.textContent=t("availability");button.disabled=true;return}
- if(!calendarEnd){text.textContent="Check-in: "+calendarStart+" · Now choose check-out.";estimate.textContent="Sample dates only.";button.disabled=true;return}
+ if(!calendarStart){text.textContent=t("calChoose");estimate.textContent=t("availability");button.disabled=true;return}
+ if(!calendarEnd){text.textContent=t("calCheckinOnly").replace("{d}",fmtDate(calendarStart));estimate.textContent=t("calSampleOnly");button.disabled=true;return}
  const nights=nightsBetween(calendarStart,calendarEnd);
  const unit=CONFIG.units.find(u=>u.id===$("calendarUnit").value)||CONFIG.units[0];
- let blocked=false;
- for(let i=0;i<nights;i++){const d=addDays(parseDate(calendarStart),i);if(isBlocked(d))blocked=true}
- if(nights<=0||blocked){
-  text.textContent="Please select a valid sample date range.";
-  estimate.textContent=blocked?t("blocked"):t("invalidDates");
+ if(nights<=0||rangeHasBlocked(calendarStart,calendarEnd)){
+  text.textContent=t("calInvalid");
+  estimate.textContent=nights>0?t("blocked"):t("invalidDates");
   button.disabled=true;return;
  }
- text.textContent=calendarStart+" → "+calendarEnd+" · "+nights+" nights";
- estimate.textContent="Estimated sample price: "+money(nights*unit.price)+" · "+unit.name;
+ text.textContent=fmtDate(calendarStart)+" → "+fmtDate(calendarEnd)+" · "+nightsLabel(nights);
+ estimate.textContent=t("calEstimate").replace("{p}",money(nights*unit.price)).replace("{u}",unit.name);
  button.disabled=false;
 }
 $("calendarUnit").addEventListener("change",updateCalendarSummary);
@@ -1816,7 +1941,7 @@ function bookCalendarDates(){
  $("bookingCheckout").min=dateISO(addDays(parseDate(calendarStart),1));
  $("bookingCheckout").value=calendarEnd;
  updateEstimate();
- $("drawerTitle").textContent="Your selected sample dates";
+ $("drawerTitle").textContent=t("calDrawerTitle");
 }
 renderCalendar();
 
@@ -1898,6 +2023,7 @@ $("lightbox").addEventListener("touchend",e=>{
 
 /* LANGUAGE */
 function applyLanguage(){
+ document.documentElement.lang={en:"en",bm:"ms",zh:"zh"}[$("language").value]||"en";
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   el.textContent=t(el.dataset.i18n);
  });
@@ -1905,6 +2031,9 @@ function applyLanguage(){
 }
 $("language").addEventListener("change",()=>{
  applyLanguage();
+ renderHeroSearch(true);
+ renderCalendar();
+ updateNightLabel();
  if(currentVoucher&&$("voucherOverlay").classList.contains("open"))renderVoucher();
 });
 applyLanguage();
@@ -1960,6 +2089,18 @@ document.addEventListener("error",e=>{
   img.src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27400%27 viewBox=%270 0 600 400%27%3E%3Crect width=%27600%27 height=%27400%27 fill=%27%23e7e6dc%27/%3E%3Cpath d=%27M0 310L180 150l105 95 95-115 220 180v90H0z%27 fill=%27%23cbd8c8%27/%3E%3Ctext x=%27300%27 y=%27360%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2718%27 fill=%27%23526c55%27%3EImage unavailable%3C/text%3E%3C/svg%3E";
  }
 },true);
+
+/* Mobile nav: highlight the section being read */
+(function(){
+ const links=[...document.querySelectorAll('.mobile-nav a[href^="#"]')].filter(a=>a.getAttribute("href").length>1);
+ const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ function spy(){
+  const line=window.innerHeight*.4;let cur=-1,best=-Infinity;
+  secs.forEach((sec,i)=>{if(!sec)return;const top=sec.getBoundingClientRect().top;if(top<=line&&top>best){best=top;cur=i}});
+  links.forEach((a,i)=>{a.classList.toggle("active",i===cur);if(i===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ }
+ window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);spy();
+})();
 
 /* Initialise */
 updateEstimate();
